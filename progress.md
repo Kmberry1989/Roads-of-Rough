@@ -131,3 +131,36 @@ Original prompt: Code a 2D Beat-em-up side scroller with assumptions you can mak
 
 - Reworked Downtown from the original arcade-and-pawnshop art into a cleaner, more detailed panorama with a deeper alley, stronger neon lighting, clearer storefront shapes, and an open combat lane. The original source image remains unchanged; the refreshed art replaces only `sprites/stages/downtown.png`.
 - Bumped the game and background cache keys. Browser gameplay verification was not run.
+
+## 2026-11-26 — Added weapon and district variety
+
+- Expanded the campaign from seven to nine districts / 36 waves. Added Redline Depot (train platform, rainy lighting, Conductor boss) and Glass Gardens (conservatory, drifting petals, Gardener boss), each with a dedicated panorama and a distinct boss attack tell.
+- Added Monkey Wrench, Hockey Stick, and Street Sign weapon pickups with custom vector silhouettes. Their damage, reach, durability, and knockback profiles differ; all six weapon types are distributed across the campaign and vector weapons show broken-state effects.
+- Added district-specific encounter recipes so enemy combinations shift as the campaign progresses. Updated the stage README and game script cache key.
+- Updated the existing full-route verifier expectations to cover 36 waves and all nine bosses. No browser playthrough or automated verification was run for this expansion. Next: visually inspect both new districts and playtest the three new pickups/break effects and the final two boss tells.
+
+## 2026-11-27 — Replaced new district SVGs with generated art
+
+- Generated painterly 16:9 stage panoramas for Redline Depot and Glass Gardens and installed them as `sprites/stages/redline-depot.png` and `sprites/stages/glass-gardens.png`. The original generated PNGs remain in `/Users/kyleberry/.codex/generated_images/01a21aed-79cc-7f23-baee-1e59f35451f7/`.
+- Switched both campaign entries and stage documentation from SVG to PNG, removed the superseded SVG files, and bumped the image/script cache key to `20261127-stage-art`. Weather effects remain active.
+- Browser rendering was not tested.
+
+## 2026-11-28 — Added smooth walk and run cycles for all fighters
+
+- Generated transparent gait reference sheets for Kyle, Eric, Kristen, Rochelle, and Vickie. Each runtime atlas now includes eight distinct walk poses and eight distinct run poses, with grounded feet and the original fighter designs preserved. The 15 supplied images guided the leg movement and transition timing.
+- Movement magnitude selects idle, walk, or run: analog input below 0.8 walks and full directional input runs. Gaits share a continuous phase during transitions, and dodge uses the run cycle. Movement speeds and controls are unchanged.
+- Updated the animation viewer, cache keys, atlas documentation, and regression checks. `verify-animation-lab.mjs` passed for 16 actors, 135 clips, and 621 poses; all five fighters have eight unique walk/run poses with transparent cell edges. `verify-visuals.mjs` passed all eight checks with no browser errors. Focused gameplay regressions passed for movement thresholds, phase continuity, dodge, gamepad, touch, audio, and drawing.
+- The full nine-district route check did not reach victory within its 30,000-step horizon; the route remains unverified end-to-end. Captured and visually inspected gait gameplay frames for the five heroes under `output/playwright/gait-visuals-2026-11-28/`.
+
+## 2026-11-28 — Added expanded enemy art, combos, armored charges, and traffic
+
+- Added detailed transparent 5×5 pose sources for all ten enemy atlases while preserving their workbench originals. The cast includes more varied skin tones, genders, and hair; the runtime builder strips detached cell elements so FX remain separate from character sprites.
+- Player light attacks now support a four-hit chain with a stronger fourth hit. A timed dodge cancel during a combo can chain into a Rush Strike. Selected late-wave recipes add high-health armored enemies with light-hit resistance and a long, telegraphed charge attack.
+- Added an effects-separated transparent armored-van and motorcycle atlas, a development packer, and one scheduled traffic hazard per district. Traffic has a visible lane warning, distinct vehicle speeds and damage, per-player hit tracking, and separate impact effects; traffic state is included in online snapshots.
+- Updated sprite documentation and game cache keys. Static JavaScript syntax and diff checks were run; no gameplay test suite or browser playthrough was run for this addition.
+
+## 2026-11-28 — Enemy atlas boundary cleanup
+
+- Updated the enemy sprite builder to measure visible pixels in each legacy crop, discard low-alpha edge noise, fit content inside a 600×300 area, and align the visible crop to the shared floor baseline. Expanded pose cells also use the padded fit so no pose is clipped by the cell top.
+- Rebuilt all ten derived enemy atlases and `enemy-frames.json`. Pixel inspection found no empty frames or visible pixels within four pixels of any runtime cell edge across all 380 frames; all source rectangles remain inside their source sheets.
+- `verify-animation-lab.mjs` passed: 16 actors, 135 clips, 621 poses, and no browser errors. Visually inspected the rebuilt `baddy5` atlas and the animation viewer capture. Original source sheets remain unchanged.

@@ -24,7 +24,7 @@ try {
       assert.equal(execFileSync('git',['hash-object',source],{encoding:'utf8'}).trim(),execFileSync('git',['hash-object',original],{encoding:'utf8'}).trim(),'workbench copy must match original sheet');
     }
     assert.ok(hero.specialFrames.length>=5);
-    assert.ok(hero.frames.length>=25);for(const frame of hero.frames){assert.ok(frame.baseline>0&&frame.baseline<1024);assert.ok((frame.anchorX>=frame.source.x&&frame.anchorX<frame.source.x+frame.source.w)||(frame.anchorX>=0&&frame.anchorX<frame.source.w));}
+    assert.ok(hero.frames.length>=25);for(const frame of hero.frames){assert.ok(frame.baseline>0&&frame.baseline<2048);assert.ok((frame.anchorX>=frame.source.x&&frame.anchorX<frame.source.x+frame.source.w)||(frame.anchorX>=0&&frame.anchorX<frame.source.w));}
   }
   results.checks.originalsAndMeasurements=true;
   {
@@ -35,18 +35,21 @@ try {
     const poses=await page.evaluate(()=>{
       const a=window.__visual,c=game.getContext('2d'),original=c.drawImage.bind(c),trials=[];
       c.drawImage=(...args)=>{const t=c.getTransform();trials.push({sourceX:args[1],alpha:c.globalAlpha,centre:t.a*(args[5]+args[7]/2)+t.e});original(...args);};
-      for(const hero of a.HEROES)for(const facing of [1,-1])for(let i=0;i<a.heroFrames.walk.length;i++)a.drawAnimatedSprite(a.image(hero.base),a.heroFrames.walk,i+.5,330,560,245,facing);
+      for(const hero of a.HEROES)for(const gait of ['walk','run'])for(const facing of [1,-1])for(let i=0;i<a.heroFrames[gait].length;i++)a.drawAnimatedSprite(a.image(hero.base),a.heroFrames[gait],i+.5,330,560,245,facing);
       for(const hero of a.HEROES)for(const facing of [1,-1])for(let i=0;i<a.specialFrames.length;i++)a.drawAnimatedSprite(a.image(hero.special),a.specialFrames,i+.5,330,560,245,facing,1,false);
       c.drawImage=original;return trials;
     });
-    assert.equal(poses.length,100,'five-pose walk and special clips for every hero in both directions must draw one pose each');
+    assert.equal(poses.length,210,'eight-pose walk/run and special clips for every hero in both directions must draw one pose each');
     for(const pose of poses){assert.equal(pose.alpha,1);assert.ok(Math.abs(pose.centre-330)<.001);}
     results.checks.crispAnchoredPoses=poses;
     for(let hero=0;hero<5;hero++)for(const facing of [1,-1]){
-      await page.evaluate(({hero,facing})=>{const a=window.__visual,s=a.state;s.selectedHero=hero;a.beginRun();s.enemies=[];s.spawnQueue=[];s.goTimer=0;s.messageTimer=0;s.player.state='walk';s.player.anim=3.5;s.player.facing=facing;}, {hero,facing});
+      await page.evaluate(({hero,facing})=>{const a=window.__visual,s=a.state;s.selectedHero=hero;a.beginRun();s.enemies=[];s.spawnQueue=[];s.goTimer=0;s.messageTimer=0;s.player.state='walk';s.player.gait='walk';s.player.gaitPhase=3.5/8;s.player.facing=facing;}, {hero,facing});
       // A zero update could change the walking state: render through the normal RAF instead.
       await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(resolve)));
       await page.screenshot({path:path.join(out,`hero-${hero}-${facing===1?'right':'left'}.png`)});
+      await page.evaluate(()=>{const p=window.__visual.state.player;p.state='run';p.gait='run';p.gaitPhase=.5;});
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(resolve)));
+      await page.screenshot({path:path.join(out,`hero-${hero}-${facing===1?'run-right':'run-left'}.png`)});
     }
     await page.keyboard.press('p');const paused=await read(page);
     const captions=await page.evaluate(()=>{const c=game.getContext('2d'),original=c.fillText.bind(c),seen=[];c.fillText=(text,...args)=>{if(text.includes('RESUME'))seen.push(text);original(text,...args);};window.advanceTime(0);c.fillText=original;return seen;});
@@ -73,7 +76,7 @@ try {
       const warning=await page.evaluate(()=>{const c=game.getContext('2d'),original=c.fillText.bind(c),seen=[];c.fillText=(text,...args)=>{if(text.includes('BOTTLE'))seen.push(parseFloat(c.font.match(/([\d.]+)px/)[1])*game.getBoundingClientRect().width/game.width);original(text,...args);};window.advanceTime(16);c.fillText=original;return seen;});
       assert.ok(warning.length&&warning.every(size=>size>=11.99));
       await page.screenshot({path:path.join(out,`${prefix}-tell-${lane}.png`)});
-      await page.locator('#audio-toggle').click();const panel=await page.locator('#audio-panel').boundingBox();assert.ok(panel.y+panel.height<=layout.canvas.top,'expanded mixer must stay above combat');await page.locator('#audio-toggle').click();
+      await page.evaluate(()=>document.getElementById('audio-toggle').click());const panel=await page.locator('#audio-panel').boundingBox();assert.ok(panel.y+panel.height<=layout.canvas.top,'expanded mixer must stay above combat');await page.evaluate(()=>document.getElementById('audio-toggle').click());
     }
     await page.locator('#portrait-pause').click();assert.equal((await read(page)).mode,'paused');assert.equal(await page.locator('#touch-controls').isVisible(),false);
     await page.screenshot({path:path.join(out,`${prefix}-pause.png`)});

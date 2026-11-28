@@ -16,12 +16,12 @@
         "idle0": {
           "sheetSource": "sprites/workbench/baddy1.png",
           "source": {
-            "x": 25,
-            "y": 24,
-            "w": 260,
-            "h": 334
+            "x": 66,
+            "y": 34,
+            "w": 182,
+            "h": 303
           },
-          "anchorX": 155,
+          "anchorX": 157,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -34,12 +34,12 @@
         "idle1": {
           "sheetSource": "sprites/workbench/baddy1.png",
           "source": {
-            "x": 287,
-            "y": 24,
-            "w": 260,
-            "h": 334
+            "x": 332,
+            "y": 32,
+            "w": 182,
+            "h": 305
           },
-          "anchorX": 417,
+          "anchorX": 423,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -52,12 +52,12 @@
         "idle2": {
           "sheetSource": "sprites/workbench/baddy1.png",
           "source": {
-            "x": 559,
-            "y": 24,
-            "w": 246,
-            "h": 334
+            "x": 606,
+            "y": 32,
+            "w": 187,
+            "h": 305
           },
-          "anchorX": 682,
+          "anchorX": 699.5,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -70,12 +70,12 @@
         "attack0": {
           "sheetSource": "sprites/workbench/baddy1.png",
           "source": {
-            "x": 812,
-            "y": 24,
-            "w": 348,
-            "h": 334
+            "x": 847,
+            "y": 38,
+            "w": 301,
+            "h": 299
           },
-          "anchorX": 986,
+          "anchorX": 997.5,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -88,12 +88,12 @@
         "attack1": {
           "sheetSource": "sprites/workbench/baddy1.png",
           "source": {
-            "x": 1167,
-            "y": 24,
-            "w": 330,
-            "h": 334
+            "x": 1191,
+            "y": 38,
+            "w": 292,
+            "h": 299
           },
-          "anchorX": 1332,
+          "anchorX": 1337,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -106,12 +106,12 @@
         "walk0": {
           "sheetSource": "sprites/workbench/baddy1.png",
           "source": {
-            "x": 24,
-            "y": 374,
-            "w": 254,
-            "h": 330
+            "x": 65,
+            "y": 387,
+            "w": 182,
+            "h": 300
           },
-          "anchorX": 151,
+          "anchorX": 156,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -124,12 +124,12 @@
         "walk1": {
           "sheetSource": "sprites/workbench/baddy1.png",
           "source": {
-            "x": 282,
-            "y": 374,
-            "w": 276,
-            "h": 330
+            "x": 321,
+            "y": 387,
+            "w": 189,
+            "h": 301
           },
-          "anchorX": 420,
+          "anchorX": 415.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -142,12 +142,12 @@
         "walk2": {
           "sheetSource": "sprites/workbench/baddy1.png",
           "source": {
-            "x": 562,
-            "y": 374,
-            "w": 250,
-            "h": 330
+            "x": 592,
+            "y": 387,
+            "w": 180,
+            "h": 300
           },
-          "anchorX": 687,
+          "anchorX": 682,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -160,12 +160,12 @@
         "walk3": {
           "sheetSource": "sprites/workbench/baddy1.png",
           "source": {
-            "x": 817,
-            "y": 374,
-            "w": 300,
-            "h": 330
+            "x": 851,
+            "y": 387,
+            "w": 266,
+            "h": 300
           },
-          "anchorX": 967,
+          "anchorX": 984,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -179,11 +179,11 @@
           "sheetSource": "sprites/workbench/baddy1.png",
           "source": {
             "x": 1122,
-            "y": 374,
-            "w": 270,
-            "h": 330
+            "y": 386,
+            "w": 256,
+            "h": 302
           },
-          "anchorX": 1257,
+          "anchorX": 1250,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -196,12 +196,12 @@
         "defeat0": {
           "sheetSource": "sprites/workbench/baddy1.png",
           "source": {
-            "x": 24,
-            "y": 724,
-            "w": 426,
-            "h": 280
+            "x": 43,
+            "y": 732,
+            "w": 379,
+            "h": 248
           },
-          "anchorX": 237,
+          "anchorX": 232.5,
           "sourceBaseline": 1034,
           "baseline": 315,
           "runtime": {
@@ -214,12 +214,12 @@
         "defeat1": {
           "sheetSource": "sprites/workbench/baddy1.png",
           "source": {
-            "x": 458,
-            "y": 724,
-            "w": 410,
-            "h": 280
+            "x": 485,
+            "y": 870,
+            "w": 383,
+            "h": 101
           },
-          "anchorX": 663,
+          "anchorX": 676.5,
           "sourceBaseline": 989,
           "baseline": 315,
           "runtime": {
@@ -233,11 +233,11 @@
           "sheetSource": "sprites/workbench/baddy1.png",
           "source": {
             "x": 874,
-            "y": 724,
-            "w": 426,
-            "h": 280
+            "y": 871,
+            "w": 336,
+            "h": 100
           },
-          "anchorX": 1087,
+          "anchorX": 1042,
           "sourceBaseline": 989,
           "baseline": 315,
           "runtime": {
@@ -710,11 +710,11 @@
           "sheetSource": "sprites/workbench/baddy2.png",
           "source": {
             "x": 25,
-            "y": 24,
-            "w": 260,
-            "h": 334
+            "y": 32,
+            "w": 227,
+            "h": 312
           },
-          "anchorX": 155,
+          "anchorX": 138.5,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -727,12 +727,12 @@
         "idle1": {
           "sheetSource": "sprites/workbench/baddy2.png",
           "source": {
-            "x": 287,
-            "y": 24,
-            "w": 260,
-            "h": 334
+            "x": 289,
+            "y": 33,
+            "w": 232,
+            "h": 310
           },
-          "anchorX": 417,
+          "anchorX": 405,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -745,10 +745,10 @@
         "idle2": {
           "sheetSource": "sprites/workbench/baddy2.png",
           "source": {
-            "x": 559,
-            "y": 24,
-            "w": 246,
-            "h": 334
+            "x": 587,
+            "y": 36,
+            "w": 190,
+            "h": 307
           },
           "anchorX": 682,
           "sourceBaseline": 334,
@@ -763,12 +763,12 @@
         "attack0": {
           "sheetSource": "sprites/workbench/baddy2.png",
           "source": {
-            "x": 812,
-            "y": 24,
-            "w": 348,
-            "h": 334
+            "x": 838,
+            "y": 35,
+            "w": 309,
+            "h": 308
           },
-          "anchorX": 986,
+          "anchorX": 992.5,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -781,12 +781,12 @@
         "attack1": {
           "sheetSource": "sprites/workbench/baddy2.png",
           "source": {
-            "x": 1167,
-            "y": 24,
-            "w": 330,
-            "h": 334
+            "x": 1195,
+            "y": 36,
+            "w": 282,
+            "h": 306
           },
-          "anchorX": 1332,
+          "anchorX": 1336,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -799,12 +799,12 @@
         "walk0": {
           "sheetSource": "sprites/workbench/baddy2.png",
           "source": {
-            "x": 24,
-            "y": 374,
-            "w": 254,
-            "h": 330
+            "x": 25,
+            "y": 391,
+            "w": 223,
+            "h": 298
           },
-          "anchorX": 151,
+          "anchorX": 136.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -817,12 +817,12 @@
         "walk1": {
           "sheetSource": "sprites/workbench/baddy2.png",
           "source": {
-            "x": 282,
-            "y": 374,
-            "w": 276,
-            "h": 330
+            "x": 322,
+            "y": 391,
+            "w": 220,
+            "h": 299
           },
-          "anchorX": 420,
+          "anchorX": 432,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -835,12 +835,12 @@
         "walk2": {
           "sheetSource": "sprites/workbench/baddy2.png",
           "source": {
-            "x": 562,
-            "y": 374,
-            "w": 250,
-            "h": 330
+            "x": 578,
+            "y": 392,
+            "w": 180,
+            "h": 298
           },
-          "anchorX": 687,
+          "anchorX": 668,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -853,12 +853,12 @@
         "walk3": {
           "sheetSource": "sprites/workbench/baddy2.png",
           "source": {
-            "x": 817,
-            "y": 374,
-            "w": 300,
-            "h": 330
+            "x": 835,
+            "y": 393,
+            "w": 282,
+            "h": 297
           },
-          "anchorX": 967,
+          "anchorX": 976,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -872,11 +872,11 @@
           "sheetSource": "sprites/workbench/baddy2.png",
           "source": {
             "x": 1122,
-            "y": 374,
-            "w": 270,
-            "h": 330
+            "y": 385,
+            "w": 235,
+            "h": 304
           },
-          "anchorX": 1257,
+          "anchorX": 1239.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -889,12 +889,12 @@
         "defeat0": {
           "sheetSource": "sprites/workbench/baddy2.png",
           "source": {
-            "x": 24,
-            "y": 724,
-            "w": 426,
-            "h": 280
+            "x": 25,
+            "y": 738,
+            "w": 381,
+            "h": 245
           },
-          "anchorX": 237,
+          "anchorX": 215.5,
           "sourceBaseline": 1034,
           "baseline": 315,
           "runtime": {
@@ -907,12 +907,12 @@
         "defeat1": {
           "sheetSource": "sprites/workbench/baddy2.png",
           "source": {
-            "x": 458,
-            "y": 724,
-            "w": 410,
-            "h": 280
+            "x": 493,
+            "y": 863,
+            "w": 373,
+            "h": 114
           },
-          "anchorX": 663,
+          "anchorX": 679.5,
           "sourceBaseline": 989,
           "baseline": 315,
           "runtime": {
@@ -926,11 +926,11 @@
           "sheetSource": "sprites/workbench/baddy2.png",
           "source": {
             "x": 874,
-            "y": 724,
-            "w": 426,
-            "h": 280
+            "y": 725,
+            "w": 326,
+            "h": 255
           },
-          "anchorX": 1087,
+          "anchorX": 1037,
           "sourceBaseline": 989,
           "baseline": 315,
           "runtime": {
@@ -1402,12 +1402,12 @@
         "idle0": {
           "sheetSource": "sprites/workbench/baddy3.png",
           "source": {
-            "x": 25,
-            "y": 24,
-            "w": 260,
-            "h": 334
+            "x": 73,
+            "y": 33,
+            "w": 187,
+            "h": 306
           },
-          "anchorX": 155,
+          "anchorX": 166.5,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -1420,12 +1420,12 @@
         "idle1": {
           "sheetSource": "sprites/workbench/baddy3.png",
           "source": {
-            "x": 287,
-            "y": 24,
-            "w": 260,
-            "h": 334
+            "x": 343,
+            "y": 32,
+            "w": 185,
+            "h": 307
           },
-          "anchorX": 417,
+          "anchorX": 435.5,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -1438,12 +1438,12 @@
         "idle2": {
           "sheetSource": "sprites/workbench/baddy3.png",
           "source": {
-            "x": 559,
-            "y": 24,
-            "w": 246,
-            "h": 334
+            "x": 607,
+            "y": 33,
+            "w": 187,
+            "h": 306
           },
-          "anchorX": 682,
+          "anchorX": 700.5,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -1456,12 +1456,12 @@
         "attack0": {
           "sheetSource": "sprites/workbench/baddy3.png",
           "source": {
-            "x": 812,
-            "y": 24,
-            "w": 348,
-            "h": 334
+            "x": 847,
+            "y": 33,
+            "w": 310,
+            "h": 305
           },
-          "anchorX": 986,
+          "anchorX": 1002,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -1474,12 +1474,12 @@
         "attack1": {
           "sheetSource": "sprites/workbench/baddy3.png",
           "source": {
-            "x": 1167,
-            "y": 24,
-            "w": 330,
-            "h": 334
+            "x": 1193,
+            "y": 33,
+            "w": 294,
+            "h": 306
           },
-          "anchorX": 1332,
+          "anchorX": 1340,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -1492,12 +1492,12 @@
         "walk0": {
           "sheetSource": "sprites/workbench/baddy3.png",
           "source": {
-            "x": 24,
-            "y": 374,
-            "w": 254,
-            "h": 330
+            "x": 71,
+            "y": 389,
+            "w": 173,
+            "h": 303
           },
-          "anchorX": 151,
+          "anchorX": 157.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -1510,12 +1510,12 @@
         "walk1": {
           "sheetSource": "sprites/workbench/baddy3.png",
           "source": {
-            "x": 282,
-            "y": 374,
-            "w": 276,
-            "h": 330
+            "x": 325,
+            "y": 389,
+            "w": 183,
+            "h": 303
           },
-          "anchorX": 420,
+          "anchorX": 416.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -1528,12 +1528,12 @@
         "walk2": {
           "sheetSource": "sprites/workbench/baddy3.png",
           "source": {
-            "x": 562,
-            "y": 374,
-            "w": 250,
-            "h": 330
+            "x": 589,
+            "y": 389,
+            "w": 220,
+            "h": 303
           },
-          "anchorX": 687,
+          "anchorX": 699,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -1546,12 +1546,12 @@
         "walk3": {
           "sheetSource": "sprites/workbench/baddy3.png",
           "source": {
-            "x": 817,
-            "y": 374,
-            "w": 300,
-            "h": 330
+            "x": 851,
+            "y": 389,
+            "w": 266,
+            "h": 303
           },
-          "anchorX": 967,
+          "anchorX": 984,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -1565,11 +1565,11 @@
           "sheetSource": "sprites/workbench/baddy3.png",
           "source": {
             "x": 1122,
-            "y": 374,
-            "w": 270,
-            "h": 330
+            "y": 385,
+            "w": 234,
+            "h": 306
           },
-          "anchorX": 1257,
+          "anchorX": 1239,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -1582,12 +1582,12 @@
         "defeat0": {
           "sheetSource": "sprites/workbench/baddy3.png",
           "source": {
-            "x": 24,
-            "y": 724,
-            "w": 426,
-            "h": 280
+            "x": 42,
+            "y": 731,
+            "w": 358,
+            "h": 248
           },
-          "anchorX": 237,
+          "anchorX": 221,
           "sourceBaseline": 1034,
           "baseline": 315,
           "runtime": {
@@ -1600,12 +1600,12 @@
         "defeat1": {
           "sheetSource": "sprites/workbench/baddy3.png",
           "source": {
-            "x": 458,
-            "y": 724,
-            "w": 410,
-            "h": 280
+            "x": 491,
+            "y": 852,
+            "w": 377,
+            "h": 115
           },
-          "anchorX": 663,
+          "anchorX": 679.5,
           "sourceBaseline": 989,
           "baseline": 315,
           "runtime": {
@@ -1619,11 +1619,11 @@
           "sheetSource": "sprites/workbench/baddy3.png",
           "source": {
             "x": 874,
-            "y": 724,
-            "w": 426,
-            "h": 280
+            "y": 859,
+            "w": 329,
+            "h": 110
           },
-          "anchorX": 1087,
+          "anchorX": 1038.5,
           "sourceBaseline": 989,
           "baseline": 315,
           "runtime": {
@@ -2095,12 +2095,12 @@
         "idle0": {
           "sheetSource": "sprites/workbench/baddy4.png",
           "source": {
-            "x": 25,
-            "y": 24,
-            "w": 260,
-            "h": 334
+            "x": 69,
+            "y": 39,
+            "w": 177,
+            "h": 296
           },
-          "anchorX": 155,
+          "anchorX": 157.5,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -2113,12 +2113,12 @@
         "idle1": {
           "sheetSource": "sprites/workbench/baddy4.png",
           "source": {
-            "x": 287,
-            "y": 24,
-            "w": 260,
-            "h": 334
+            "x": 329,
+            "y": 34,
+            "w": 173,
+            "h": 301
           },
-          "anchorX": 417,
+          "anchorX": 415.5,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -2131,12 +2131,12 @@
         "idle2": {
           "sheetSource": "sprites/workbench/baddy4.png",
           "source": {
-            "x": 559,
-            "y": 24,
-            "w": 246,
-            "h": 334
+            "x": 589,
+            "y": 37,
+            "w": 176,
+            "h": 298
           },
-          "anchorX": 682,
+          "anchorX": 677,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -2149,12 +2149,12 @@
         "attack0": {
           "sheetSource": "sprites/workbench/baddy4.png",
           "source": {
-            "x": 812,
-            "y": 24,
-            "w": 348,
-            "h": 334
+            "x": 829,
+            "y": 39,
+            "w": 315,
+            "h": 298
           },
-          "anchorX": 986,
+          "anchorX": 986.5,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -2167,12 +2167,12 @@
         "attack1": {
           "sheetSource": "sprites/workbench/baddy4.png",
           "source": {
-            "x": 1167,
-            "y": 24,
-            "w": 330,
-            "h": 334
+            "x": 1194,
+            "y": 39,
+            "w": 284,
+            "h": 296
           },
-          "anchorX": 1332,
+          "anchorX": 1336,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -2185,12 +2185,12 @@
         "walk0": {
           "sheetSource": "sprites/workbench/baddy4.png",
           "source": {
-            "x": 24,
-            "y": 374,
-            "w": 254,
-            "h": 330
+            "x": 70,
+            "y": 394,
+            "w": 175,
+            "h": 297
           },
-          "anchorX": 151,
+          "anchorX": 157.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -2203,12 +2203,12 @@
         "walk1": {
           "sheetSource": "sprites/workbench/baddy4.png",
           "source": {
-            "x": 282,
-            "y": 374,
-            "w": 276,
-            "h": 330
+            "x": 325,
+            "y": 395,
+            "w": 179,
+            "h": 296
           },
-          "anchorX": 420,
+          "anchorX": 414.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -2221,12 +2221,12 @@
         "walk2": {
           "sheetSource": "sprites/workbench/baddy4.png",
           "source": {
-            "x": 562,
-            "y": 374,
-            "w": 250,
-            "h": 330
+            "x": 589,
+            "y": 396,
+            "w": 168,
+            "h": 295
           },
-          "anchorX": 687,
+          "anchorX": 673,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -2239,12 +2239,12 @@
         "walk3": {
           "sheetSource": "sprites/workbench/baddy4.png",
           "source": {
-            "x": 817,
-            "y": 374,
-            "w": 300,
-            "h": 330
+            "x": 845,
+            "y": 396,
+            "w": 272,
+            "h": 295
           },
-          "anchorX": 967,
+          "anchorX": 981,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -2258,11 +2258,11 @@
           "sheetSource": "sprites/workbench/baddy4.png",
           "source": {
             "x": 1122,
-            "y": 374,
-            "w": 270,
-            "h": 330
+            "y": 388,
+            "w": 209,
+            "h": 304
           },
-          "anchorX": 1257,
+          "anchorX": 1226.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -2275,12 +2275,12 @@
         "defeat0": {
           "sheetSource": "sprites/workbench/baddy4.png",
           "source": {
-            "x": 24,
-            "y": 724,
-            "w": 426,
-            "h": 280
+            "x": 40,
+            "y": 753,
+            "w": 369,
+            "h": 239
           },
-          "anchorX": 237,
+          "anchorX": 224.5,
           "sourceBaseline": 1034,
           "baseline": 315,
           "runtime": {
@@ -2293,12 +2293,12 @@
         "defeat1": {
           "sheetSource": "sprites/workbench/baddy4.png",
           "source": {
-            "x": 458,
-            "y": 724,
-            "w": 410,
-            "h": 280
+            "x": 488,
+            "y": 867,
+            "w": 380,
+            "h": 117
           },
-          "anchorX": 663,
+          "anchorX": 678,
           "sourceBaseline": 989,
           "baseline": 315,
           "runtime": {
@@ -2312,11 +2312,11 @@
           "sheetSource": "sprites/workbench/baddy4.png",
           "source": {
             "x": 874,
-            "y": 724,
-            "w": 426,
-            "h": 280
+            "y": 880,
+            "w": 320,
+            "h": 104
           },
-          "anchorX": 1087,
+          "anchorX": 1034,
           "sourceBaseline": 989,
           "baseline": 315,
           "runtime": {
@@ -2788,12 +2788,12 @@
         "idle0": {
           "sheetSource": "sprites/workbench/baddy5.png",
           "source": {
-            "x": 25,
-            "y": 24,
-            "w": 260,
-            "h": 334
+            "x": 79,
+            "y": 28,
+            "w": 174,
+            "h": 313
           },
-          "anchorX": 155,
+          "anchorX": 166,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -2806,12 +2806,12 @@
         "idle1": {
           "sheetSource": "sprites/workbench/baddy5.png",
           "source": {
-            "x": 287,
-            "y": 24,
-            "w": 260,
-            "h": 334
+            "x": 346,
+            "y": 30,
+            "w": 184,
+            "h": 311
           },
-          "anchorX": 417,
+          "anchorX": 438,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -2824,12 +2824,12 @@
         "idle2": {
           "sheetSource": "sprites/workbench/baddy5.png",
           "source": {
-            "x": 559,
+            "x": 601,
             "y": 24,
-            "w": 246,
-            "h": 334
+            "w": 184,
+            "h": 317
           },
-          "anchorX": 682,
+          "anchorX": 693,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -2842,12 +2842,12 @@
         "attack0": {
           "sheetSource": "sprites/workbench/baddy5.png",
           "source": {
-            "x": 812,
-            "y": 24,
-            "w": 348,
-            "h": 334
+            "x": 847,
+            "y": 30,
+            "w": 313,
+            "h": 311
           },
-          "anchorX": 986,
+          "anchorX": 1003.5,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -2861,11 +2861,11 @@
           "sheetSource": "sprites/workbench/baddy5.png",
           "source": {
             "x": 1167,
-            "y": 24,
-            "w": 330,
-            "h": 334
+            "y": 32,
+            "w": 278,
+            "h": 309
           },
-          "anchorX": 1332,
+          "anchorX": 1306,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -2878,12 +2878,12 @@
         "walk0": {
           "sheetSource": "sprites/workbench/baddy5.png",
           "source": {
-            "x": 24,
+            "x": 69,
             "y": 374,
-            "w": 254,
-            "h": 330
+            "w": 175,
+            "h": 303
           },
-          "anchorX": 151,
+          "anchorX": 156.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -2896,12 +2896,12 @@
         "walk1": {
           "sheetSource": "sprites/workbench/baddy5.png",
           "source": {
-            "x": 282,
+            "x": 319,
             "y": 374,
-            "w": 276,
-            "h": 330
+            "w": 191,
+            "h": 304
           },
-          "anchorX": 420,
+          "anchorX": 414.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -2914,12 +2914,12 @@
         "walk2": {
           "sheetSource": "sprites/workbench/baddy5.png",
           "source": {
-            "x": 562,
+            "x": 588,
             "y": 374,
-            "w": 250,
-            "h": 330
+            "w": 191,
+            "h": 303
           },
-          "anchorX": 687,
+          "anchorX": 683.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -2932,12 +2932,12 @@
         "walk3": {
           "sheetSource": "sprites/workbench/baddy5.png",
           "source": {
-            "x": 817,
+            "x": 839,
             "y": 374,
-            "w": 300,
-            "h": 330
+            "w": 278,
+            "h": 304
           },
-          "anchorX": 967,
+          "anchorX": 978,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -2951,11 +2951,11 @@
           "sheetSource": "sprites/workbench/baddy5.png",
           "source": {
             "x": 1122,
-            "y": 374,
-            "w": 270,
-            "h": 330
+            "y": 383,
+            "w": 199,
+            "h": 300
           },
-          "anchorX": 1257,
+          "anchorX": 1221.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -2968,12 +2968,12 @@
         "defeat0": {
           "sheetSource": "sprites/workbench/baddy5.png",
           "source": {
-            "x": 24,
-            "y": 724,
-            "w": 426,
-            "h": 280
+            "x": 57,
+            "y": 728,
+            "w": 348,
+            "h": 248
           },
-          "anchorX": 237,
+          "anchorX": 231,
           "sourceBaseline": 1034,
           "baseline": 315,
           "runtime": {
@@ -2986,12 +2986,12 @@
         "defeat1": {
           "sheetSource": "sprites/workbench/baddy5.png",
           "source": {
-            "x": 458,
-            "y": 724,
-            "w": 410,
-            "h": 280
+            "x": 485,
+            "y": 858,
+            "w": 383,
+            "h": 112
           },
-          "anchorX": 663,
+          "anchorX": 676.5,
           "sourceBaseline": 989,
           "baseline": 315,
           "runtime": {
@@ -3005,11 +3005,11 @@
           "sheetSource": "sprites/workbench/baddy5.png",
           "source": {
             "x": 874,
-            "y": 724,
-            "w": 426,
-            "h": 280
+            "y": 861,
+            "w": 326,
+            "h": 109
           },
-          "anchorX": 1087,
+          "anchorX": 1037,
           "sourceBaseline": 989,
           "baseline": 315,
           "runtime": {
@@ -3482,11 +3482,11 @@
           "sheetSource": "sprites/workbench/baddy6.png",
           "source": {
             "x": 25,
-            "y": 24,
-            "w": 260,
-            "h": 334
+            "y": 31,
+            "w": 215,
+            "h": 324
           },
-          "anchorX": 155,
+          "anchorX": 132.5,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -3499,12 +3499,12 @@
         "idle1": {
           "sheetSource": "sprites/workbench/baddy6.png",
           "source": {
-            "x": 287,
-            "y": 24,
-            "w": 260,
-            "h": 334
+            "x": 340,
+            "y": 34,
+            "w": 182,
+            "h": 321
           },
-          "anchorX": 417,
+          "anchorX": 431,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -3517,12 +3517,12 @@
         "idle2": {
           "sheetSource": "sprites/workbench/baddy6.png",
           "source": {
-            "x": 559,
-            "y": 24,
-            "w": 246,
-            "h": 334
+            "x": 563,
+            "y": 31,
+            "w": 233,
+            "h": 323
           },
-          "anchorX": 682,
+          "anchorX": 679.5,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -3535,12 +3535,12 @@
         "attack0": {
           "sheetSource": "sprites/workbench/baddy6.png",
           "source": {
-            "x": 812,
-            "y": 24,
-            "w": 348,
-            "h": 334
+            "x": 861,
+            "y": 31,
+            "w": 293,
+            "h": 321
           },
-          "anchorX": 986,
+          "anchorX": 1007.5,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -3553,12 +3553,12 @@
         "attack1": {
           "sheetSource": "sprites/workbench/baddy6.png",
           "source": {
-            "x": 1167,
-            "y": 24,
-            "w": 330,
-            "h": 334
+            "x": 1202,
+            "y": 31,
+            "w": 278,
+            "h": 321
           },
-          "anchorX": 1332,
+          "anchorX": 1341,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -3571,12 +3571,12 @@
         "walk0": {
           "sheetSource": "sprites/workbench/baddy6.png",
           "source": {
-            "x": 24,
-            "y": 374,
-            "w": 254,
-            "h": 330
+            "x": 60,
+            "y": 379,
+            "w": 177,
+            "h": 310
           },
-          "anchorX": 151,
+          "anchorX": 148.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -3589,12 +3589,12 @@
         "walk1": {
           "sheetSource": "sprites/workbench/baddy6.png",
           "source": {
-            "x": 282,
-            "y": 374,
-            "w": 276,
-            "h": 330
+            "x": 322,
+            "y": 379,
+            "w": 224,
+            "h": 321
           },
-          "anchorX": 420,
+          "anchorX": 434,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -3607,12 +3607,12 @@
         "walk2": {
           "sheetSource": "sprites/workbench/baddy6.png",
           "source": {
-            "x": 562,
-            "y": 374,
-            "w": 250,
-            "h": 330
+            "x": 586,
+            "y": 379,
+            "w": 189,
+            "h": 311
           },
-          "anchorX": 687,
+          "anchorX": 680.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -3625,12 +3625,12 @@
         "walk3": {
           "sheetSource": "sprites/workbench/baddy6.png",
           "source": {
-            "x": 817,
-            "y": 374,
-            "w": 300,
-            "h": 330
+            "x": 847,
+            "y": 379,
+            "w": 270,
+            "h": 321
           },
-          "anchorX": 967,
+          "anchorX": 982,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -3644,11 +3644,11 @@
           "sheetSource": "sprites/workbench/baddy6.png",
           "source": {
             "x": 1122,
-            "y": 374,
-            "w": 270,
-            "h": 330
+            "y": 379,
+            "w": 250,
+            "h": 311
           },
-          "anchorX": 1257,
+          "anchorX": 1247,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -3661,12 +3661,12 @@
         "defeat0": {
           "sheetSource": "sprites/workbench/baddy6.png",
           "source": {
-            "x": 24,
-            "y": 724,
-            "w": 426,
-            "h": 280
+            "x": 52,
+            "y": 726,
+            "w": 344,
+            "h": 253
           },
-          "anchorX": 237,
+          "anchorX": 224,
           "sourceBaseline": 1034,
           "baseline": 315,
           "runtime": {
@@ -3679,12 +3679,12 @@
         "defeat1": {
           "sheetSource": "sprites/workbench/baddy6.png",
           "source": {
-            "x": 458,
-            "y": 724,
-            "w": 410,
-            "h": 280
+            "x": 463,
+            "y": 858,
+            "w": 405,
+            "h": 110
           },
-          "anchorX": 663,
+          "anchorX": 665.5,
           "sourceBaseline": 989,
           "baseline": 315,
           "runtime": {
@@ -3698,11 +3698,11 @@
           "sheetSource": "sprites/workbench/baddy6.png",
           "source": {
             "x": 874,
-            "y": 724,
-            "w": 426,
-            "h": 280
+            "y": 858,
+            "w": 322,
+            "h": 110
           },
-          "anchorX": 1087,
+          "anchorX": 1035,
           "sourceBaseline": 989,
           "baseline": 315,
           "runtime": {
@@ -4174,12 +4174,12 @@
         "idle0": {
           "sheetSource": "sprites/workbench/baddy7.png",
           "source": {
-            "x": 25,
-            "y": 24,
-            "w": 260,
-            "h": 334
+            "x": 28,
+            "y": 33,
+            "w": 217,
+            "h": 313
           },
-          "anchorX": 155,
+          "anchorX": 136.5,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -4192,12 +4192,12 @@
         "idle1": {
           "sheetSource": "sprites/workbench/baddy7.png",
           "source": {
-            "x": 287,
-            "y": 24,
-            "w": 260,
-            "h": 334
+            "x": 343,
+            "y": 37,
+            "w": 185,
+            "h": 309
           },
-          "anchorX": 417,
+          "anchorX": 435.5,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -4210,12 +4210,12 @@
         "idle2": {
           "sheetSource": "sprites/workbench/baddy7.png",
           "source": {
-            "x": 559,
-            "y": 24,
-            "w": 246,
-            "h": 334
+            "x": 620,
+            "y": 33,
+            "w": 177,
+            "h": 313
           },
-          "anchorX": 682,
+          "anchorX": 708.5,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -4228,12 +4228,12 @@
         "attack0": {
           "sheetSource": "sprites/workbench/baddy7.png",
           "source": {
-            "x": 812,
-            "y": 24,
-            "w": 348,
-            "h": 334
+            "x": 828,
+            "y": 33,
+            "w": 328,
+            "h": 313
           },
-          "anchorX": 986,
+          "anchorX": 992,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -4246,12 +4246,12 @@
         "attack1": {
           "sheetSource": "sprites/workbench/baddy7.png",
           "source": {
-            "x": 1167,
-            "y": 24,
-            "w": 330,
-            "h": 334
+            "x": 1200,
+            "y": 32,
+            "w": 280,
+            "h": 314
           },
-          "anchorX": 1332,
+          "anchorX": 1340,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -4264,12 +4264,12 @@
         "walk0": {
           "sheetSource": "sprites/workbench/baddy7.png",
           "source": {
-            "x": 24,
-            "y": 374,
-            "w": 254,
-            "h": 330
+            "x": 28,
+            "y": 378,
+            "w": 203,
+            "h": 320
           },
-          "anchorX": 151,
+          "anchorX": 129.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -4282,12 +4282,12 @@
         "walk1": {
           "sheetSource": "sprites/workbench/baddy7.png",
           "source": {
-            "x": 282,
-            "y": 374,
-            "w": 276,
-            "h": 330
+            "x": 327,
+            "y": 378,
+            "w": 181,
+            "h": 311
           },
-          "anchorX": 420,
+          "anchorX": 417.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -4300,12 +4300,12 @@
         "walk2": {
           "sheetSource": "sprites/workbench/baddy7.png",
           "source": {
-            "x": 562,
-            "y": 374,
-            "w": 250,
-            "h": 330
+            "x": 594,
+            "y": 381,
+            "w": 172,
+            "h": 308
           },
-          "anchorX": 687,
+          "anchorX": 680,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -4318,12 +4318,12 @@
         "walk3": {
           "sheetSource": "sprites/workbench/baddy7.png",
           "source": {
-            "x": 817,
-            "y": 374,
-            "w": 300,
-            "h": 330
+            "x": 855,
+            "y": 381,
+            "w": 262,
+            "h": 308
           },
-          "anchorX": 967,
+          "anchorX": 986,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -4337,11 +4337,11 @@
           "sheetSource": "sprites/workbench/baddy7.png",
           "source": {
             "x": 1122,
-            "y": 374,
-            "w": 270,
-            "h": 330
+            "y": 393,
+            "w": 231,
+            "h": 296
           },
-          "anchorX": 1257,
+          "anchorX": 1237.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -4354,12 +4354,12 @@
         "defeat0": {
           "sheetSource": "sprites/workbench/baddy7.png",
           "source": {
-            "x": 24,
-            "y": 724,
-            "w": 426,
-            "h": 280
+            "x": 28,
+            "y": 739,
+            "w": 370,
+            "h": 238
           },
-          "anchorX": 237,
+          "anchorX": 213,
           "sourceBaseline": 1034,
           "baseline": 315,
           "runtime": {
@@ -4372,12 +4372,12 @@
         "defeat1": {
           "sheetSource": "sprites/workbench/baddy7.png",
           "source": {
-            "x": 458,
-            "y": 724,
-            "w": 410,
-            "h": 280
+            "x": 470,
+            "y": 864,
+            "w": 398,
+            "h": 107
           },
-          "anchorX": 663,
+          "anchorX": 669,
           "sourceBaseline": 989,
           "baseline": 315,
           "runtime": {
@@ -4391,11 +4391,11 @@
           "sheetSource": "sprites/workbench/baddy7.png",
           "source": {
             "x": 874,
-            "y": 724,
-            "w": 426,
-            "h": 280
+            "y": 864,
+            "w": 336,
+            "h": 107
           },
-          "anchorX": 1087,
+          "anchorX": 1042,
           "sourceBaseline": 989,
           "baseline": 315,
           "runtime": {
@@ -4867,12 +4867,12 @@
         "idle0": {
           "sheetSource": "sprites/workbench/baddy8.png",
           "source": {
-            "x": 25,
-            "y": 24,
-            "w": 260,
-            "h": 334
+            "x": 78,
+            "y": 47,
+            "w": 163,
+            "h": 299
           },
-          "anchorX": 155,
+          "anchorX": 159.5,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -4885,12 +4885,12 @@
         "idle1": {
           "sheetSource": "sprites/workbench/baddy8.png",
           "source": {
-            "x": 287,
-            "y": 24,
-            "w": 260,
-            "h": 334
+            "x": 301,
+            "y": 42,
+            "w": 246,
+            "h": 304
           },
-          "anchorX": 417,
+          "anchorX": 424,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -4904,9 +4904,9 @@
           "sheetSource": "sprites/workbench/baddy8.png",
           "source": {
             "x": 559,
-            "y": 24,
+            "y": 42,
             "w": 246,
-            "h": 334
+            "h": 304
           },
           "anchorX": 682,
           "sourceBaseline": 334,
@@ -4922,11 +4922,11 @@
           "sheetSource": "sprites/workbench/baddy8.png",
           "source": {
             "x": 812,
-            "y": 24,
-            "w": 348,
-            "h": 334
+            "y": 44,
+            "w": 312,
+            "h": 302
           },
-          "anchorX": 986,
+          "anchorX": 968,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -4939,12 +4939,12 @@
         "attack1": {
           "sheetSource": "sprites/workbench/baddy8.png",
           "source": {
-            "x": 1167,
-            "y": 24,
-            "w": 330,
-            "h": 334
+            "x": 1181,
+            "y": 44,
+            "w": 266,
+            "h": 301
           },
-          "anchorX": 1332,
+          "anchorX": 1314,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -4957,12 +4957,12 @@
         "walk0": {
           "sheetSource": "sprites/workbench/baddy8.png",
           "source": {
-            "x": 24,
-            "y": 374,
-            "w": 254,
-            "h": 330
+            "x": 64,
+            "y": 386,
+            "w": 158,
+            "h": 295
           },
-          "anchorX": 151,
+          "anchorX": 143,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -4975,12 +4975,12 @@
         "walk1": {
           "sheetSource": "sprites/workbench/baddy8.png",
           "source": {
-            "x": 282,
-            "y": 374,
-            "w": 276,
-            "h": 330
+            "x": 319,
+            "y": 386,
+            "w": 180,
+            "h": 296
           },
-          "anchorX": 420,
+          "anchorX": 409,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -4993,12 +4993,12 @@
         "walk2": {
           "sheetSource": "sprites/workbench/baddy8.png",
           "source": {
-            "x": 562,
-            "y": 374,
-            "w": 250,
-            "h": 330
+            "x": 572,
+            "y": 388,
+            "w": 175,
+            "h": 294
           },
-          "anchorX": 687,
+          "anchorX": 659.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -5011,12 +5011,12 @@
         "walk3": {
           "sheetSource": "sprites/workbench/baddy8.png",
           "source": {
-            "x": 817,
-            "y": 374,
-            "w": 300,
-            "h": 330
+            "x": 819,
+            "y": 388,
+            "w": 298,
+            "h": 294
           },
-          "anchorX": 967,
+          "anchorX": 968,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -5030,11 +5030,11 @@
           "sheetSource": "sprites/workbench/baddy8.png",
           "source": {
             "x": 1122,
-            "y": 374,
-            "w": 270,
-            "h": 330
+            "y": 397,
+            "w": 200,
+            "h": 284
           },
-          "anchorX": 1257,
+          "anchorX": 1222,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -5047,12 +5047,12 @@
         "defeat0": {
           "sheetSource": "sprites/workbench/baddy8.png",
           "source": {
-            "x": 24,
-            "y": 724,
-            "w": 426,
-            "h": 280
+            "x": 58,
+            "y": 746,
+            "w": 339,
+            "h": 227
           },
-          "anchorX": 237,
+          "anchorX": 227.5,
           "sourceBaseline": 1034,
           "baseline": 315,
           "runtime": {
@@ -5065,12 +5065,12 @@
         "defeat1": {
           "sheetSource": "sprites/workbench/baddy8.png",
           "source": {
-            "x": 458,
-            "y": 724,
-            "w": 410,
-            "h": 280
+            "x": 474,
+            "y": 728,
+            "w": 394,
+            "h": 262
           },
-          "anchorX": 663,
+          "anchorX": 671,
           "sourceBaseline": 989,
           "baseline": 315,
           "runtime": {
@@ -5084,11 +5084,11 @@
           "sheetSource": "sprites/workbench/baddy8.png",
           "source": {
             "x": 874,
-            "y": 724,
-            "w": 426,
-            "h": 280
+            "y": 849,
+            "w": 303,
+            "h": 118
           },
-          "anchorX": 1087,
+          "anchorX": 1025.5,
           "sourceBaseline": 989,
           "baseline": 315,
           "runtime": {
@@ -5560,12 +5560,12 @@
         "idle0": {
           "sheetSource": "sprites/workbench/baddy9.png",
           "source": {
-            "x": 25,
-            "y": 24,
-            "w": 260,
-            "h": 334
+            "x": 70,
+            "y": 41,
+            "w": 172,
+            "h": 292
           },
-          "anchorX": 155,
+          "anchorX": 156,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -5578,12 +5578,12 @@
         "idle1": {
           "sheetSource": "sprites/workbench/baddy9.png",
           "source": {
-            "x": 287,
-            "y": 24,
-            "w": 260,
-            "h": 334
+            "x": 335,
+            "y": 42,
+            "w": 212,
+            "h": 291
           },
-          "anchorX": 417,
+          "anchorX": 441,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -5596,12 +5596,12 @@
         "idle2": {
           "sheetSource": "sprites/workbench/baddy9.png",
           "source": {
-            "x": 559,
-            "y": 24,
-            "w": 246,
-            "h": 334
+            "x": 608,
+            "y": 44,
+            "w": 180,
+            "h": 289
           },
-          "anchorX": 682,
+          "anchorX": 698,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -5614,12 +5614,12 @@
         "attack0": {
           "sheetSource": "sprites/workbench/baddy9.png",
           "source": {
-            "x": 812,
-            "y": 24,
-            "w": 348,
-            "h": 334
+            "x": 854,
+            "y": 41,
+            "w": 306,
+            "h": 292
           },
-          "anchorX": 986,
+          "anchorX": 1007,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -5633,11 +5633,11 @@
           "sheetSource": "sprites/workbench/baddy9.png",
           "source": {
             "x": 1167,
-            "y": 24,
-            "w": 330,
-            "h": 334
+            "y": 44,
+            "w": 226,
+            "h": 287
           },
-          "anchorX": 1332,
+          "anchorX": 1280,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -5650,12 +5650,12 @@
         "walk0": {
           "sheetSource": "sprites/workbench/baddy9.png",
           "source": {
-            "x": 24,
-            "y": 374,
-            "w": 254,
-            "h": 330
+            "x": 68,
+            "y": 382,
+            "w": 173,
+            "h": 291
           },
-          "anchorX": 151,
+          "anchorX": 154.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -5668,12 +5668,12 @@
         "walk1": {
           "sheetSource": "sprites/workbench/baddy9.png",
           "source": {
-            "x": 282,
-            "y": 374,
-            "w": 276,
-            "h": 330
+            "x": 332,
+            "y": 383,
+            "w": 171,
+            "h": 290
           },
-          "anchorX": 420,
+          "anchorX": 417.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -5686,12 +5686,12 @@
         "walk2": {
           "sheetSource": "sprites/workbench/baddy9.png",
           "source": {
-            "x": 562,
-            "y": 374,
-            "w": 250,
-            "h": 330
+            "x": 592,
+            "y": 384,
+            "w": 170,
+            "h": 289
           },
-          "anchorX": 687,
+          "anchorX": 677,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -5704,12 +5704,12 @@
         "walk3": {
           "sheetSource": "sprites/workbench/baddy9.png",
           "source": {
-            "x": 817,
-            "y": 374,
-            "w": 300,
-            "h": 330
+            "x": 839,
+            "y": 384,
+            "w": 278,
+            "h": 289
           },
-          "anchorX": 967,
+          "anchorX": 978,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -5723,11 +5723,11 @@
           "sheetSource": "sprites/workbench/baddy9.png",
           "source": {
             "x": 1122,
-            "y": 374,
-            "w": 270,
-            "h": 330
+            "y": 400,
+            "w": 145,
+            "h": 280
           },
-          "anchorX": 1257,
+          "anchorX": 1194.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -5740,12 +5740,12 @@
         "defeat0": {
           "sheetSource": "sprites/workbench/baddy9.png",
           "source": {
-            "x": 24,
-            "y": 724,
-            "w": 426,
-            "h": 280
+            "x": 69,
+            "y": 736,
+            "w": 319,
+            "h": 246
           },
-          "anchorX": 237,
+          "anchorX": 228.5,
           "sourceBaseline": 1034,
           "baseline": 315,
           "runtime": {
@@ -5758,12 +5758,12 @@
         "defeat1": {
           "sheetSource": "sprites/workbench/baddy9.png",
           "source": {
-            "x": 458,
-            "y": 724,
-            "w": 410,
-            "h": 280
+            "x": 513,
+            "y": 864,
+            "w": 355,
+            "h": 102
           },
-          "anchorX": 663,
+          "anchorX": 690.5,
           "sourceBaseline": 989,
           "baseline": 315,
           "runtime": {
@@ -5777,11 +5777,11 @@
           "sheetSource": "sprites/workbench/baddy9.png",
           "source": {
             "x": 874,
-            "y": 724,
-            "w": 426,
-            "h": 280
+            "y": 872,
+            "w": 285,
+            "h": 94
           },
-          "anchorX": 1087,
+          "anchorX": 1016.5,
           "sourceBaseline": 989,
           "baseline": 315,
           "runtime": {
@@ -6253,12 +6253,12 @@
         "idle0": {
           "sheetSource": "sprites/workbench/baddy10.png",
           "source": {
-            "x": 25,
-            "y": 24,
-            "w": 260,
-            "h": 334
+            "x": 72,
+            "y": 37,
+            "w": 156,
+            "h": 310
           },
-          "anchorX": 155,
+          "anchorX": 150,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -6271,12 +6271,12 @@
         "idle1": {
           "sheetSource": "sprites/workbench/baddy10.png",
           "source": {
-            "x": 282,
-            "y": 24,
-            "w": 254,
-            "h": 334
+            "x": 323,
+            "y": 40,
+            "w": 166,
+            "h": 307
           },
-          "anchorX": 409,
+          "anchorX": 406,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -6289,12 +6289,12 @@
         "idle2": {
           "sheetSource": "sprites/workbench/baddy10.png",
           "source": {
-            "x": 542,
-            "y": 24,
-            "w": 264,
-            "h": 334
+            "x": 560,
+            "y": 39,
+            "w": 172,
+            "h": 308
           },
-          "anchorX": 674,
+          "anchorX": 646,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -6307,12 +6307,12 @@
         "attack0": {
           "sheetSource": "sprites/workbench/baddy10.png",
           "source": {
-            "x": 812,
-            "y": 24,
-            "w": 348,
-            "h": 334
+            "x": 822,
+            "y": 31,
+            "w": 338,
+            "h": 312
           },
-          "anchorX": 986,
+          "anchorX": 991,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -6326,11 +6326,11 @@
           "sheetSource": "sprites/workbench/baddy10.png",
           "source": {
             "x": 1167,
-            "y": 24,
-            "w": 330,
-            "h": 334
+            "y": 33,
+            "w": 236,
+            "h": 310
           },
-          "anchorX": 1332,
+          "anchorX": 1285,
           "sourceBaseline": 334,
           "baseline": 315,
           "runtime": {
@@ -6343,12 +6343,12 @@
         "walk0": {
           "sheetSource": "sprites/workbench/baddy10.png",
           "source": {
-            "x": 24,
-            "y": 374,
-            "w": 254,
-            "h": 330
+            "x": 70,
+            "y": 399,
+            "w": 165,
+            "h": 286
           },
-          "anchorX": 151,
+          "anchorX": 152.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -6361,12 +6361,12 @@
         "walk1": {
           "sheetSource": "sprites/workbench/baddy10.png",
           "source": {
-            "x": 282,
-            "y": 374,
-            "w": 276,
-            "h": 330
+            "x": 321,
+            "y": 400,
+            "w": 171,
+            "h": 285
           },
-          "anchorX": 420,
+          "anchorX": 406.5,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -6379,12 +6379,12 @@
         "walk2": {
           "sheetSource": "sprites/workbench/baddy10.png",
           "source": {
-            "x": 562,
-            "y": 374,
-            "w": 250,
-            "h": 330
+            "x": 572,
+            "y": 400,
+            "w": 240,
+            "h": 285
           },
-          "anchorX": 687,
+          "anchorX": 692,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -6398,11 +6398,11 @@
           "sheetSource": "sprites/workbench/baddy10.png",
           "source": {
             "x": 812,
-            "y": 374,
-            "w": 190,
-            "h": 330
+            "y": 400,
+            "w": 164,
+            "h": 285
           },
-          "anchorX": 907,
+          "anchorX": 894,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -6416,11 +6416,11 @@
           "sheetSource": "sprites/workbench/baddy10.png",
           "source": {
             "x": 1082,
-            "y": 374,
-            "w": 245,
-            "h": 330
+            "y": 402,
+            "w": 198,
+            "h": 286
           },
-          "anchorX": 1204.5,
+          "anchorX": 1181,
           "sourceBaseline": 684,
           "baseline": 315,
           "runtime": {
@@ -6433,12 +6433,12 @@
         "defeat0": {
           "sheetSource": "sprites/workbench/baddy10.png",
           "source": {
-            "x": 24,
-            "y": 724,
-            "w": 426,
-            "h": 280
+            "x": 66,
+            "y": 738,
+            "w": 322,
+            "h": 238
           },
-          "anchorX": 237,
+          "anchorX": 227,
           "sourceBaseline": 1034,
           "baseline": 315,
           "runtime": {
@@ -6451,12 +6451,12 @@
         "defeat1": {
           "sheetSource": "sprites/workbench/baddy10.png",
           "source": {
-            "x": 458,
-            "y": 724,
-            "w": 410,
-            "h": 280
+            "x": 469,
+            "y": 868,
+            "w": 399,
+            "h": 104
           },
-          "anchorX": 663,
+          "anchorX": 668.5,
           "sourceBaseline": 989,
           "baseline": 315,
           "runtime": {
@@ -6470,11 +6470,11 @@
           "sheetSource": "sprites/workbench/baddy10.png",
           "source": {
             "x": 874,
-            "y": 724,
-            "w": 252,
-            "h": 280
+            "y": 876,
+            "w": 232,
+            "h": 88
           },
-          "anchorX": 1000,
+          "anchorX": 990,
           "sourceBaseline": 989,
           "baseline": 315,
           "runtime": {

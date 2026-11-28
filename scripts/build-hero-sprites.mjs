@@ -21,7 +21,7 @@ try {
       const isPink=(r,g,b)=>r>60&&b>15&&r>g*1.45&&b>g*1.05&&Math.abs(r-b)<240;
       for(let i=0;i<d.length;i+=4)if(isPink(d[i],d[i+1],d[i+2])||d[i+3]<96)d[i+3]=0;
       ctx.putImageData(pixels,0,0);
-      const atlas=document.createElement('canvas');atlas.width=3200;atlas.height=special?512:2816;const out=atlas.getContext('2d');const frames=[];let index=0;
+      const atlas=document.createElement('canvas');atlas.width=3200;atlas.height=special?512:3328;const out=atlas.getContext('2d');const frames=[];let index=0;
       for(const [rowTop,bottom,xs] of rows) for(let cell=0;cell<xs.length-1;cell++){
         const top=!special&&index===17?rowTop-16:rowTop;
         const left=xs[cell]+2,right=xs[cell+1]-2,w=right-left,h=bottom-top;
@@ -65,6 +65,45 @@ try {
           out.imageSmoothingEnabled=false;out.save();out.beginPath();out.rect(rx,ry,640,256);out.clip();out.drawImage(crop,0,0,cw,ch,rx+(640-dw)/2,ry+244-dh,dw,dh);out.restore();
           frames.push({index:targetIndex,name:`walk${pose+3}`,sheetSource:additionsPath,source:{x:sx+minX,y:minY,w:cw,h:ch},anchorX:cw/2,baseline:ch,runtime:{x:rx,y:ry,w:640,h:256},phaseMirrored:pose===1});
         }
+        const gaitPath=`sprites/workbench/player_${hero}-gait-cycles.png`;
+        const gait=new Image();gait.src=gaitPath;await gait.decode();
+        const gaitCells=[...['walk5','walk6','walk7'].map((name,i)=>({name,sourceIndex:[0,3,6][i],targetIndex:52+i})),...Array.from({length:8},(_,i)=>({name:`run${i}`,sourceIndex:8+i,targetIndex:55+i}))];
+        for(const pose of gaitCells){
+          const sx=Math.round((pose.sourceIndex%4)*gait.width/4),sy=Math.round(Math.floor(pose.sourceIndex/4)*gait.height/4);
+          const ex=Math.round(((pose.sourceIndex%4)+1)*gait.width/4),ey=Math.round((Math.floor(pose.sourceIndex/4)+1)*gait.height/4);
+          const sw=ex-sx,sh=ey-sy,cell=document.createElement('canvas');cell.width=sw;cell.height=sh;
+          const cctx=cell.getContext('2d',{willReadFrequently:true});cctx.drawImage(gait,sx,sy,sw,sh,0,0,sw,sh);
+          const pixels=cctx.getImageData(0,0,sw,sh),px=pixels.data;
+          for(let p=0;p<px.length;p+=4)if(isPink(px[p],px[p+1],px[p+2])||px[p+3]<96)px[p+3]=0;
+          cctx.putImageData(pixels,0,0);
+          const seen=new Uint8Array(sw*sh),components=[];
+          for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){
+            const start=y*sw+x;if(seen[start]||px[start*4+3]<96)continue;
+            const stack=[start];seen[start]=1;let left=x,right=x,top=y,bottom=y;
+            for(let head=0;head<stack.length;head++){
+              const at=stack[head],cx=at%sw,cy=Math.floor(at/sw);left=Math.min(left,cx);right=Math.max(right,cx);top=Math.min(top,cy);bottom=Math.max(bottom,cy);
+              for(let oy=-1;oy<=1;oy++)for(let ox=-1;ox<=1;ox++){
+                if(!ox&&!oy)continue;const nx=cx+ox,ny=cy+oy;if(nx<0||nx>=sw||ny<0||ny>=sh)continue;
+                const next=ny*sw+nx;if(!seen[next]&&px[next*4+3]>=96){seen[next]=1;stack.push(next);}
+              }
+            }
+            components.push({pixels:stack,count:stack.length,left,right,top,bottom});
+          }
+          if(!components.length)throw Error(`Empty gait pose for ${hero}/${pose.name}`);
+          const body=components.reduce((largest,part)=>part.count>largest.count?part:largest,components[0]);
+          const footParts=components.filter(part=>part===body||(part.count>=12&&part.bottom>=body.bottom-28&&part.top<=body.bottom+3&&part.right>=body.left-24&&part.left<=body.right+24&&part.left<=body.right&&part.right>=body.left));
+          for(const part of components)if(!footParts.includes(part))for(const at of part.pixels)px[at*4+3]=0;
+          let left=sw,top=sh,right=-1,bottom=-1;
+          for(const part of footParts)for(const at of part.pixels){const x=at%sw,y=Math.floor(at/sw);left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);}
+          if(right<left||bottom<top)throw Error(`Could not measure gait pose for ${hero}/${pose.name}`);
+          let footLeft=sw,footRight=-1;
+          for(const part of footParts)for(const at of part.pixels){const x=at%sw,y=Math.floor(at/sw);if(y>=bottom-18){footLeft=Math.min(footLeft,x);footRight=Math.max(footRight,x);}}
+          const anchor=(footLeft+footRight)/2,cw=right-left+1,ch=bottom-top+1;
+          const target=pose.targetIndex,rx=(target%5)*640,ry=Math.floor(target/5)*256,scale=Math.min(520/cw,210/ch),dw=cw*scale,dh=ch*scale;
+          out.imageSmoothingEnabled=false;out.save();out.beginPath();out.rect(rx,ry,640,256);out.clip();
+          out.drawImage(cell,left,top,cw,ch,rx+320+(left-anchor)*scale,ry+244-dh,dw,dh);out.restore();
+          frames.push({index:target,name:pose.name,sheetSource:gaitPath,source:{x:sx+left,y:sy+top,w:cw,h:ch},anchorX:sx+anchor,baseline:sy+bottom,runtime:{x:rx,y:ry,w:640,h:256},gaitCell:pose.sourceIndex});
+        }
       }
       const expandedPath=`sprites/workbench/player_${hero}-expanded-poses-transparent.png`;
       const expanded=new Image();expanded.src=expandedPath;await expanded.decode();
@@ -100,5 +139,5 @@ try {
     manifest[hero]={source:`sprites/workbench/player_${hero}.png`,frames:result.frames,specialSource:`sprites/workbench/player_${hero}-special.png`,specialFrames:special.frames};
   }
   await fs.writeFile('sprites/runtime/hero-frames.json',JSON.stringify({cell:{w:640,h:256,anchorX:320,baseline:244},heroes:manifest},null,2)+'\n');
-  console.log('Built 52 base poses and 8 special poses for each of five heroes from copied source sheets and supplemental animation art.');
+  console.log('Built 63 base poses, including eight-pose walk and run clips, and eight special poses for each of five heroes.');
 }finally{await browser.close();}

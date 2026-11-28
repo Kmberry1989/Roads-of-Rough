@@ -9,7 +9,9 @@ window.RoughSprites = (() => {
   };
   const heroFrame = (i) => ({ x: (i % 5) * 640, y: Math.floor(i / 5) * 256, w: 640, h: 256 });
   const heroFrames = {
-    idle: [25, 26, 27, 28, 29, 28, 27, 26].map(heroFrame), walk: [12, 51, 13, 50, 14].map(heroFrame),
+    idle: [25, 26, 27, 28, 29, 28, 27, 26].map(heroFrame),
+    walk: [12, 52, 51, 13, 53, 50, 14, 54].map(heroFrame),
+    run: [55, 56, 57, 58, 59, 60, 61, 62].map(heroFrame),
     punch: [30, 31, 32, 33, 34].map(heroFrame), kick: [6, 7, 9, 10, 11].map(heroFrame),
     hurt: [35, 36, 37, 38, 39].map(heroFrame), defeat: [40, 41, 42, 43, 44].map(heroFrame),
     victory: [45, 46, 47, 48, 49].map(heroFrame),

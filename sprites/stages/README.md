@@ -11,7 +11,11 @@ Each campaign district has a dedicated panoramic street scene, composited as its
 | Skyway Heights | `skyway-heights.png` | Elevated transit, skybridges, glass towers |
 | Floodways | `floodways.png` | Flood gates, pump station, canal walls |
 | Crown Terminal | `crown-terminal.png` | Art-deco station facade, columns, clock |
+| Redline Depot | `redline-depot.png` | Elevated rail platform, stopped train, rain-slick tracks |
+| Glass Gardens | `glass-gardens.png` | Glass conservatory, indoor trees, flowering paths |
 
 Generated images are wide panoramas; the runtime preserves their aspect ratio and alternates mirrored repeats to soften tile seams. `game.js` supplies the per-district color grade and composes the shared road layers in front.
 
 Downtown's refreshed art was generated from the original arcade-and-pawnshop scene. The original `sprites/backdrop_city.png` remains unchanged.
+
+Redline Depot and Glass Gardens use generated painterly PNG panoramas and stage-specific rain/petal ambience. The source images are retained under the Codex generated-images folder; runtime assets are the PNGs listed above.

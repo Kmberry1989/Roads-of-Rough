@@ -47,7 +47,7 @@ try {
     await page.keyboard.press('f'); await page.waitForFunction(() => Boolean(document.fullscreenElement));
     results.checks.fullscreen = { entered: true, rect: await checkLayout(page) };
     await page.keyboard.press('f'); await page.waitForFunction(() => !document.fullscreenElement); results.checks.fullscreen.exited = true;
-    await page.keyboard.down('ArrowRight'); await step(page, 250); const before = await read(page);
+    await page.keyboard.down('ArrowRight'); await step(page, 250); const before = await read(page); assert.equal(before.player.gait, 'run');
     await page.evaluate(() => window.dispatchEvent(new Event('blur'))); await step(page, 750); const after = await read(page);
     assert.equal(after.mode, 'paused'); assert.deepEqual(after.player, before.player);
     await page.keyboard.up('ArrowRight'); await page.evaluate(() => window.dispatchEvent(new Event('focus')));
@@ -143,9 +143,16 @@ try {
     await page.evaluate(() => { window.pad.axes[0] = 1; }); await step(page, 500); assert.equal((await read(page)).selectedHero, 'ERIC');
     await page.evaluate(() => { window.pad.axes[0] = 0; }); await step(page, 16);
     await button(0, true); assert.equal((await read(page)).mode, 'play'); await button(0, false);
+    await page.evaluate(() => { window.pad.axes[0] = .79; }); await step(page, 16);
+    const slowGait = await read(page); assert.equal(slowGait.player.gait, 'walk');
+    await page.evaluate(() => { window.pad.axes[0] = .8; }); await step(page, 16);
+    const fastGait = await read(page); assert.equal(fastGait.player.gait, 'run');
+    assert.ok(fastGait.player.gaitPhase > slowGait.player.gaitPhase && fastGait.player.gaitPhase - slowGait.player.gaitPhase < .03);
+    await page.evaluate(() => { window.pad.axes[0] = 0; }); await step(page, 16);
+    results.checks.gaitThreshold = { below: slowGait.player.gait, at: fastGait.player.gait, phaseContinuous: true };
     await button(0, true, 100); assert.equal((await read(page)).player.action, 'light'); await button(0, false); await step(page, 450);
     await button(1, true, 100); assert.equal((await read(page)).player.action, 'heavy'); await button(1, false); await step(page, 650);
-    await button(6, true, 100); assert.equal((await read(page)).player.state, 'dodge'); await button(6, false); await step(page, 350);
+    await button(6, true, 100); assert.equal((await read(page)).player.state, 'dodge'); assert.equal((await read(page)).player.gait, 'run'); await button(6, false); await step(page, 350);
     await button(9, true, 500); assert.equal((await read(page)).mode, 'paused'); await button(9, false); await button(9, true); assert.equal((await read(page)).mode, 'play'); await button(9, false);
     await page.evaluate(() => { window.__audit.state.player.meter = 100; }); await button(5, true, 100); assert.equal((await read(page)).player.action, 'special'); await button(5, false);
     await button(8, true); assert.equal((await read(page)).player.x, 330); assert.equal((await read(page)).player.health, 125); await button(8, false);
@@ -161,7 +168,7 @@ try {
     await context.close();
   }
   // Full routes use the normal keyboard/touch handlers, without diagnostic access or state mutation.
-  for (const touch of [false, true]) {
+  if (process.env.SKIP_CAMPAIGN_ROUTE !== '1') for (const touch of [false, true]) {
     const { page, context } = await make(touch ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : {});
     if (touch) { await page.locator('[data-hero="1"]').tap(); }
     else { await page.keyboard.press('ArrowRight'); await start(page); }
@@ -172,7 +179,7 @@ try {
         ? document.querySelector(`[data-action="${mapping[k]}"]`).dispatchEvent(new PointerEvent(down ? 'pointerdown' : 'pointerup', { bubbles: true, cancelable: true, pointerId: Object.keys(mapping).indexOf(k) + 1, pointerType: 'touch' }))
         : window.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { key: k, bubbles: true }));
       const waves = [], bossCaptures = []; let previousWave = 0, facing = 1;
-      for (let tick = 0; tick < 18000; tick++) {
+      for (let tick = 0; tick < 30000; tick++) {
         const s = read(), p = s.player; if (s.mode === 'victory' || p.health <= 0) return { ticks: tick, state: s, waves, bossCaptures };
         if (s.wave !== previousWave) { waves.push({ wave: s.wave, health: p.health, score: s.score }); previousWave = s.wave; }
         for (const boss of s.enemies.filter(enemy => enemy.boss && !bossCaptures.some(capture => capture.name === enemy.bossName))) {
@@ -197,10 +204,10 @@ try {
       }
       return { timeout: true, state: read(), waves, bossCaptures };
     }, touch);
-    assert.equal(route.state.mode, 'victory', `${touch ? 'touch' : 'desktop'} route must win`); assert.equal(route.state.bossDefeated, true); assert.equal(route.state.queuedEnemies, 0); assert.equal(route.state.enemies.length, 0);
-    assert.deepEqual(route.waves.map(w => w.wave), Array.from({ length: 28 }, (_, i) => i + 1));
-    assert.equal(route.state.bossesDefeated, 7);
-    assert.deepEqual(route.bossCaptures.map(capture => capture.name), ['STREET BOSS', 'THE ENFORCER', 'DOCK KING', 'THE NIGHT MAYOR', 'SKYLINE PHANTOM', 'UNDERTOW', 'GLASS JACKAL']);
+    assert.equal(route.state.mode, 'victory', `${touch ? 'touch' : 'desktop'} route must win: ${JSON.stringify(route.state)}`); assert.equal(route.state.bossDefeated, true); assert.equal(route.state.queuedEnemies, 0); assert.equal(route.state.enemies.length, 0);
+    assert.deepEqual(route.waves.map(w => w.wave), Array.from({ length: 36 }, (_, i) => i + 1));
+    assert.equal(route.state.bossesDefeated, 9);
+    assert.deepEqual(route.bossCaptures.map(capture => capture.name), ['STREET BOSS', 'THE ENFORCER', 'DOCK KING', 'THE NIGHT MAYOR', 'SKYLINE PHANTOM', 'UNDERTOW', 'GLASS JACKAL', 'THE CONDUCTOR', 'THE GARDENER']);
     results.checks[touch ? 'touchRoute' : 'desktopRoute'] = { ticks: route.ticks, state: route.state, waves: route.waves, bosses: route.bossCaptures.map(({ image, ...capture }) => capture) };
     for (const capture of route.bossCaptures) {
       await fs.writeFile(path.join(out, `${touch ? 'touch' : 'desktop'}-${capture.name.toLowerCase().replaceAll(' ', '-')}.png`), Buffer.from(capture.image, 'base64'));

@@ -35,16 +35,22 @@
     { name: 'SKYWAY HEIGHTS', boss: 'SKYLINE PHANTOM', background: 'stages/skyway-heights.png', sky: '#101b31', grade: 'rgba(55,91,170,.1)' },
     { name: 'FLOODWAYS', boss: 'UNDERTOW', background: 'stages/floodways.png', sky: '#071d25', grade: 'rgba(15,125,138,.1)' },
     { name: 'CROWN TERMINAL', boss: 'GLASS JACKAL', background: 'stages/crown-terminal.png', sky: '#251728', grade: 'rgba(194,100,49,.09)' },
+    { name: 'REDLINE DEPOT', boss: 'THE CONDUCTOR', background: 'stages/redline-depot.png', sky: '#1b1015', grade: 'rgba(196,48,52,.12)', weather: 'rain' },
+    { name: 'GLASS GARDENS', boss: 'THE GARDENER', background: 'stages/glass-gardens.png', sky: '#10251f', grade: 'rgba(48,177,129,.1)', weather: 'petals' },
   ];
   const WAVES_PER_CAMPAIGN = WAVES_PER_LEVEL * LEVELS.length;
   const LEVEL_LENGTH = 5000;
   const WORLD_WIDTH = LEVEL_LENGTH * LEVELS.length;
   const WEAPON_SHEET = 'runtime/weapons/weapons-intact.png';
   const BROKEN_WEAPON_SHEET = 'runtime/weapons/weapons-broken.png';
+  const VEHICLE_SHEET = 'runtime/vehicles.png';
   const WEAPONS = [
     { id: 'pipe', name: 'STEEL PIPE', frame: 0, damage: 1.34, reach: 34, durability: 7, color: '#5de7ff' },
     { id: 'bat', name: 'BASEBALL BAT', frame: 1, damage: 1.58, reach: 45, durability: 6, color: '#ffcf65' },
     { id: 'chain', name: 'CHAIN', frame: 2, damage: 1.22, reach: 58, durability: 5, color: '#bf9aff' },
+    { id: 'wrench', name: 'MONKEY WRENCH', frame: 3, damage: 1.42, reach: 40, durability: 9, knockback: 1.05, color: '#8dffc0' },
+    { id: 'hockey-stick', name: 'HOCKEY STICK', frame: 4, damage: 1.16, reach: 76, durability: 5, knockback: .9, color: '#ff83b7' },
+    { id: 'sign', name: 'STREET SIGN', frame: 5, damage: 1.82, reach: 54, durability: 3, knockback: 1.5, color: '#ff795e' },
   ];
   const FLOOR_TOP = 430;
   const FLOOR_BOTTOM = 635;
@@ -66,6 +72,7 @@
     grunt: { windup: .36, active: .14, recovery: .28, range: 88, damage: 8, color: '#ff5f83', label: 'STRIKE' },
     rusher: { windup: .24, active: .12, recovery: .22, range: 102, damage: 8, color: '#5de7ff', label: 'RUSH' },
     bruiser: { windup: .58, active: .18, recovery: .42, range: 118, damage: 14, color: '#ffc247', label: 'HEAVY' },
+    tank: { windup: .9, active: .95, recovery: .72, range: 390, damage: 20, color: '#ff7748', label: 'ARMORED CHARGE' },
     boss: { windup: .78, active: .22, recovery: .55, range: 148, damage: 20, color: '#ff315f', label: 'BOSS BREAK' },
     thrower: { windup: .95, active: .16, recovery: .75, range: 540, damage: 12, color: '#a7ff67', label: 'BOTTLE • MOVE!' },
   };
@@ -77,6 +84,8 @@
     { windup: .82, active: .26, recovery: .64, range: 198, damage: 30, color: '#9b8bff', label: 'PHANTOM STRIKE' },
     { windup: .88, active: .3, recovery: .62, range: 190, damage: 32, color: '#36e0d1', label: 'UNDERTOW CRASH' },
     { windup: .68, active: .34, recovery: .7, range: 210, damage: 34, color: '#ffcf65', label: 'SHATTER DASH' },
+    { windup: .78, active: .35, recovery: .72, range: 218, damage: 35, color: '#ff665e', label: 'LAST TRAIN' },
+    { windup: .98, active: .28, recovery: .86, range: 202, damage: 36, color: '#8cffbc', label: 'THORN CIRCLE' },
   ];
   function attackFor(enemy) { return enemy.boss ? BOSS_ATTACKS[enemy.bossLevel] : ENEMY_ATTACKS[enemy.type]; }
 
@@ -251,6 +260,8 @@
     partner: null,
     enemies: [],
     projectiles: [],
+    vehicles: [],
+    vehicleEvents: [],
     weaponPickups: [],
     effects: [],
     particles: [],
@@ -310,7 +321,7 @@
         resolve(surface);
       };
       image.onerror = () => { assets.failed += 1; resolve(null); };
-      image.src = PATH + (HEROES.some(hero => hero.base === name || hero.special === name) ? 'runtime/' : '') + name + '?v=20261126-downtown-polish';
+      image.src = PATH + (HEROES.some(hero => hero.base === name || hero.special === name) ? 'runtime/' : '') + name + '?v=20261128-city-traffic-combos';
     });
   }
 
@@ -322,6 +333,7 @@
       ...LEVELS.map((level) => [level.background, false]),
       [THROWER_SHEET, false],
       [WEAPON_SHEET, false], [BROKEN_WEAPON_SHEET, false],
+      [VEHICLE_SHEET, false],
     ];
     await Promise.all(names.map(async ([name, keyed]) => { assets.images[name] = await loadImage(name, keyed); }));
     assets.ready = true;
@@ -340,8 +352,37 @@
   function drawSprite(...args) { window.RoughSprites.drawSprite(ctx, ...args); }
   function drawWeaponSprite(sheet, frame, x, y, width, height) {
     if (!sheet) return;
-    const rowHeight = sheet.naturalHeight / WEAPONS.length;
+    const rowHeight = sheet.naturalHeight / 3;
     ctx.drawImage(sheet, 0, rowHeight * frame, sheet.naturalWidth, rowHeight, x, y, width, height);
+  }
+
+  function drawWeaponVector(weapon, x, y, width, height, broken = false) {
+    if (!weapon) return;
+    ctx.save(); ctx.translate(x, y); ctx.scale(width / 120, height / 40);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath();
+    if (weapon.id === 'wrench') {
+      ctx.moveTo(19, 31); ctx.lineTo(91, 8); ctx.moveTo(86, 8); ctx.lineTo(104, 2); ctx.lineTo(112, 8); ctx.lineTo(105, 22); ctx.moveTo(96, 6); ctx.lineTo(102, 16);
+    } else if (weapon.id === 'hockey-stick') {
+      ctx.moveTo(32, 4); ctx.lineTo(77, 29); ctx.lineTo(108, 29); ctx.lineTo(116, 34);
+    } else {
+      ctx.moveTo(24, 37); ctx.lineTo(85, 5); ctx.moveTo(10, 7); ctx.lineTo(62, 7); ctx.lineTo(62, 24); ctx.lineTo(10, 24); ctx.closePath();
+    }
+    ctx.strokeStyle = '#252631'; ctx.lineWidth = 14; ctx.stroke();
+    ctx.strokeStyle = weapon.color; ctx.lineWidth = 7; ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.78)'; ctx.lineWidth = 2.2; ctx.stroke();
+    if (weapon.id === 'sign') {
+      ctx.fillStyle = '#ff795e'; ctx.fillRect(14, 10, 44, 11);
+      ctx.fillStyle = '#fff7d6'; ctx.font = '900 7px Arial'; ctx.textAlign = 'center'; ctx.fillText('ONE WAY', 36, 18);
+    }
+    if (broken) {
+      ctx.strokeStyle = '#17131c'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(55, 3); ctx.lineTo(47, 16); ctx.lineTo(60, 20); ctx.lineTo(51, 37); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawWeaponArt(weapon, sheet, x, y, width, height, broken = false) {
+    if (weapon?.frame < 3 && sheet) drawWeaponSprite(sheet, weapon.frame, x, y, width, height);
+    else drawWeaponVector(weapon, x, y, width, height, broken);
   }
 
   function drawAnimatedSprite(sheet, frames, progress, x, baseline, height, facing = 1, alpha = 1, loop = true) {
@@ -417,6 +458,30 @@
     grade.addColorStop(1, 'rgba(5,3,14,.58)');
     ctx.fillStyle = grade;
     ctx.fillRect(0, 0, W, H);
+    drawStageWeather(level);
+  }
+
+  function drawStageWeather(level) {
+    if (level.weather === 'rain') {
+      ctx.save(); ctx.strokeStyle = 'rgba(191,213,239,.28)'; ctx.lineWidth = 2;
+      for (let i = 0; i < 46; i += 1) {
+        const x = ((i * 173 + state.time * 310) % (W + 80)) - 40;
+        const y = (i * 97 + state.time * 520) % H;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 13, y + 31); ctx.stroke();
+      }
+      ctx.restore();
+    } else if (level.weather === 'petals') {
+      ctx.save();
+      for (let i = 0; i < 16; i += 1) {
+        const x = ((i * 131 + Math.sin(state.time * 1.2 + i) * 55) % (W + 36)) - 18;
+        const y = (i * 79 + state.time * (25 + i % 3 * 8)) % (H - 120);
+        ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(state.time + i) * .8);
+        ctx.fillStyle = i % 2 ? 'rgba(255,173,208,.72)' : 'rgba(255,227,168,.72)';
+        ctx.beginPath(); ctx.ellipse(0, 0, 5, 10, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
   }
 
   function drawStageLayer(scene) {
@@ -441,8 +506,8 @@
     return {
       id: playerIndex === 0 ? 'p1' : 'p2', heroIndex, x: playerIndex === 0 ? 330 : 260, y: playerIndex === 0 ? 560 : 590, vx: 0, vy: 0, facing: 1, speed: hero.speed, health: hero.maxHealth, maxHealth: hero.maxHealth,
       meter: hero.meterStart, maxMeter: 100, state: 'idle', action: '', actionTime: 0, actionTotal: 0,
-      actionHit: false, combo: 0, comboTimer: 0, hurtTimer: 0, flashTimer: 0, invuln: 0, anim: 0,
-      dodgeTime: 0, dodgeCooldown: 0, dodgeVx: 0, hero,
+      actionHit: false, combo: 0, comboTimer: 0, hurtTimer: 0, flashTimer: 0, invuln: 0, anim: 0, gait: 'idle', gaitPhase: 0,
+      dodgeTime: 0, dodgeCooldown: 0, dodgeVx: 0, maneuverWindow: 0, hero,
     };
   }
 
@@ -451,12 +516,13 @@
     const bossLevel = boss ? Math.min(LEVELS.length - 1, Math.floor((state.wave - 1) / WAVES_PER_LEVEL)) : 0;
     const bossHealth = 180 + bossLevel * 75;
     const bruiser = type === 'bruiser';
+    const tank = type === 'tank';
     const rusher = type === 'rusher';
     return {
       id: `${state.wave}-${index}-${Math.random().toString(16).slice(2)}`,
       x, y, vx: 0, facing: -1, type, boss, sheet: type === 'thrower' ? THROWER_SHEET : ENEMY_FILES[(index + state.wave * 2) % ENEMY_FILES.length],
-      bossLevel, health: boss ? bossHealth : bruiser ? 45 : rusher ? 24 : 32, maxHealth: boss ? bossHealth : bruiser ? 45 : rusher ? 24 : 32,
-      speed: boss ? 44 + bossLevel * 9 : bruiser ? 52 : rusher ? 112 : 74, state: 'idle', actionTime: 0, actionHit: false,
+      bossLevel, health: boss ? bossHealth : tank ? 96 : bruiser ? 45 : rusher ? 24 : 32, maxHealth: boss ? bossHealth : tank ? 96 : bruiser ? 45 : rusher ? 24 : 32,
+      speed: boss ? 44 + bossLevel * 9 : tank ? 43 : bruiser ? 52 : rusher ? 112 : 74, state: 'idle', actionTime: 0, actionHit: false,
       hurtTimer: 0, flashTimer: 0, invuln: 0, anim: Math.random() * 3, attackCooldown: boss ? .7 : .35 + Math.random(),
       dead: false, deathTimer: 0,
       target: null,
@@ -471,6 +537,8 @@
     state.partner = online.role === 'host' ? createPlayer(online.partnerHero, 1) : null;
     state.enemies = [];
     state.projectiles = [];
+    state.vehicles = [];
+    state.vehicleEvents = LEVELS.map((_, index) => ({ at: index * LEVEL_LENGTH + 2720, type: index % 3 === 1 ? 'bike' : 'van', launched: false }));
     state.weaponPickups = LEVELS.map((_, index) => ({
       id: `weapon-${index}`,
       weaponId: WEAPONS[index % WEAPONS.length].id,
@@ -500,7 +568,7 @@
     state.messageTimer = 1.6;
     spawnWave(0);
     touchControls.hidden = !isTouchCapable();
-    updateStatus('Fight through the street. Move with arrows or WASD, hit with J, kick with K, pick up weapons with E or tap them, dodge with Shift, special with L.');
+    updateStatus('Fight through the street. Chain up to four J/X hits; dodge during a combo and press hit again for a Rush Strike. K/C kick, E pickup, Shift dodge, L/V special.');
     audio.play('select');
     syncPortraitUi();
   }
@@ -514,9 +582,20 @@
       ['grunt', 'rusher', 'grunt'],
       ['thrower', 'rusher', 'bruiser', 'grunt'],
       ['grunt', 'thrower', 'rusher', 'bruiser'],
-      ['thrower', 'bruiser', 'grunt', 'bruiser', 'rusher', 'boss'],
+      ['thrower', 'bruiser', 'grunt', 'bruiser', 'rusher', 'tank', 'boss'],
     ];
-    const recipe = recipes[localWave] || recipes[recipes.length - 1];
+    const districtRecipes = [
+      [['grunt', 'rusher', 'thrower'], ['bruiser', 'rusher', 'grunt'], ['thrower', 'grunt', 'rusher', 'bruiser'], ['thrower', 'bruiser', 'grunt', 'bruiser', 'rusher', 'tank', 'boss']],
+      [['rusher', 'rusher', 'grunt'], ['thrower', 'rusher', 'bruiser'], ['grunt', 'thrower', 'rusher', 'bruiser'], ['thrower', 'bruiser', 'grunt', 'bruiser', 'rusher', 'tank', 'boss']],
+      [['grunt', 'bruiser', 'grunt'], ['thrower', 'rusher', 'rusher'], ['bruiser', 'thrower', 'grunt', 'rusher'], ['thrower', 'bruiser', 'grunt', 'bruiser', 'rusher', 'tank', 'boss']],
+      [['rusher', 'grunt', 'rusher'], ['bruiser', 'thrower', 'grunt'], ['rusher', 'bruiser', 'thrower', 'rusher'], ['thrower', 'bruiser', 'grunt', 'bruiser', 'rusher', 'tank', 'boss']],
+      [['thrower', 'rusher', 'grunt'], ['rusher', 'rusher', 'bruiser'], ['thrower', 'bruiser', 'rusher', 'grunt'], ['thrower', 'bruiser', 'grunt', 'bruiser', 'rusher', 'tank', 'boss']],
+      [['grunt', 'thrower', 'grunt'], ['bruiser', 'rusher', 'rusher'], ['thrower', 'rusher', 'bruiser', 'thrower'], ['thrower', 'bruiser', 'grunt', 'bruiser', 'rusher', 'tank', 'boss']],
+      [['bruiser', 'grunt', 'rusher'], ['thrower', 'thrower', 'grunt'], ['bruiser', 'rusher', 'thrower', 'rusher'], ['thrower', 'bruiser', 'grunt', 'bruiser', 'rusher', 'tank', 'boss']],
+      [['rusher', 'thrower', 'rusher'], ['bruiser', 'grunt', 'thrower', 'rusher'], ['thrower', 'rusher', 'thrower', 'bruiser'], ['rusher', 'thrower', 'bruiser', 'grunt', 'rusher', 'tank', 'boss']],
+      [['grunt', 'bruiser', 'grunt'], ['thrower', 'rusher', 'thrower', 'rusher'], ['bruiser', 'bruiser', 'thrower', 'rusher'], ['thrower', 'bruiser', 'grunt', 'bruiser', 'rusher', 'tank', 'boss']],
+    ];
+    const recipe = districtRecipes[levelIndex]?.[localWave] || recipes[localWave] || recipes[recipes.length - 1];
     state.spawnQueue = [...recipe];
     state.spawnIndex = 0;
     state.waveSpawnX = Math.max(state.player.x + 430, state.nextWaveAt + 200);
@@ -661,8 +740,8 @@
       return;
     }
     if (player.action) {
-      if (type === 'light' && player.action === 'light' && player.actionTime > .2 && player.actionTime < .42) {
-        player.combo = clamp(player.combo + 1, 1, 3);
+      if (type === 'light' && player.action === 'light' && player.combo < 4 && player.actionTime > .2 && player.actionTime < .42) {
+        player.combo = clamp(player.combo + 1, 1, 4);
         player.comboTimer = .65;
         player.actionTime = 0; player.actionTotal = .42; player.actionHit = false;
         return;
@@ -673,26 +752,30 @@
     player.actionTime = 0;
     player.actionTotal = type === 'heavy' ? .62 : .42;
     player.actionHit = false;
-    player.combo = type === 'light' ? clamp(player.combo + 1, 1, 3) : 0;
+    player.combo = type === 'light' ? clamp(player.combo + 1, 1, 4) : 0;
     player.comboTimer = type === 'light' ? .65 : 0;
     player.state = type;
     if (type === 'heavy') audio.play('heavy');
   }
 
   function startDodge(player = state.player, slot = 0) {
-    if (!player || player.action || player.dodgeTime > 0 || player.dodgeCooldown > 0 || player.hurtTimer > 0 || player.state === 'defeat') return;
+    if (!player || player.dodgeTime > 0 || player.dodgeCooldown > 0 || player.hurtTimer > 0 || player.state === 'defeat') return;
+    const cancelWindow = player.action === 'light' && player.combo >= 2 && player.actionTime > .16 && player.actionTime < .34;
+    if (player.action && !cancelWindow) return;
     player.dodgeTime = .32;
     player.dodgeCooldown = .62;
     player.dodgeVx = player.facing * (player.hero.dodge / .32);
     player.invuln = Math.max(player.invuln, .38);
     player.state = 'dodge';
     player.action = '';
-    state.message = 'RUSH STEP';
+    player.maneuverWindow = cancelWindow ? .24 : 0;
+    state.message = cancelWindow ? 'DODGE CANCEL · PRESS HIT' : 'RUSH STEP';
     state.messageTimer = .22;
     audio.play('dodge');
   }
 
   function attackWindow(player) {
+    if (player.action === 'rush') return player.actionTime > .06 && player.actionTime < .26;
     if (player.action === 'light') return player.actionTime > .1 && player.actionTime < .28;
     if (player.action === 'heavy') return player.actionTime > .17 && player.actionTime < .4;
     if (player.action === 'special') return player.actionTime > .2 && player.actionTime < .78;
@@ -702,7 +785,8 @@
   function attackRange(player) {
     const special = player.action === 'special';
     const weaponReach = special ? 0 : player.weapon?.reach || 0;
-    return { x: player.x + player.facing * ((special ? 160 : player.action === 'heavy' ? 88 : 68) + weaponReach * .45), y: player.y - 88, radius: (special ? 190 : player.action === 'heavy' ? 85 : 67) + weaponReach * .55 };
+    const rush = player.action === 'rush';
+    return { x: player.x + player.facing * ((special ? 160 : rush ? 118 : player.action === 'heavy' ? 88 : 68) + weaponReach * .45), y: player.y - 88, radius: (special ? 190 : rush ? 108 : player.action === 'heavy' ? 85 : 67) + weaponReach * .55 };
   }
 
   function addImpact(x, y, kind, color) {
@@ -720,7 +804,8 @@
 
   function hitEnemy(enemy, damage, knockback, attackKind = 'light', attacker = state.player) {
     const special = attackKind === 'special';
-    enemy.health -= damage;
+    const armoredDamage = enemy.type === 'tank' && !['heavy', 'special'].includes(attackKind) ? damage * .55 : damage;
+    enemy.health -= armoredDamage;
     enemy.hurtTimer = special ? .42 : .25;
     enemy.flashTimer = attackKind === 'heavy' ? .14 : special ? .2 : .09;
     enemy.invuln = .18;
@@ -768,7 +853,7 @@
 
   function updatePlayer(dt, player = state.player, slot = 0) {
     if (!player) return;
-    player.anim += dt * (player.state === 'walk' ? 10 : player.state === 'idle' ? 2.8 : 6);
+    player.anim += dt * (player.state === 'idle' ? 2.8 : 6);
     player.invuln = Math.max(0, player.invuln - dt);
     player.hurtTimer = Math.max(0, player.hurtTimer - dt);
     player.flashTimer = Math.max(0, player.flashTimer - dt);
@@ -788,16 +873,28 @@
     }
     if (actionPressed('dodge', slot)) startDodge(player, slot);
     if (actionPressed('pickup', slot)) tryPickupWeapon(player);
+    player.maneuverWindow = Math.max(0, (player.maneuverWindow || 0) - dt);
+    if (player.dodgeTime > 0 && player.maneuverWindow > 0 && actionPressed('light', slot)) {
+      player.action = 'rush'; player.actionTime = 0; player.actionTotal = .38; player.actionHit = false;
+      player.dodgeTime = 0; player.dodgeVx = player.facing * 250; player.vx = player.dodgeVx;
+      player.invuln = Math.max(player.invuln, .18); player.state = 'light'; player.combo = 4; player.comboTimer = .8;
+      state.message = 'RUSH STRIKE!'; state.messageTimer = .42; audio.play('heavy');
+    }
     if (player.dodgeTime > 0) {
       player.dodgeTime -= dt;
       player.x = clamp(player.x + player.dodgeVx * dt, 45, WORLD_WIDTH - 90);
       player.dodgeVx *= .88;
+      player.gait = 'run';
+      player.gaitPhase = (player.gaitPhase + dt * 1.8) % 1;
       player.state = 'dodge';
-      if (player.dodgeTime <= 0) { player.state = 'idle'; player.dodgeVx = 0; }
+      if (player.dodgeTime <= 0) { player.state = 'idle'; player.gait = 'idle'; player.dodgeVx = 0; }
       return;
     }
     const axis = inputAxis(slot);
     if (!player.action) {
+      const movementMagnitude = Math.hypot(axis.x, axis.y);
+      player.gait = movementMagnitude >= .8 ? 'run' : movementMagnitude > .08 ? 'walk' : 'idle';
+      if (player.gait !== 'idle') player.gaitPhase = (player.gaitPhase + dt * movementMagnitude * 1.5) % 1;
       player.vx = axis.x * player.speed;
       player.vy = axis.y * player.speed * .78;
       if (Math.abs(axis.x) > .1) player.facing = axis.x > 0 ? 1 : -1;
@@ -810,10 +907,11 @@
         player.x = Math.min(player.x, furthestEnemy + 250);
       }
       player.y = clamp(player.y + player.vy * dt, FLOOR_TOP + 40, FLOOR_BOTTOM);
-      player.state = Math.hypot(player.vx, player.vy) > 8 ? 'walk' : 'idle';
+      player.state = player.gait;
     } else {
       player.vx *= .8;
       player.actionTime += dt;
+      if (player.action === 'rush') player.x = clamp(player.x + player.dodgeVx * dt, 45, WORLD_WIDTH - 90);
       if (!player.actionHit && attackWindow(player)) {
         player.actionHit = true;
         const range = attackRange(player);
@@ -824,8 +922,8 @@
           if (horizontal >= 0 && horizontal < reach && Math.abs(enemy.y - player.y) < 42 && enemy.invuln <= 0) {
             const baseDamage = player.action === 'special' ? 36 : player.action === 'heavy' ? 20 : 12 + player.combo * 2;
             const damage = baseDamage * player.hero.damage * (player.weapon && player.action !== 'special' ? player.weapon.damage : 1);
-            const knockback = enemy.boss ? 75 : (player.action === 'special' ? 290 : player.action === 'heavy' ? 180 : 120);
-            hitEnemy(enemy, damage, player.facing * knockback, player.action, player);
+            const knockback = (enemy.boss ? 75 : (player.action === 'special' ? 290 : player.action === 'heavy' ? 180 : player.action === 'rush' || player.combo === 4 ? 340 : 120)) * (player.weapon && player.action !== 'special' ? (player.weapon.knockback || 1) : 1);
+            hitEnemy(enemy, damage, player.facing * knockback, player.action === 'rush' ? 'heavy' : player.action, player);
             hitCount += 1;
           }
         });
@@ -842,6 +940,7 @@
       if (player.actionTime >= player.actionTotal) {
         player.action = '';
         player.state = 'idle';
+        player.dodgeVx = 0;
         player.comboTimer = .65;
       }
     }
@@ -873,7 +972,9 @@
     const dy = player.y - enemy.y;
     const attack = attackFor(enemy);
     const ranged = enemy.type === 'thrower';
-    const closeEnough = ranged
+    const closeEnough = enemy.type === 'tank'
+      ? Math.abs(dx) < attack.range && Math.abs(dy) < 70
+      : ranged
       ? Math.abs(dx) < attack.range && enemy.x > state.cameraX + 45 && enemy.x < state.cameraX + W - 45
       : Math.abs(dx) < attack.range && Math.abs(dy) < 38;
     if (enemy.state === 'windup') {
@@ -883,18 +984,24 @@
         enemy.state = 'attack'; enemy.actionTime = 0; enemy.actionHit = false;
         if (ranged) { launchBottle(enemy); enemy.actionHit = true; }
         if (enemy.type === 'rusher') enemy.x += enemy.facing * 18;
+        if (enemy.type === 'tank') enemy.chargeY = enemy.y;
       }
       return;
     }
     if (enemy.state === 'attack') {
       enemy.actionTime += dt;
-      if (!enemy.actionHit && enemy.actionTime <= attack.active) {
+      if (enemy.type === 'tank' && enemy.actionTime <= attack.active) {
+        enemy.x = clamp(enemy.x + enemy.facing * 560 * dt, 30, WORLD_WIDTH - 40);
+        enemy.y = clamp(enemy.chargeY + Math.sin(enemy.actionTime * 8) * 5, FLOOR_TOP + 35, FLOOR_BOTTOM);
+        const target = players().find(p => p.health > 0 && Math.abs(p.x - enemy.x) < 94 && Math.abs(p.y - enemy.y) < 50);
+        if (target && !enemy.actionHit) { enemy.actionHit = true; damagePlayer(attack.damage, enemy, target); }
+      } else if (!enemy.actionHit && enemy.actionTime <= attack.active) {
         enemy.actionHit = true;
         const target = players().filter(p => p.health > 0).sort((a, b) => Math.hypot(a.x - enemy.x, a.y - enemy.y) - Math.hypot(b.x - enemy.x, b.y - enemy.y))[0];
         if (target && Math.abs(target.x - enemy.x) < attack.range && Math.abs(target.y - enemy.y) < 38) damagePlayer(attack.damage, enemy, target);
       }
       if (enemy.actionTime > attack.active + attack.recovery) {
-        enemy.state = 'idle'; enemy.attackCooldown = ranged ? 2.1 : enemy.boss ? 1.35 : enemy.type === 'rusher' ? .7 : 1.1; enemy.actionTime = 0;
+        enemy.state = 'idle'; enemy.attackCooldown = ranged ? 2.1 : enemy.boss ? 1.35 : enemy.type === 'tank' ? 2.2 : enemy.type === 'rusher' ? .7 : 1.1; enemy.actionTime = 0;
       }
       return;
     }
@@ -943,6 +1050,61 @@
     });
   }
 
+  function updateVehicles(dt) {
+    const front = players().filter(p => p.health > 0).sort((a, b) => b.x - a.x)[0];
+    if (!front) return;
+    state.vehicleEvents.forEach((event) => {
+      if (!event.launched && front.x >= event.at - 860 && front.x <= event.at + 320) {
+        event.launched = true;
+        state.vehicles.push({ type: event.type, x: state.cameraX + W + 245, y: FLOOR_BOTTOM - 8, speed: event.type === 'bike' ? 790 : 620, phase: 'warning', timer: .82, anim: 0, hitPlayers: [] });
+        state.message = event.type === 'bike' ? 'MOTORCYCLE INBOUND · DODGE!' : 'ARMORED VAN INBOUND · DODGE!';
+        state.messageTimer = .82;
+      }
+    });
+    state.vehicles = state.vehicles.filter((vehicle) => {
+      vehicle.anim += dt * (vehicle.type === 'bike' ? 14 : 9);
+      if (vehicle.phase === 'warning') {
+        vehicle.x = Math.max(vehicle.x, state.cameraX + W + 110);
+        vehicle.timer -= dt;
+        if (vehicle.timer <= 0) vehicle.phase = 'drive';
+        return true;
+      }
+      vehicle.x -= vehicle.speed * dt;
+      const halfWidth = vehicle.type === 'bike' ? 90 : 150;
+      players().forEach((player) => {
+        if (player.health <= 0 || vehicle.hitPlayers.includes(player.id)) return;
+        if (Math.abs(player.x - vehicle.x) < halfWidth + 38 && Math.abs(player.y - vehicle.y) < 58) {
+          vehicle.hitPlayers.push(player.id);
+          damagePlayer(vehicle.type === 'bike' ? 17 : 24, { x: vehicle.x }, player);
+          state.effects.push({ type: 'traffic-impact', x: player.x, y: player.y - 80, time: .48, max: .48, color: vehicle.type === 'bike' ? '#5de7ff' : '#ff9a4d' });
+        }
+      });
+      return vehicle.x > state.cameraX - 360;
+    });
+  }
+
+  function drawVehicles() {
+    const sheet = image(VEHICLE_SHEET);
+    if (!sheet) return;
+    state.vehicles.forEach((vehicle) => {
+      const frame = Math.floor(vehicle.anim) % 4;
+      const row = vehicle.type === 'bike' ? 1 : 0;
+      const width = vehicle.type === 'bike' ? 275 : 470;
+      const height = vehicle.type === 'bike' ? 138 : 235;
+      const x = vehicle.x - state.cameraX;
+      if (vehicle.phase === 'warning') {
+        ctx.save(); ctx.globalAlpha = .45 + Math.sin(state.time * 24) * .3;
+        ctx.strokeStyle = vehicle.type === 'bike' ? '#5de7ff' : '#ff9a4d'; ctx.lineWidth = 4;
+        ctx.setLineDash([18, 12]); ctx.beginPath(); ctx.moveTo(0, vehicle.y + 4); ctx.lineTo(W, vehicle.y + 4); ctx.stroke();
+        ctx.setLineDash([]); ctx.restore();
+      }
+      ctx.save();
+      ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.beginPath(); ctx.ellipse(x, vehicle.y + 2, width * .43, 15, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.drawImage(sheet, frame * 640, row * 320, 640, 320, x - width / 2, vehicle.y - height * 302 / 320, width, height);
+      ctx.restore();
+    });
+  }
+
   function burst(x, y, color, count, kind = 'light') {
     for (let i = 0; i < count; i += 1) {
       const force = kind === 'special' ? 390 : kind === 'heavy' ? 300 : 220;
@@ -976,6 +1138,7 @@
     updatePlayer(dt, state.player, 0);
     if (state.partner) updatePlayer(dt, state.partner, 1);
     state.enemies.forEach((enemy) => updateEnemy(enemy, dt));
+    updateVehicles(dt);
     updateProjectiles(dt);
     state.enemies = state.enemies.filter((enemy) => !enemy.dead || enemy.deathTimer > 0);
     updateParticles(dt);
@@ -1011,7 +1174,7 @@
     if (online.snapshotClock < 1 / 20) return;
     online.snapshotClock = 0;
     const snapshot = {};
-    ['mode','player','partner','enemies','projectiles','weaponPickups','effects','particles','cameraX','score','wave','waveLabel','goTimer','nextWaveAt','spawnTimer','spawnQueue','spawnBatchSize','spawnIndex','waveSpawnX','shake','hitStop','lastImpact','lastProjectileImpact','message','messageTimer','time','bossDefeated','bossesDefeated','level','selectedHero'].forEach(key => { snapshot[key] = state[key]; });
+    ['mode','player','partner','enemies','projectiles','vehicles','vehicleEvents','weaponPickups','effects','particles','cameraX','score','wave','waveLabel','goTimer','nextWaveAt','spawnTimer','spawnQueue','spawnBatchSize','spawnIndex','waveSpawnX','shake','hitStop','lastImpact','lastProjectileImpact','message','messageTimer','time','bossDefeated','bossesDefeated','level','selectedHero'].forEach(key => { snapshot[key] = state[key]; });
     online.connection.send({ type: 'snapshot', state: snapshot });
   }
 
@@ -1108,13 +1271,13 @@
   function drawPlayer(player) {
     if (!player) return;
     const hero = player.hero || HEROES[player.heroIndex ?? state.selectedHero];
-    const animationState = player.state === 'light' ? 'punch' : player.state === 'heavy' ? 'kick' : player.state === 'dodge' ? 'walk' : player.state;
+    const animationState = player.state === 'light' ? 'punch' : player.state === 'heavy' ? 'kick' : player.state === 'dodge' ? 'run' : player.state;
     let frames = heroFrames[animationState] || heroFrames.idle;
     let sheet = image(hero.base);
     if (player.state === 'special') { frames = specialFrames; sheet = image(hero.special); }
     const alpha = player.invuln > 0 && player.hurtTimer <= 0 && Math.floor(player.invuln * 18) % 2 === 0 ? .42 : 1;
     const action = ['light', 'heavy', 'special'].includes(player.state);
-    const progress = action ? (player.actionTime / Math.max(.001, player.actionTotal)) * (frames.length - .001) : player.anim;
+    const progress = action ? (player.actionTime / Math.max(.001, player.actionTotal)) * (frames.length - .001) : ['walk','run'].includes(animationState) ? player.gaitPhase * frames.length : player.anim;
     ctx.save();
     if (player.flashTimer > 0) { ctx.filter = 'brightness(3.6) saturate(0)'; ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 18; }
     drawAnimatedSprite(sheet, frames, progress, player.x - state.cameraX, player.y + 12 * 245 / 256, 245, player.facing, alpha, !action);
@@ -1126,7 +1289,7 @@
         ctx.scale(player.facing, 1);
         ctx.rotate(-.95 + swing * 1.8);
         ctx.globalAlpha = alpha;
-        drawWeaponSprite(weaponImage, player.weapon.frame, -66, -18, 132, 44);
+        drawWeaponArt(player.weapon, weaponImage, -66, -18, 132, 44);
       }
     }
     ctx.restore();
@@ -1139,7 +1302,7 @@
     const alpha = enemy.dead ? clamp(enemy.deathTimer * 2, 0, 1) : 1;
     ctx.save();
     ctx.globalAlpha = alpha;
-    const height = enemy.boss ? 290 : enemy.type === 'bruiser' || ranged ? 235 : 205;
+    const height = enemy.boss ? 290 : enemy.type === 'tank' || enemy.type === 'bruiser' || ranged ? 250 : 205;
     if (enemy.state === 'windup') {
       const attack = attackFor(enemy);
       const charge = clamp(enemy.actionTime / attack.windup, 0, 1);
@@ -1154,6 +1317,11 @@
         ctx.beginPath(); ctx.moveTo(screenX, enemy.y); ctx.lineTo(enemy.target.x - state.cameraX, enemy.target.y); ctx.stroke();
         ctx.setLineDash([]);
         drawBottleTarget(enemy.target, charge);
+      } else if (enemy.type === 'tank') {
+        ctx.setLineDash([16, 12]); ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(screenX, enemy.y - 8); ctx.lineTo(screenX + enemy.facing * attack.range, enemy.y - 8); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath(); ctx.ellipse(screenX + enemy.facing * attack.range * .5, enemy.y - 3, attack.range * .5, 24, 0, 0, Math.PI * 2); ctx.stroke();
       } else {
         ctx.beginPath(); ctx.ellipse(screenX + enemy.facing * attack.range * .45, enemy.y - 3, attack.range * .62, 18 + charge * 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
@@ -1178,13 +1346,24 @@
     } else {
       drawAnimatedSprite(image(enemy.sheet), frameSet, progress, enemy.x - state.cameraX, enemy.y, height, enemy.facing, 1, !enemy.dead && enemy.state !== 'attack');
     }
+    if (!enemy.dead && enemy.type === 'tank') {
+      const sx = enemy.x - state.cameraX, sy = enemy.y - 132;
+      ctx.save(); ctx.translate(sx, sy); ctx.scale(enemy.facing, 1);
+      ctx.fillStyle = '#56302d'; ctx.strokeStyle = '#ff9a4d'; ctx.lineWidth = 3;
+      for (const side of [-1, 1]) {
+        ctx.beginPath(); ctx.moveTo(side * 28, -10); ctx.lineTo(side * 58, -20); ctx.lineTo(side * 72, 1); ctx.lineTo(side * 54, 20); ctx.lineTo(side * 30, 14); ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+      ctx.beginPath(); ctx.moveTo(-22, -34); ctx.lineTo(22, -34); ctx.lineTo(31, 2); ctx.lineTo(0, 18); ctx.lineTo(-31, 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
     if (!enemy.dead && enemy.boss) drawText(LEVELS[enemy.bossLevel].boss, enemy.x - state.cameraX, enemy.y - 320, 17, BOSS_ATTACKS[enemy.bossLevel].color, 'center');
     ctx.restore();
     if (!enemy.dead && enemy.health < enemy.maxHealth) {
-      const barW = enemy.boss ? 150 : enemy.type === 'bruiser' ? 74 : 58;
+      const barW = enemy.boss ? 150 : enemy.type === 'tank' ? 94 : enemy.type === 'bruiser' ? 74 : 58;
       const barY = enemy.boss ? enemy.y - 302 : enemy.y - 218;
       ctx.fillStyle = 'rgba(0,0,0,.65)'; ctx.fillRect(enemy.x - state.cameraX - barW / 2, barY, barW, enemy.boss ? 10 : 7);
-      ctx.fillStyle = enemy.boss ? BOSS_ATTACKS[enemy.bossLevel].color : enemy.type === 'bruiser' ? '#ffbf3c' : '#ff5d7d'; ctx.fillRect(enemy.x - state.cameraX - barW / 2, barY, barW * clamp(enemy.health / enemy.maxHealth, 0, 1), enemy.boss ? 10 : 7);
+      ctx.fillStyle = enemy.boss ? BOSS_ATTACKS[enemy.bossLevel].color : enemy.type === 'tank' ? '#ff7748' : enemy.type === 'bruiser' ? '#ffbf3c' : '#ff5d7d'; ctx.fillRect(enemy.x - state.cameraX - barW / 2, barY, barW * clamp(enemy.health / enemy.maxHealth, 0, 1), enemy.boss ? 10 : 7);
+      if (enemy.type === 'tank') drawText('ARMORED', enemy.x - state.cameraX, barY - 8, 10, '#ff9a4d', 'center');
     }
   }
 
@@ -1254,7 +1433,7 @@
       ctx.fillStyle = partner.health > 35 ? '#42e56a' : '#ff3d49'; ctx.fillRect(108, 153, 236 * clamp(partner.health / partner.maxHealth, 0, 1), 6);
       if (online.role === 'host') drawText('REMOTE PLAYER', 390, 36, 12, '#d6b7ff');
     }
-    if (player.combo > 1 && player.comboTimer > 0) drawText(`${player.combo} HIT COMBO`, 640, 136, 21, '#ffd455', 'center');
+    if (player.combo > 1 && player.comboTimer > 0) drawText(`${player.combo} HIT${player.combo === 4 ? ' FINISHER' : ' COMBO'}`, 640, 136, 21, player.combo === 4 ? '#ff9a4d' : '#ffd455', 'center');
   }
 
   function drawGoSignal() {
@@ -1281,6 +1460,7 @@
       ctx.beginPath(); ctx.ellipse(thing.x - state.cameraX, thing.y + 3, thing.isPlayer ? 35 : 31, 9, 0, 0, Math.PI * 2); ctx.fill();
       if (thing.isPlayer) drawPlayer(thing.playerRef); else drawEnemy(thing);
     });
+    drawVehicles();
     drawProjectiles();
     state.effects.forEach((effect) => {
       if (effect.type === 'bottle-feedback') {
@@ -1297,15 +1477,23 @@
         const weapon = WEAPONS.find(item => item.id === effect.weaponId);
         const sprite = image(BROKEN_WEAPON_SHEET);
         const progress = 1 - effect.time / effect.max;
-        if (weapon && sprite) {
+        if (weapon) {
           ctx.save(); ctx.globalAlpha = effect.time / effect.max;
           ctx.translate(effect.x - state.cameraX, effect.y - progress * 34);
           ctx.scale(effect.facing, 1);
           ctx.rotate(progress * .34);
-          drawWeaponSprite(sprite, weapon.frame, -62, -16, 124, 32);
+          drawWeaponArt(weapon, sprite, -62, -16, 124, 32, true);
           ctx.restore();
         }
         return;
+      }
+      if (effect.type === 'traffic-impact') {
+        const progress = 1 - effect.time / effect.max;
+        ctx.save(); ctx.globalAlpha = effect.time / effect.max;
+        ctx.strokeStyle = effect.color; ctx.lineWidth = 7; ctx.shadowColor = effect.color; ctx.shadowBlur = 20;
+        ctx.beginPath(); ctx.arc(effect.x - state.cameraX, effect.y, 24 + progress * 50, 0, Math.PI * 2); ctx.stroke();
+        drawText('TRAFFIC HIT', effect.x - state.cameraX, effect.y - 52 - progress * 20, 16, effect.color, 'center');
+        ctx.restore(); return;
       }
       if (effect.type === 'impact') {
         const progress = 1 - effect.time / effect.max;
@@ -1348,7 +1536,7 @@
   function drawWeaponPickup(pickup) {
     const weapon = WEAPONS.find(item => item.id === pickup.weaponId);
     const sprite = image(WEAPON_SHEET);
-    if (!weapon || !sprite) return;
+    if (!weapon) return;
     const x = pickup.x - state.cameraX;
     const pulse = .75 + Math.sin(state.time * 5 + pickup.x) * .12;
     ctx.save();
@@ -1358,7 +1546,7 @@
     ctx.lineWidth = 2;
     ctx.beginPath(); ctx.ellipse(x, pickup.y + 1, 45, 13, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.shadowColor = weapon.color; ctx.shadowBlur = 18;
-    drawWeaponSprite(sprite, weapon.frame, x - 42, pickup.y - 46, 84, 28);
+    drawWeaponArt(weapon, sprite, x - 42, pickup.y - 46, 84, 28);
     ctx.shadowBlur = 0;
     drawText(weapon.name, x, pickup.y - 60, 12, weapon.color, 'center');
     if (state.player && Math.abs(state.player.x - pickup.x) < 96 && Math.abs(state.player.y - pickup.y) < 54) {
@@ -1387,7 +1575,7 @@
     });
     drawText('CHOOSE YOUR ROUGH ONE', W / 2, 545, 14, '#a8a2bf', 'center');
     drawText('← → / A D TO CHOOSE    ENTER / SPACE TO START', W / 2, 594, 17, '#fff', 'center');
-    drawText('J / X HIT     K / C KICK     E PICK UP WEAPON     L / V SPECIAL     SHIFT DODGE     F FULLSCREEN', W / 2, 625, 12, '#bcb5d7', 'center');
+    drawText('J / X 4-HIT FINISHER · DODGE + HIT = RUSH STRIKE · K / C KICK · E PICKUP · L / V SPECIAL', W / 2, 625, 12, '#bcb5d7', 'center');
     drawText('GAMEPAD: A/X HIT · B/Y KICK · LB/RB SPECIAL · LT DODGE · START PAUSE · BACK RESTART', W / 2, 667, 12, '#ff65d8', 'center');
   }
 
@@ -1603,10 +1791,11 @@
       mode: state.mode,
       view: { portrait, width: W, height: H },
       selectedHero: HEROES[state.selectedHero]?.name || null,
-      player: player ? { x: Math.round(player.x), y: Math.round(player.y), health: Math.round(player.health), meter: Math.round(player.meter), state: player.state, action: player.action || null, weapon: player.weapon ? { id: player.weapon.id, name: player.weapon.name, durability: player.weapon.durability } : null, dodgeCooldown: Number(player.dodgeCooldown.toFixed(2)) } : null,
-      partner: state.partner ? { hero: state.partner.hero?.name || HEROES[state.partner.heroIndex]?.name, x: Math.round(state.partner.x), y: Math.round(state.partner.y), health: Math.round(state.partner.health), meter: Math.round(state.partner.meter), state: state.partner.state, action: state.partner.action || null } : null,
+      player: player ? { x: Math.round(player.x), y: Math.round(player.y), health: Math.round(player.health), meter: Math.round(player.meter), state: player.state, gait: player.gait, gaitPhase: Number(player.gaitPhase.toFixed(3)), action: player.action || null, combo: player.combo, weapon: player.weapon ? { id: player.weapon.id, name: player.weapon.name, durability: player.weapon.durability } : null, dodgeCooldown: Number(player.dodgeCooldown.toFixed(2)) } : null,
+      partner: state.partner ? { hero: state.partner.hero?.name || HEROES[state.partner.heroIndex]?.name, x: Math.round(state.partner.x), y: Math.round(state.partner.y), health: Math.round(state.partner.health), meter: Math.round(state.partner.meter), state: state.partner.state, gait: state.partner.gait, gaitPhase: Number((state.partner.gaitPhase || 0).toFixed(3)), action: state.partner.action || null } : null,
       online: { role: online.role, connected: Boolean(online.connection?.open) },
-      enemies: activeEnemies().map((enemy) => ({ id: enemy.id, x: Math.round(enemy.x), y: Math.round(enemy.y), health: Math.round(enemy.health), type: enemy.type, boss: enemy.boss, bossName: enemy.boss ? LEVELS[enemy.bossLevel].boss : null, state: enemy.state, tell: enemy.state === 'windup' ? { label: attackFor(enemy).label, target: enemy.target, remaining: Number(Math.max(0, attackFor(enemy).windup - enemy.actionTime).toFixed(2)) } : null })),
+      enemies: activeEnemies().map((enemy) => ({ id: enemy.id, x: Math.round(enemy.x), y: Math.round(enemy.y), health: Math.round(enemy.health), type: enemy.type, armored: enemy.type === 'tank', boss: enemy.boss, bossName: enemy.boss ? LEVELS[enemy.bossLevel].boss : null, state: enemy.state, tell: enemy.state === 'windup' ? { label: attackFor(enemy).label, target: enemy.target, remaining: Number(Math.max(0, attackFor(enemy).windup - enemy.actionTime).toFixed(2)) } : null })),
+      vehicles: state.vehicles.map((vehicle) => ({ type: vehicle.type, x: Math.round(vehicle.x), y: Math.round(vehicle.y), phase: vehicle.phase, remaining: Number(Math.max(0, vehicle.timer || 0).toFixed(2)) })),
       projectiles: state.projectiles.map(bottle => ({ type: 'bottle', x: Math.round(bottle.x), y: Math.round(bottle.y), target: bottle.target, remaining: Number(Math.max(0, bottle.duration - bottle.elapsed).toFixed(2)), hitRadius: { x: 46, y: 26 } })),
       weaponPickups: state.weaponPickups.filter(pickup => pickup.available).map(pickup => ({ id: pickup.id, weapon: pickup.weaponId, x: Math.round(pickup.x), y: Math.round(pickup.y) })),
       lastProjectileImpact: state.lastProjectileImpact,

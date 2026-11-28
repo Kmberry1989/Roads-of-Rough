@@ -1,0 +1,158 @@
+{
+  "source": "sprites/workbench/vehicles-traffic-sheet.png",
+  "sourceSize": [
+    1774,
+    887
+  ],
+  "cell": {
+    "w": 640,
+    "h": 320,
+    "baseline": 302
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "name": "van0",
+      "sheetSource": "sprites/workbench/vehicles-traffic-sheet.png",
+      "source": {
+        "x": 14,
+        "y": 112,
+        "w": 422,
+        "h": 262
+      },
+      "runtime": {
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 320
+      },
+      "baseline": 302
+    },
+    {
+      "frame": 1,
+      "name": "van1",
+      "sheetSource": "sprites/workbench/vehicles-traffic-sheet.png",
+      "source": {
+        "x": 459,
+        "y": 109,
+        "w": 420,
+        "h": 265
+      },
+      "runtime": {
+        "x": 640,
+        "y": 0,
+        "w": 640,
+        "h": 320
+      },
+      "baseline": 302
+    },
+    {
+      "frame": 2,
+      "name": "van2",
+      "sheetSource": "sprites/workbench/vehicles-traffic-sheet.png",
+      "source": {
+        "x": 904,
+        "y": 116,
+        "w": 419,
+        "h": 258
+      },
+      "runtime": {
+        "x": 1280,
+        "y": 0,
+        "w": 640,
+        "h": 320
+      },
+      "baseline": 302
+    },
+    {
+      "frame": 3,
+      "name": "van3",
+      "sheetSource": "sprites/workbench/vehicles-traffic-sheet.png",
+      "source": {
+        "x": 1346,
+        "y": 116,
+        "w": 421,
+        "h": 257
+      },
+      "runtime": {
+        "x": 1920,
+        "y": 0,
+        "w": 640,
+        "h": 320
+      },
+      "baseline": 302
+    },
+    {
+      "frame": 4,
+      "name": "bike0",
+      "sheetSource": "sprites/workbench/vehicles-traffic-sheet.png",
+      "source": {
+        "x": 19,
+        "y": 574,
+        "w": 406,
+        "h": 242
+      },
+      "runtime": {
+        "x": 0,
+        "y": 320,
+        "w": 640,
+        "h": 320
+      },
+      "baseline": 302
+    },
+    {
+      "frame": 5,
+      "name": "bike1",
+      "sheetSource": "sprites/workbench/vehicles-traffic-sheet.png",
+      "source": {
+        "x": 464,
+        "y": 567,
+        "w": 405,
+        "h": 243
+      },
+      "runtime": {
+        "x": 640,
+        "y": 320,
+        "w": 640,
+        "h": 320
+      },
+      "baseline": 302
+    },
+    {
+      "frame": 6,
+      "name": "bike2",
+      "sheetSource": "sprites/workbench/vehicles-traffic-sheet.png",
+      "source": {
+        "x": 907,
+        "y": 577,
+        "w": 405,
+        "h": 240
+      },
+      "runtime": {
+        "x": 1280,
+        "y": 320,
+        "w": 640,
+        "h": 320
+      },
+      "baseline": 302
+    },
+    {
+      "frame": 7,
+      "name": "bike3",
+      "sheetSource": "sprites/workbench/vehicles-traffic-sheet.png",
+      "source": {
+        "x": 1351,
+        "y": 577,
+        "w": 405,
+        "h": 238
+      },
+      "runtime": {
+        "x": 1920,
+        "y": 320,
+        "w": 640,
+        "h": 320
+      },
+      "baseline": 302
+    }
+  ]
+}
