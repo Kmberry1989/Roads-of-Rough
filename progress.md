@@ -164,3 +164,8 @@ Original prompt: Code a 2D Beat-em-up side scroller with assumptions you can mak
 - Updated the enemy sprite builder to measure visible pixels in each legacy crop, discard low-alpha edge noise, fit content inside a 600×300 area, and align the visible crop to the shared floor baseline. Expanded pose cells also use the padded fit so no pose is clipped by the cell top.
 - Rebuilt all ten derived enemy atlases and `enemy-frames.json`. Pixel inspection found no empty frames or visible pixels within four pixels of any runtime cell edge across all 380 frames; all source rectangles remain inside their source sheets.
 - `verify-animation-lab.mjs` passed: 16 actors, 135 clips, 621 poses, and no browser errors. Visually inspected the rebuilt `baddy5` atlas and the animation viewer capture. Original source sheets remain unchanged.
+
+## 2026-11-29 — Kyle walk-frame leg overlap
+
+- Fixed the generated `walk4` pose: the lower-body reflection now replaces the original lower half instead of compositing a second leg set over it. Rebuilt all five hero atlases and frame metadata from the existing workbench sources.
+- Animation-lab verification passed across 16 actors, 135 clips, and 621 poses with no browser errors. Visually inspected Kyle walk frame 3/8 and confirmed it now shows one clear pair of legs.
