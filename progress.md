@@ -169,3 +169,4 @@ Original prompt: Code a 2D Beat-em-up side scroller with assumptions you can mak
 
 - Fixed the generated `walk4` pose: the lower-body reflection now replaces the original lower half instead of compositing a second leg set over it. Rebuilt all five hero atlases and frame metadata from the existing workbench sources.
 - Animation-lab verification passed across 16 actors, 135 clips, and 621 poses with no browser errors. Visually inspected Kyle walk frame 3/8 and confirmed it now shows one clear pair of legs.
+- Bumped the game/viewer asset cache keys so the rebuilt atlases load on GitHub Pages without waiting on the old cached PNG URLs.
