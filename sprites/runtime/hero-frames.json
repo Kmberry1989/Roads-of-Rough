@@ -50,78 +50,82 @@
         {
           "index": 2,
           "name": "punch0",
-          "sheetSource": "sprites/workbench/player_kyle.png",
+          "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 395,
-            "y": 18,
-            "w": 277,
-            "h": 228
+            "x": 42,
+            "y": 248,
+            "w": 146,
+            "h": 204
           },
-          "anchorX": 492.5,
-          "baseline": 237,
+          "anchorX": 115,
+          "baseline": 451,
           "runtime": {
             "x": 1280,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 3,
           "name": "punch1",
-          "sheetSource": "sprites/workbench/player_kyle.png",
+          "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 676,
-            "y": 18,
-            "w": 274,
-            "h": 228
+            "x": 262,
+            "y": 248,
+            "w": 155,
+            "h": 203
           },
-          "anchorX": 773.5,
-          "baseline": 237,
+          "anchorX": 339.5,
+          "baseline": 450,
           "runtime": {
             "x": 1920,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 4,
           "name": "punch2",
-          "sheetSource": "sprites/workbench/player_kyle.png",
+          "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 954,
-            "y": 18,
-            "w": 284,
-            "h": 228
+            "x": 476,
+            "y": 248,
+            "w": 200,
+            "h": 204
           },
-          "anchorX": 1059.5,
-          "baseline": 237,
+          "anchorX": 576,
+          "baseline": 451,
           "runtime": {
             "x": 2560,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 5,
           "name": "punch3",
-          "sheetSource": "sprites/workbench/player_kyle.png",
+          "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 1242,
-            "y": 18,
-            "w": 268,
-            "h": 228
+            "x": 708,
+            "y": 250,
+            "w": 163,
+            "h": 202
           },
-          "anchorX": 1328.5,
-          "baseline": 237,
+          "anchorX": 789.5,
+          "baseline": 451,
           "runtime": {
             "x": 0,
             "y": 256,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 6,
@@ -190,7 +194,7 @@
             "w": 232,
             "h": 221
           },
-          "anchorX": 834.5,
+          "anchorX": 833.5,
           "baseline": 475,
           "runtime": {
             "x": 2560,
@@ -209,7 +213,7 @@
             "w": 251,
             "h": 221
           },
-          "anchorX": 1093.5,
+          "anchorX": 1091.5,
           "baseline": 475,
           "runtime": {
             "x": 0,
@@ -247,7 +251,7 @@
             "w": 184,
             "h": 220
           },
-          "anchorX": 105,
+          "anchorX": 107,
           "baseline": 711,
           "runtime": {
             "x": 1280,
@@ -266,7 +270,7 @@
             "w": 162,
             "h": 220
           },
-          "anchorX": 284,
+          "anchorX": 282.5,
           "baseline": 711,
           "runtime": {
             "x": 1920,
@@ -285,7 +289,7 @@
             "w": 182,
             "h": 220
           },
-          "anchorX": 458.5,
+          "anchorX": 454.5,
           "baseline": 711,
           "runtime": {
             "x": 2560,
@@ -304,7 +308,7 @@
             "w": 213,
             "h": 220
           },
-          "anchorX": 666,
+          "anchorX": 663,
           "baseline": 705,
           "runtime": {
             "x": 0,
@@ -323,7 +327,7 @@
             "w": 209,
             "h": 220
           },
-          "anchorX": 872.5,
+          "anchorX": 870,
           "baseline": 705,
           "runtime": {
             "x": 640,
@@ -342,7 +346,7 @@
             "w": 169,
             "h": 236
           },
-          "anchorX": 1064.5,
+          "anchorX": 1067,
           "baseline": 692,
           "runtime": {
             "x": 1280,
@@ -747,323 +751,340 @@
           "name": "idle0",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 58,
+            "y": 17,
+            "w": 140,
+            "h": 204
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 128,
+          "baseline": 220,
           "runtime": {
             "x": 0,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 26,
           "name": "idle1",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 277,
+            "y": 17,
+            "w": 142,
+            "h": 204
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 348,
+          "baseline": 220,
           "runtime": {
             "x": 640,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 27,
           "name": "idle2",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 502,
+            "y": 11,
+            "w": 138,
+            "h": 210
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 571,
+          "baseline": 220,
           "runtime": {
             "x": 1280,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 28,
           "name": "idle3",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 723,
+            "y": 20,
+            "w": 142,
+            "h": 201
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 794,
+          "baseline": 220,
           "runtime": {
             "x": 1920,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 29,
           "name": "idle4",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 946,
+            "y": 20,
+            "w": 141,
+            "h": 201
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1016.5,
+          "baseline": 220,
           "runtime": {
             "x": 2560,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 30,
           "name": "punch0",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 42,
+            "y": 248,
+            "w": 146,
+            "h": 204
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 115,
+          "baseline": 451,
           "runtime": {
             "x": 0,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 31,
           "name": "punch1",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 262,
+            "y": 248,
+            "w": 155,
+            "h": 203
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 339.5,
+          "baseline": 450,
           "runtime": {
             "x": 640,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 32,
           "name": "punch2",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 476,
+            "y": 248,
+            "w": 200,
+            "h": 204
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 576,
+          "baseline": 451,
           "runtime": {
             "x": 1280,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 33,
           "name": "punch3",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 708,
+            "y": 250,
+            "w": 163,
+            "h": 202
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 789.5,
+          "baseline": 451,
           "runtime": {
             "x": 1920,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 34,
           "name": "punch4",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 945,
+            "y": 248,
+            "w": 142,
+            "h": 203
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1016,
+          "baseline": 450,
           "runtime": {
             "x": 2560,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 35,
           "name": "hurt0",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 50,
+            "y": 483,
+            "w": 137,
+            "h": 195
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 118.5,
+          "baseline": 677,
           "runtime": {
             "x": 0,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 36,
           "name": "hurt1",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 265,
+            "y": 478,
+            "w": 152,
+            "h": 200
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 341,
+          "baseline": 677,
           "runtime": {
             "x": 640,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 37,
           "name": "hurt2",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 478,
+            "y": 492,
+            "w": 169,
+            "h": 187
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 562.5,
+          "baseline": 678,
           "runtime": {
             "x": 1280,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 38,
           "name": "hurt3",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 701,
+            "y": 520,
+            "w": 157,
+            "h": 160
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 779.5,
+          "baseline": 679,
           "runtime": {
             "x": 1920,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 39,
           "name": "hurt4",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 945,
+            "y": 495,
+            "w": 143,
+            "h": 181
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1016.5,
+          "baseline": 675,
           "runtime": {
             "x": 2560,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 40,
           "name": "defeat0",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 60,
+            "y": 694,
+            "w": 129,
+            "h": 199
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 124.5,
+          "baseline": 892,
           "runtime": {
             "x": 0,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 41,
           "name": "defeat1",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 250,
+            "y": 708,
+            "w": 183,
+            "h": 185
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 341.5,
+          "baseline": 892,
           "runtime": {
             "x": 640,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 42,
@@ -1071,306 +1092,262 @@
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
             "x": 458,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "y": 731,
+            "w": 196,
+            "h": 157
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 556,
+          "baseline": 887,
           "runtime": {
             "x": 1280,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 43,
           "name": "defeat3",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 679,
+            "y": 790,
+            "w": 213,
+            "h": 103
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 785.5,
+          "baseline": 892,
           "runtime": {
             "x": 1920,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 44,
           "name": "defeat4",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 910,
+            "y": 815,
+            "w": 221,
+            "h": 76
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1020.5,
+          "baseline": 890,
           "runtime": {
             "x": 2560,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 45,
           "name": "victory0",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 54,
+            "y": 923,
+            "w": 134,
+            "h": 213
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 121,
+          "baseline": 1135,
           "runtime": {
             "x": 0,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 46,
           "name": "victory1",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 276,
+            "y": 922,
+            "w": 135,
+            "h": 214
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 343.5,
+          "baseline": 1135,
           "runtime": {
             "x": 640,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 47,
           "name": "victory2",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 496,
+            "y": 924,
+            "w": 144,
+            "h": 212
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 568,
+          "baseline": 1135,
           "runtime": {
             "x": 1280,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 48,
           "name": "victory3",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 719,
+            "y": 913,
+            "w": 140,
+            "h": 223
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 789,
+          "baseline": 1135,
           "runtime": {
             "x": 1920,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 49,
           "name": "victory4",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 945,
+            "y": 925,
+            "w": 134,
+            "h": 211
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1012,
+          "baseline": 1135,
           "runtime": {
             "x": 2560,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         }
       ],
-      "specialSource": "sprites/workbench/player_kyle-special.png",
+      "specialSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
       "specialFrames": [
-        {
-          "index": 0,
-          "name": "special-ready",
-          "sheetSource": "sprites/workbench/player_kyle-special.png",
-          "source": {
-            "x": 24,
-            "y": 68,
-            "w": 174,
-            "h": 244
-          },
-          "anchorX": 103.5,
-          "baseline": 286,
-          "runtime": {
-            "x": 0,
-            "y": 0,
-            "w": 640,
-            "h": 256
-          }
-        },
-        {
-          "index": 1,
-          "name": "special-windup",
-          "sheetSource": "sprites/workbench/player_kyle-special.png",
-          "source": {
-            "x": 202,
-            "y": 68,
-            "w": 197,
-            "h": 244
-          },
-          "anchorX": 282,
-          "baseline": 286,
-          "runtime": {
-            "x": 640,
-            "y": 0,
-            "w": 640,
-            "h": 256
-          }
-        },
-        {
-          "index": 2,
-          "name": "special-release",
-          "sheetSource": "sprites/workbench/player_kyle-special.png",
-          "source": {
-            "x": 403,
-            "y": 68,
-            "w": 245,
-            "h": 244
-          },
-          "anchorX": 478,
-          "baseline": 287,
-          "runtime": {
-            "x": 1280,
-            "y": 0,
-            "w": 640,
-            "h": 256
-          }
-        },
         {
           "index": 3,
           "name": "special0",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 42,
+            "y": 1173,
+            "w": 146,
+            "h": 184
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 115,
+          "baseline": 1356,
           "runtime": {
             "x": 1920,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 4,
           "name": "special1",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 262,
+            "y": 1165,
+            "w": 145,
+            "h": 192
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 334.5,
+          "baseline": 1356,
           "runtime": {
             "x": 2560,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 5,
           "name": "special2",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 464,
+            "y": 1166,
+            "w": 184,
+            "h": 192
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 556,
+          "baseline": 1357,
           "runtime": {
             "x": 0,
             "y": 256,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 6,
           "name": "special3",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 464,
+            "y": 1166,
+            "w": 184,
+            "h": 192
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 556,
+          "baseline": 1357,
           "runtime": {
             "x": 640,
             "y": 256,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 7,
           "name": "special4",
           "sheetSource": "sprites/workbench/player_kyle-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 934,
+            "y": 1166,
+            "w": 154,
+            "h": 191
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1011,
+          "baseline": 1356,
           "runtime": {
             "x": 1280,
             "y": 256,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         }
       ]
     },
@@ -1418,78 +1395,82 @@
         {
           "index": 2,
           "name": "punch0",
-          "sheetSource": "sprites/workbench/player_eric.png",
+          "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 416,
-            "y": 15,
-            "w": 281,
-            "h": 226
+            "x": 50,
+            "y": 249,
+            "w": 141,
+            "h": 202
           },
-          "anchorX": 519.5,
-          "baseline": 230,
+          "anchorX": 120.5,
+          "baseline": 450,
           "runtime": {
             "x": 1280,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 3,
           "name": "punch1",
-          "sheetSource": "sprites/workbench/player_eric.png",
+          "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 701,
-            "y": 15,
-            "w": 278,
-            "h": 226
+            "x": 276,
+            "y": 247,
+            "w": 138,
+            "h": 204
           },
-          "anchorX": 802,
-          "baseline": 230,
+          "anchorX": 345,
+          "baseline": 450,
           "runtime": {
             "x": 1920,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 4,
           "name": "punch2",
-          "sheetSource": "sprites/workbench/player_eric.png",
+          "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 983,
-            "y": 15,
-            "w": 279,
-            "h": 226
+            "x": 491,
+            "y": 247,
+            "w": 185,
+            "h": 204
           },
-          "anchorX": 1086.5,
-          "baseline": 230,
+          "anchorX": 583.5,
+          "baseline": 450,
           "runtime": {
             "x": 2560,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 5,
           "name": "punch3",
-          "sheetSource": "sprites/workbench/player_eric.png",
+          "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 1266,
-            "y": 15,
-            "w": 250,
-            "h": 226
+            "x": 726,
+            "y": 248,
+            "w": 147,
+            "h": 203
           },
-          "anchorX": 1355,
-          "baseline": 230,
+          "anchorX": 799.5,
+          "baseline": 450,
           "runtime": {
             "x": 0,
             "y": 256,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 6,
@@ -1615,7 +1596,7 @@
             "w": 172,
             "h": 220
           },
-          "anchorX": 102.5,
+          "anchorX": 101.5,
           "baseline": 699,
           "runtime": {
             "x": 1280,
@@ -1634,7 +1615,7 @@
             "w": 167,
             "h": 220
           },
-          "anchorX": 272.5,
+          "anchorX": 271,
           "baseline": 698,
           "runtime": {
             "x": 1920,
@@ -1653,7 +1634,7 @@
             "w": 166,
             "h": 220
           },
-          "anchorX": 438,
+          "anchorX": 436,
           "baseline": 698,
           "runtime": {
             "x": 2560,
@@ -1672,7 +1653,7 @@
             "w": 235,
             "h": 220
           },
-          "anchorX": 644,
+          "anchorX": 641,
           "baseline": 693,
           "runtime": {
             "x": 0,
@@ -1691,7 +1672,7 @@
             "w": 201,
             "h": 220
           },
-          "anchorX": 855,
+          "anchorX": 850,
           "baseline": 696,
           "runtime": {
             "x": 640,
@@ -1710,7 +1691,7 @@
             "w": 178,
             "h": 236
           },
-          "anchorX": 1061.5,
+          "anchorX": 1063,
           "baseline": 675,
           "runtime": {
             "x": 1280,
@@ -2115,630 +2096,603 @@
           "name": "idle0",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 56,
+            "y": 15,
+            "w": 134,
+            "h": 207
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 123,
+          "baseline": 221,
           "runtime": {
             "x": 0,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 26,
           "name": "idle1",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 283,
+            "y": 12,
+            "w": 127,
+            "h": 210
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 346.5,
+          "baseline": 221,
           "runtime": {
             "x": 640,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 27,
           "name": "idle2",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 504,
+            "y": 12,
+            "w": 131,
+            "h": 210
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 569.5,
+          "baseline": 221,
           "runtime": {
             "x": 1280,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 28,
           "name": "idle3",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 732,
+            "y": 21,
+            "w": 135,
+            "h": 201
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 799.5,
+          "baseline": 221,
           "runtime": {
             "x": 1920,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 29,
           "name": "idle4",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 961,
+            "y": 20,
+            "w": 133,
+            "h": 202
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1027.5,
+          "baseline": 221,
           "runtime": {
             "x": 2560,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 30,
           "name": "punch0",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 50,
+            "y": 249,
+            "w": 141,
+            "h": 202
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 120.5,
+          "baseline": 450,
           "runtime": {
             "x": 0,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 31,
           "name": "punch1",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 276,
+            "y": 247,
+            "w": 138,
+            "h": 204
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 345,
+          "baseline": 450,
           "runtime": {
             "x": 640,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 32,
           "name": "punch2",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 491,
+            "y": 247,
+            "w": 185,
+            "h": 204
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 583.5,
+          "baseline": 450,
           "runtime": {
             "x": 1280,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 33,
           "name": "punch3",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 726,
+            "y": 248,
+            "w": 147,
+            "h": 203
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 799.5,
+          "baseline": 450,
           "runtime": {
             "x": 1920,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 34,
           "name": "punch4",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 961,
+            "y": 247,
+            "w": 134,
+            "h": 204
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1028,
+          "baseline": 450,
           "runtime": {
             "x": 2560,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 35,
           "name": "hurt0",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 55,
+            "y": 476,
+            "w": 134,
+            "h": 202
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 122,
+          "baseline": 677,
           "runtime": {
             "x": 0,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 36,
           "name": "hurt1",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 279,
+            "y": 472,
+            "w": 142,
+            "h": 206
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 350,
+          "baseline": 677,
           "runtime": {
             "x": 640,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 37,
           "name": "hurt2",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 484,
+            "y": 486,
+            "w": 157,
+            "h": 192
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 562.5,
+          "baseline": 677,
           "runtime": {
             "x": 1280,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 38,
           "name": "hurt3",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 722,
+            "y": 523,
+            "w": 130,
+            "h": 156
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 787,
+          "baseline": 678,
           "runtime": {
             "x": 1920,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 39,
           "name": "hurt4",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 958,
+            "y": 481,
+            "w": 134,
+            "h": 197
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1025,
+          "baseline": 677,
           "runtime": {
             "x": 2560,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 40,
           "name": "defeat0",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 50,
+            "y": 702,
+            "w": 151,
+            "h": 201
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 125.5,
+          "baseline": 902,
           "runtime": {
             "x": 0,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 41,
           "name": "defeat1",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 256,
+            "y": 713,
+            "w": 176,
+            "h": 188
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 344,
+          "baseline": 900,
           "runtime": {
             "x": 640,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 42,
           "name": "defeat2",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 466,
+            "y": 730,
+            "w": 190,
+            "h": 168
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 561,
+          "baseline": 897,
           "runtime": {
             "x": 1280,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 43,
           "name": "defeat3",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 698,
+            "y": 765,
+            "w": 190,
+            "h": 139
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 793,
+          "baseline": 903,
           "runtime": {
             "x": 1920,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 44,
           "name": "defeat4",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 912,
+            "y": 830,
+            "w": 215,
+            "h": 74
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1019.5,
+          "baseline": 903,
           "runtime": {
             "x": 2560,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 45,
           "name": "victory0",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 55,
+            "y": 933,
+            "w": 135,
+            "h": 204
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 122.5,
+          "baseline": 1136,
           "runtime": {
             "x": 0,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 46,
           "name": "victory1",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 279,
+            "y": 933,
+            "w": 135,
+            "h": 204
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 346.5,
+          "baseline": 1136,
           "runtime": {
             "x": 640,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 47,
           "name": "victory2",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 502,
+            "y": 925,
+            "w": 139,
+            "h": 212
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 571.5,
+          "baseline": 1136,
           "runtime": {
             "x": 1280,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 48,
           "name": "victory3",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 731,
+            "y": 921,
+            "w": 138,
+            "h": 216
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 800,
+          "baseline": 1136,
           "runtime": {
             "x": 1920,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 49,
           "name": "victory4",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 963,
+            "y": 928,
+            "w": 130,
+            "h": 209
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1028,
+          "baseline": 1136,
           "runtime": {
             "x": 2560,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         }
       ],
-      "specialSource": "sprites/workbench/player_eric-special.png",
+      "specialSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
       "specialFrames": [
-        {
-          "index": 0,
-          "name": "special-ready",
-          "sheetSource": "sprites/workbench/player_eric-special.png",
-          "source": {
-            "x": 23,
-            "y": 67,
-            "w": 172,
-            "h": 241
-          },
-          "anchorX": 103,
-          "baseline": 286,
-          "runtime": {
-            "x": 0,
-            "y": 0,
-            "w": 640,
-            "h": 256
-          }
-        },
-        {
-          "index": 1,
-          "name": "special-windup",
-          "sheetSource": "sprites/workbench/player_eric-special.png",
-          "source": {
-            "x": 199,
-            "y": 67,
-            "w": 189,
-            "h": 241
-          },
-          "anchorX": 275.5,
-          "baseline": 286,
-          "runtime": {
-            "x": 640,
-            "y": 0,
-            "w": 640,
-            "h": 256
-          }
-        },
-        {
-          "index": 2,
-          "name": "special-release",
-          "sheetSource": "sprites/workbench/player_eric-special.png",
-          "source": {
-            "x": 392,
-            "y": 67,
-            "w": 251,
-            "h": 241
-          },
-          "anchorX": 466,
-          "baseline": 286,
-          "runtime": {
-            "x": 1280,
-            "y": 0,
-            "w": 640,
-            "h": 256
-          }
-        },
         {
           "index": 3,
           "name": "special0",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 43,
+            "y": 1167,
+            "w": 148,
+            "h": 198
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 117,
+          "baseline": 1364,
           "runtime": {
             "x": 1920,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 4,
           "name": "special1",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 266,
+            "y": 1170,
+            "w": 146,
+            "h": 195
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 339,
+          "baseline": 1364,
           "runtime": {
             "x": 2560,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 5,
           "name": "special2",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 475,
+            "y": 1169,
+            "w": 178,
+            "h": 196
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 564,
+          "baseline": 1364,
           "runtime": {
             "x": 0,
             "y": 256,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 6,
           "name": "special3",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 475,
+            "y": 1169,
+            "w": 178,
+            "h": 196
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 564,
+          "baseline": 1364,
           "runtime": {
             "x": 640,
             "y": 256,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 7,
           "name": "special4",
           "sheetSource": "sprites/workbench/player_eric-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 957,
+            "y": 1168,
+            "w": 143,
+            "h": 197
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1028.5,
+          "baseline": 1364,
           "runtime": {
             "x": 1280,
             "y": 256,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         }
       ]
     },
@@ -2786,78 +2740,82 @@
         {
           "index": 2,
           "name": "punch0",
-          "sheetSource": "sprites/workbench/player_kristen.png",
+          "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 388,
-            "y": 18,
-            "w": 272,
-            "h": 226
+            "x": 40,
+            "y": 248,
+            "w": 144,
+            "h": 201
           },
-          "anchorX": 483.5,
-          "baseline": 236,
+          "anchorX": 112,
+          "baseline": 448,
           "runtime": {
             "x": 1280,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 3,
           "name": "punch1",
-          "sheetSource": "sprites/workbench/player_kristen.png",
+          "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 664,
-            "y": 18,
-            "w": 280,
-            "h": 226
+            "x": 265,
+            "y": 244,
+            "w": 152,
+            "h": 204
           },
-          "anchorX": 768.5,
-          "baseline": 236,
+          "anchorX": 341,
+          "baseline": 447,
           "runtime": {
             "x": 1920,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 4,
           "name": "punch2",
-          "sheetSource": "sprites/workbench/player_kristen.png",
+          "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 948,
-            "y": 18,
-            "w": 272,
-            "h": 226
+            "x": 485,
+            "y": 243,
+            "w": 188,
+            "h": 208
           },
-          "anchorX": 1054,
-          "baseline": 236,
+          "anchorX": 579,
+          "baseline": 450,
           "runtime": {
             "x": 2560,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 5,
           "name": "punch3",
-          "sheetSource": "sprites/workbench/player_kristen.png",
+          "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 1224,
-            "y": 18,
-            "w": 288,
-            "h": 226
+            "x": 712,
+            "y": 246,
+            "w": 165,
+            "h": 205
           },
-          "anchorX": 1307.5,
-          "baseline": 236,
+          "anchorX": 794.5,
+          "baseline": 450,
           "runtime": {
             "x": 0,
             "y": 256,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 6,
@@ -2983,7 +2941,7 @@
             "w": 179,
             "h": 228
           },
-          "anchorX": 108,
+          "anchorX": 110.5,
           "baseline": 713,
           "runtime": {
             "x": 1280,
@@ -3002,7 +2960,7 @@
             "w": 170,
             "h": 228
           },
-          "anchorX": 287.5,
+          "anchorX": 289.5,
           "baseline": 714,
           "runtime": {
             "x": 1920,
@@ -3021,7 +2979,7 @@
             "w": 167,
             "h": 228
           },
-          "anchorX": 451.5,
+          "anchorX": 449,
           "baseline": 712,
           "runtime": {
             "x": 2560,
@@ -3040,7 +2998,7 @@
             "w": 228,
             "h": 228
           },
-          "anchorX": 650.5,
+          "anchorX": 654,
           "baseline": 704,
           "runtime": {
             "x": 0,
@@ -3059,7 +3017,7 @@
             "w": 197,
             "h": 228
           },
-          "anchorX": 861,
+          "anchorX": 858,
           "baseline": 704,
           "runtime": {
             "x": 640,
@@ -3078,7 +3036,7 @@
             "w": 170,
             "h": 244
           },
-          "anchorX": 1062,
+          "anchorX": 1064,
           "baseline": 695,
           "runtime": {
             "x": 1280,
@@ -3135,7 +3093,7 @@
             "w": 239,
             "h": 237
           },
-          "anchorX": 144.5,
+          "anchorX": 142,
           "baseline": 962,
           "runtime": {
             "x": 0,
@@ -3154,7 +3112,7 @@
             "w": 282,
             "h": 237
           },
-          "anchorX": 451,
+          "anchorX": 447.5,
           "baseline": 943,
           "runtime": {
             "x": 640,
@@ -3174,7 +3132,7 @@
             "h": 237
           },
           "anchorX": 700,
-          "baseline": 955,
+          "baseline": 954,
           "runtime": {
             "x": 1280,
             "y": 1024,
@@ -3483,630 +3441,603 @@
           "name": "idle0",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 65,
+            "y": 18,
+            "w": 129,
+            "h": 208
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 129.5,
+          "baseline": 225,
           "runtime": {
             "x": 0,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 26,
           "name": "idle1",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 293,
+            "y": 12,
+            "w": 117,
+            "h": 214
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 351.5,
+          "baseline": 225,
           "runtime": {
             "x": 640,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 27,
           "name": "idle2",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 507,
+            "y": 11,
+            "w": 124,
+            "h": 215
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 569,
+          "baseline": 225,
           "runtime": {
             "x": 1280,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 28,
           "name": "idle3",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 732,
+            "y": 18,
+            "w": 123,
+            "h": 208
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 793.5,
+          "baseline": 225,
           "runtime": {
             "x": 1920,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 29,
           "name": "idle4",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 952,
+            "y": 17,
+            "w": 127,
+            "h": 209
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1015.5,
+          "baseline": 225,
           "runtime": {
             "x": 2560,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 30,
           "name": "punch0",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 40,
+            "y": 248,
+            "w": 144,
+            "h": 201
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 112,
+          "baseline": 448,
           "runtime": {
             "x": 0,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 31,
           "name": "punch1",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 265,
+            "y": 244,
+            "w": 152,
+            "h": 204
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 341,
+          "baseline": 447,
           "runtime": {
             "x": 640,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 32,
           "name": "punch2",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 485,
+            "y": 243,
+            "w": 188,
+            "h": 208
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 579,
+          "baseline": 450,
           "runtime": {
             "x": 1280,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 33,
           "name": "punch3",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 712,
+            "y": 246,
+            "w": 165,
+            "h": 205
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 794.5,
+          "baseline": 450,
           "runtime": {
             "x": 1920,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 34,
           "name": "punch4",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 950,
+            "y": 246,
+            "w": 131,
+            "h": 205
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1015.5,
+          "baseline": 450,
           "runtime": {
             "x": 2560,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 35,
           "name": "hurt0",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 56,
+            "y": 474,
+            "w": 128,
+            "h": 204
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 120,
+          "baseline": 677,
           "runtime": {
             "x": 0,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 36,
           "name": "hurt1",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 260,
+            "y": 463,
+            "w": 169,
+            "h": 215
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 344.5,
+          "baseline": 677,
           "runtime": {
             "x": 640,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 37,
           "name": "hurt2",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 496,
+            "y": 474,
+            "w": 163,
+            "h": 206
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 577.5,
+          "baseline": 679,
           "runtime": {
             "x": 1280,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 38,
           "name": "hurt3",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 714,
+            "y": 517,
+            "w": 138,
+            "h": 164
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 783,
+          "baseline": 680,
           "runtime": {
             "x": 1920,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 39,
           "name": "hurt4",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 953,
+            "y": 486,
+            "w": 129,
+            "h": 193
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1017.5,
+          "baseline": 678,
           "runtime": {
             "x": 2560,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 40,
           "name": "defeat0",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 60,
+            "y": 711,
+            "w": 118,
+            "h": 186
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 119,
+          "baseline": 896,
           "runtime": {
             "x": 0,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 41,
           "name": "defeat1",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 252,
+            "y": 708,
+            "w": 168,
+            "h": 191
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 336,
+          "baseline": 898,
           "runtime": {
             "x": 640,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 42,
           "name": "defeat2",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 454,
+            "y": 754,
+            "w": 192,
+            "h": 137
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 550,
+          "baseline": 890,
           "runtime": {
             "x": 1280,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 43,
           "name": "defeat3",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 672,
+            "y": 813,
+            "w": 215,
+            "h": 89
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 779.5,
+          "baseline": 901,
           "runtime": {
             "x": 1920,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 44,
           "name": "defeat4",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 906,
+            "y": 832,
+            "w": 228,
+            "h": 70
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1020,
+          "baseline": 901,
           "runtime": {
             "x": 2560,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 45,
           "name": "victory0",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 63,
+            "y": 925,
+            "w": 118,
+            "h": 208
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 122,
+          "baseline": 1132,
           "runtime": {
             "x": 0,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 46,
           "name": "victory1",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 285,
+            "y": 925,
+            "w": 125,
+            "h": 207
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 347.5,
+          "baseline": 1131,
           "runtime": {
             "x": 640,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 47,
           "name": "victory2",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 497,
+            "y": 918,
+            "w": 132,
+            "h": 215
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 563,
+          "baseline": 1132,
           "runtime": {
             "x": 1280,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 48,
           "name": "victory3",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 726,
+            "y": 921,
+            "w": 134,
+            "h": 212
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 793,
+          "baseline": 1132,
           "runtime": {
             "x": 1920,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 49,
           "name": "victory4",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 960,
+            "y": 923,
+            "w": 119,
+            "h": 209
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1019.5,
+          "baseline": 1131,
           "runtime": {
             "x": 2560,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         }
       ],
-      "specialSource": "sprites/workbench/player_kristen-special.png",
+      "specialSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
       "specialFrames": [
-        {
-          "index": 0,
-          "name": "special-ready",
-          "sheetSource": "sprites/workbench/player_kristen-special.png",
-          "source": {
-            "x": 25,
-            "y": 64,
-            "w": 176,
-            "h": 241
-          },
-          "anchorX": 106,
-          "baseline": 291,
-          "runtime": {
-            "x": 0,
-            "y": 0,
-            "w": 640,
-            "h": 256
-          }
-        },
-        {
-          "index": 1,
-          "name": "special-windup",
-          "sheetSource": "sprites/workbench/player_kristen-special.png",
-          "source": {
-            "x": 205,
-            "y": 64,
-            "w": 189,
-            "h": 241
-          },
-          "anchorX": 289,
-          "baseline": 291,
-          "runtime": {
-            "x": 640,
-            "y": 0,
-            "w": 640,
-            "h": 256
-          }
-        },
-        {
-          "index": 2,
-          "name": "special-release",
-          "sheetSource": "sprites/workbench/player_kristen-special.png",
-          "source": {
-            "x": 398,
-            "y": 64,
-            "w": 236,
-            "h": 241
-          },
-          "anchorX": 481.5,
-          "baseline": 291,
-          "runtime": {
-            "x": 1280,
-            "y": 0,
-            "w": 640,
-            "h": 256
-          }
-        },
         {
           "index": 3,
           "name": "special0",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 51,
+            "y": 1156,
+            "w": 137,
+            "h": 207
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 119.5,
+          "baseline": 1362,
           "runtime": {
             "x": 1920,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 4,
           "name": "special1",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 260,
+            "y": 1155,
+            "w": 152,
+            "h": 208
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 336,
+          "baseline": 1362,
           "runtime": {
             "x": 2560,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 5,
           "name": "special2",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 454,
+            "y": 1159,
+            "w": 193,
+            "h": 204
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 550.5,
+          "baseline": 1362,
           "runtime": {
             "x": 0,
             "y": 256,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 6,
           "name": "special3",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 454,
+            "y": 1159,
+            "w": 193,
+            "h": 204
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 550.5,
+          "baseline": 1362,
           "runtime": {
             "x": 640,
             "y": 256,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 7,
           "name": "special4",
           "sheetSource": "sprites/workbench/player_kristen-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 950,
+            "y": 1153,
+            "w": 143,
+            "h": 210
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1021.5,
+          "baseline": 1362,
           "runtime": {
             "x": 1280,
             "y": 256,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         }
       ]
     },
@@ -4154,78 +4085,82 @@
         {
           "index": 2,
           "name": "punch0",
-          "sheetSource": "sprites/workbench/player_rochelle.png",
+          "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 396,
-            "y": 18,
-            "w": 277,
-            "h": 228
+            "x": 43,
+            "y": 248,
+            "w": 146,
+            "h": 207
           },
-          "anchorX": 496.5,
-          "baseline": 232,
+          "anchorX": 116,
+          "baseline": 454,
           "runtime": {
             "x": 1280,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 3,
           "name": "punch1",
-          "sheetSource": "sprites/workbench/player_rochelle.png",
+          "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 677,
-            "y": 18,
-            "w": 273,
-            "h": 228
+            "x": 268,
+            "y": 249,
+            "w": 153,
+            "h": 206
           },
-          "anchorX": 781,
-          "baseline": 220,
+          "anchorX": 344.5,
+          "baseline": 454,
           "runtime": {
             "x": 1920,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 4,
           "name": "punch2",
-          "sheetSource": "sprites/workbench/player_rochelle.png",
+          "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 954,
-            "y": 18,
-            "w": 284,
-            "h": 228
+            "x": 486,
+            "y": 248,
+            "w": 208,
+            "h": 207
           },
-          "anchorX": 1065,
-          "baseline": 225,
+          "anchorX": 590,
+          "baseline": 454,
           "runtime": {
             "x": 2560,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 5,
           "name": "punch3",
-          "sheetSource": "sprites/workbench/player_rochelle.png",
+          "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 1242,
-            "y": 18,
-            "w": 268,
-            "h": 228
+            "x": 726,
+            "y": 251,
+            "w": 152,
+            "h": 204
           },
-          "anchorX": 1324,
-          "baseline": 225,
+          "anchorX": 802,
+          "baseline": 454,
           "runtime": {
             "x": 0,
             "y": 256,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 6,
@@ -4256,7 +4191,7 @@
             "w": 260,
             "h": 222
           },
-          "anchorX": 356,
+          "anchorX": 356.5,
           "baseline": 461,
           "runtime": {
             "x": 1280,
@@ -4294,7 +4229,7 @@
             "w": 232,
             "h": 222
           },
-          "anchorX": 841,
+          "anchorX": 837.5,
           "baseline": 462,
           "runtime": {
             "x": 2560,
@@ -4313,7 +4248,7 @@
             "w": 251,
             "h": 222
           },
-          "anchorX": 1101.5,
+          "anchorX": 1098.5,
           "baseline": 462,
           "runtime": {
             "x": 0,
@@ -4332,7 +4267,7 @@
             "w": 240,
             "h": 222
           },
-          "anchorX": 1367.5,
+          "anchorX": 1363,
           "baseline": 463,
           "runtime": {
             "x": 640,
@@ -4389,7 +4324,7 @@
             "w": 182,
             "h": 220
           },
-          "anchorX": 459.5,
+          "anchorX": 460,
           "baseline": 701,
           "runtime": {
             "x": 2560,
@@ -4408,7 +4343,7 @@
             "w": 213,
             "h": 220
           },
-          "anchorX": 671.5,
+          "anchorX": 671,
           "baseline": 692,
           "runtime": {
             "x": 0,
@@ -4446,7 +4381,7 @@
             "w": 172,
             "h": 236
           },
-          "anchorX": 1060.5,
+          "anchorX": 1065,
           "baseline": 684,
           "runtime": {
             "x": 1280,
@@ -4522,7 +4457,7 @@
             "w": 289,
             "h": 234
           },
-          "anchorX": 450.5,
+          "anchorX": 433.5,
           "baseline": 919,
           "runtime": {
             "x": 640,
@@ -4851,361 +4786,380 @@
           "name": "idle0",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 58,
+            "y": 17,
+            "w": 137,
+            "h": 210
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 126.5,
+          "baseline": 226,
           "runtime": {
             "x": 0,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 26,
           "name": "idle1",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 290,
+            "y": 17,
+            "w": 133,
+            "h": 210
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 356.5,
+          "baseline": 226,
           "runtime": {
             "x": 640,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 27,
           "name": "idle2",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 517,
+            "y": 13,
+            "w": 127,
+            "h": 214
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 580.5,
+          "baseline": 226,
           "runtime": {
             "x": 1280,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 28,
           "name": "idle3",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 743,
+            "y": 21,
+            "w": 131,
+            "h": 206
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 808.5,
+          "baseline": 226,
           "runtime": {
             "x": 1920,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 29,
           "name": "idle4",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 964,
+            "y": 24,
+            "w": 135,
+            "h": 203
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1031.5,
+          "baseline": 226,
           "runtime": {
             "x": 2560,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 30,
           "name": "punch0",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 43,
+            "y": 248,
+            "w": 146,
+            "h": 207
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 116,
+          "baseline": 454,
           "runtime": {
             "x": 0,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 31,
           "name": "punch1",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 268,
+            "y": 249,
+            "w": 153,
+            "h": 206
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 344.5,
+          "baseline": 454,
           "runtime": {
             "x": 640,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 32,
           "name": "punch2",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 486,
+            "y": 248,
+            "w": 208,
+            "h": 207
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 590,
+          "baseline": 454,
           "runtime": {
             "x": 1280,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 33,
           "name": "punch3",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 726,
+            "y": 251,
+            "w": 152,
+            "h": 204
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 802,
+          "baseline": 454,
           "runtime": {
             "x": 1920,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 34,
           "name": "punch4",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 966,
+            "y": 251,
+            "w": 140,
+            "h": 204
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1036,
+          "baseline": 454,
           "runtime": {
             "x": 2560,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 35,
           "name": "hurt0",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 58,
+            "y": 478,
+            "w": 135,
+            "h": 204
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 125.5,
+          "baseline": 681,
           "runtime": {
             "x": 0,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 36,
           "name": "hurt1",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 268,
+            "y": 473,
+            "w": 153,
+            "h": 209
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 344.5,
+          "baseline": 681,
           "runtime": {
             "x": 640,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 37,
           "name": "hurt2",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 481,
+            "y": 478,
+            "w": 167,
+            "h": 204
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 564.5,
+          "baseline": 681,
           "runtime": {
             "x": 1280,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 38,
           "name": "hurt3",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 735,
+            "y": 514,
+            "w": 137,
+            "h": 168
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 803.5,
+          "baseline": 681,
           "runtime": {
             "x": 1920,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 39,
           "name": "hurt4",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 957,
+            "y": 485,
+            "w": 142,
+            "h": 197
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1028,
+          "baseline": 681,
           "runtime": {
             "x": 2560,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 40,
           "name": "defeat0",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 34,
+            "y": 702,
+            "w": 167,
+            "h": 203
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 117.5,
+          "baseline": 904,
           "runtime": {
             "x": 0,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 41,
           "name": "defeat1",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 243,
+            "y": 720,
+            "w": 202,
+            "h": 185
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 344,
+          "baseline": 904,
           "runtime": {
             "x": 640,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 42,
           "name": "defeat2",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 457,
+            "y": 753,
+            "w": 205,
+            "h": 140
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 559.5,
+          "baseline": 892,
           "runtime": {
             "x": 1280,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 43,
           "name": "defeat3",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 681,
+            "y": 790,
+            "w": 219,
+            "h": 109
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 790.5,
+          "baseline": 898,
           "runtime": {
             "x": 1920,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 44,
@@ -5213,268 +5167,222 @@
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
             "x": 916,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "y": 824,
+            "w": 220,
+            "h": 74
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1026,
+          "baseline": 897,
           "runtime": {
             "x": 2560,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 45,
           "name": "victory0",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 62,
+            "y": 931,
+            "w": 129,
+            "h": 209
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 126.5,
+          "baseline": 1139,
           "runtime": {
             "x": 0,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 46,
           "name": "victory1",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 277,
+            "y": 934,
+            "w": 141,
+            "h": 206
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 347.5,
+          "baseline": 1139,
           "runtime": {
             "x": 640,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 47,
           "name": "victory2",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 507,
+            "y": 925,
+            "w": 136,
+            "h": 215
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 575,
+          "baseline": 1139,
           "runtime": {
             "x": 1280,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 48,
           "name": "victory3",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 737,
+            "y": 928,
+            "w": 133,
+            "h": 212
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 803.5,
+          "baseline": 1139,
           "runtime": {
             "x": 1920,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 49,
           "name": "victory4",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 966,
+            "y": 931,
+            "w": 129,
+            "h": 209
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1030.5,
+          "baseline": 1139,
           "runtime": {
             "x": 2560,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         }
       ],
-      "specialSource": "sprites/workbench/player_rochelle-special.png",
+      "specialSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
       "specialFrames": [
-        {
-          "index": 0,
-          "name": "special-ready",
-          "sheetSource": "sprites/workbench/player_rochelle-special.png",
-          "source": {
-            "x": 24,
-            "y": 66,
-            "w": 182,
-            "h": 235
-          },
-          "anchorX": 115,
-          "baseline": 288,
-          "runtime": {
-            "x": 0,
-            "y": 0,
-            "w": 640,
-            "h": 256
-          }
-        },
-        {
-          "index": 1,
-          "name": "special-windup",
-          "sheetSource": "sprites/workbench/player_rochelle-special.png",
-          "source": {
-            "x": 210,
-            "y": 66,
-            "w": 189,
-            "h": 235
-          },
-          "anchorX": 291,
-          "baseline": 288,
-          "runtime": {
-            "x": 640,
-            "y": 0,
-            "w": 640,
-            "h": 256
-          }
-        },
-        {
-          "index": 2,
-          "name": "special-release",
-          "sheetSource": "sprites/workbench/player_rochelle-special.png",
-          "source": {
-            "x": 403,
-            "y": 66,
-            "w": 249,
-            "h": 235
-          },
-          "anchorX": 486,
-          "baseline": 288,
-          "runtime": {
-            "x": 1280,
-            "y": 0,
-            "w": 640,
-            "h": 256
-          }
-        },
         {
           "index": 3,
           "name": "special0",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 49,
+            "y": 1173,
+            "w": 144,
+            "h": 191
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 121,
+          "baseline": 1363,
           "runtime": {
             "x": 1920,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 4,
           "name": "special1",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 271,
+            "y": 1174,
+            "w": 146,
+            "h": 190
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 344,
+          "baseline": 1363,
           "runtime": {
             "x": 2560,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 5,
           "name": "special2",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 477,
+            "y": 1179,
+            "w": 187,
+            "h": 185
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 570.5,
+          "baseline": 1363,
           "runtime": {
             "x": 0,
             "y": 256,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 6,
           "name": "special3",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 477,
+            "y": 1179,
+            "w": 187,
+            "h": 185
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 570.5,
+          "baseline": 1363,
           "runtime": {
             "x": 640,
             "y": 256,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 7,
           "name": "special4",
           "sheetSource": "sprites/workbench/player_rochelle-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 959,
+            "y": 1173,
+            "w": 143,
+            "h": 191
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1030.5,
+          "baseline": 1363,
           "runtime": {
             "x": 1280,
             "y": 256,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         }
       ]
     },
@@ -5522,78 +5430,82 @@
         {
           "index": 2,
           "name": "punch0",
-          "sheetSource": "sprites/workbench/player_vickie.png",
+          "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 400,
-            "y": 18,
-            "w": 276,
-            "h": 229
+            "x": 68,
+            "y": 246,
+            "w": 132,
+            "h": 208
           },
-          "anchorX": 502,
-          "baseline": 239,
+          "anchorX": 134,
+          "baseline": 453,
           "runtime": {
             "x": 1280,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 3,
           "name": "punch1",
-          "sheetSource": "sprites/workbench/player_vickie.png",
+          "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 680,
-            "y": 18,
-            "w": 271,
-            "h": 229
+            "x": 284,
+            "y": 246,
+            "w": 134,
+            "h": 208
           },
-          "anchorX": 779,
-          "baseline": 239,
+          "anchorX": 351,
+          "baseline": 453,
           "runtime": {
             "x": 1920,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 4,
           "name": "punch2",
-          "sheetSource": "sprites/workbench/player_vickie.png",
+          "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 955,
-            "y": 18,
-            "w": 277,
-            "h": 229
+            "x": 490,
+            "y": 246,
+            "w": 187,
+            "h": 208
           },
-          "anchorX": 1056,
-          "baseline": 239,
+          "anchorX": 583.5,
+          "baseline": 453,
           "runtime": {
             "x": 2560,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 5,
           "name": "punch3",
-          "sheetSource": "sprites/workbench/player_vickie.png",
+          "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 1236,
-            "y": 18,
-            "w": 276,
-            "h": 229
+            "x": 719,
+            "y": 246,
+            "w": 158,
+            "h": 208
           },
-          "anchorX": 1329.5,
-          "baseline": 239,
+          "anchorX": 798,
+          "baseline": 453,
           "runtime": {
             "x": 0,
             "y": 256,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 6,
@@ -5624,7 +5536,7 @@
             "w": 258,
             "h": 229
           },
-          "anchorX": 345.5,
+          "anchorX": 344.5,
           "baseline": 483,
           "runtime": {
             "x": 1280,
@@ -5662,7 +5574,7 @@
             "w": 231,
             "h": 229
           },
-          "anchorX": 832,
+          "anchorX": 829.5,
           "baseline": 483,
           "runtime": {
             "x": 2560,
@@ -5681,7 +5593,7 @@
             "w": 251,
             "h": 229
           },
-          "anchorX": 1090,
+          "anchorX": 1087.5,
           "baseline": 485,
           "runtime": {
             "x": 0,
@@ -5719,7 +5631,7 @@
             "w": 180,
             "h": 225
           },
-          "anchorX": 103.5,
+          "anchorX": 105,
           "baseline": 725,
           "runtime": {
             "x": 1280,
@@ -5738,7 +5650,7 @@
             "w": 167,
             "h": 225
           },
-          "anchorX": 286.5,
+          "anchorX": 287.5,
           "baseline": 724,
           "runtime": {
             "x": 1920,
@@ -5757,7 +5669,7 @@
             "w": 177,
             "h": 225
           },
-          "anchorX": 459.5,
+          "anchorX": 458.5,
           "baseline": 722,
           "runtime": {
             "x": 2560,
@@ -5776,7 +5688,7 @@
             "w": 211,
             "h": 225
           },
-          "anchorX": 656,
+          "anchorX": 654,
           "baseline": 719,
           "runtime": {
             "x": 0,
@@ -5795,7 +5707,7 @@
             "w": 202,
             "h": 225
           },
-          "anchorX": 865,
+          "anchorX": 862,
           "baseline": 719,
           "runtime": {
             "x": 640,
@@ -5814,7 +5726,7 @@
             "w": 169,
             "h": 241
           },
-          "anchorX": 1052,
+          "anchorX": 1053.5,
           "baseline": 712,
           "runtime": {
             "x": 1280,
@@ -5890,7 +5802,7 @@
             "w": 283,
             "h": 228
           },
-          "anchorX": 441,
+          "anchorX": 442,
           "baseline": 949,
           "runtime": {
             "x": 640,
@@ -6219,630 +6131,603 @@
           "name": "idle0",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 69,
+            "y": 13,
+            "w": 128,
+            "h": 213
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 133,
+          "baseline": 225,
           "runtime": {
             "x": 0,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 26,
           "name": "idle1",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 297,
+            "y": 11,
+            "w": 129,
+            "h": 215
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 361.5,
+          "baseline": 225,
           "runtime": {
             "x": 640,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 27,
           "name": "idle2",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 514,
+            "y": 11,
+            "w": 124,
+            "h": 215
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 576,
+          "baseline": 225,
           "runtime": {
             "x": 1280,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 28,
           "name": "idle3",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 729,
+            "y": 13,
+            "w": 122,
+            "h": 213
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 790,
+          "baseline": 225,
           "runtime": {
             "x": 1920,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 29,
           "name": "idle4",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 0,
-            "w": 229,
-            "h": 229
+            "x": 953,
+            "y": 13,
+            "w": 128,
+            "h": 213
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1017,
+          "baseline": 225,
           "runtime": {
             "x": 2560,
             "y": 1280,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 30,
           "name": "punch0",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 68,
+            "y": 246,
+            "w": 132,
+            "h": 208
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 134,
+          "baseline": 453,
           "runtime": {
             "x": 0,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 31,
           "name": "punch1",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 284,
+            "y": 246,
+            "w": 134,
+            "h": 208
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 351,
+          "baseline": 453,
           "runtime": {
             "x": 640,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 32,
           "name": "punch2",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 490,
+            "y": 246,
+            "w": 187,
+            "h": 208
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 583.5,
+          "baseline": 453,
           "runtime": {
             "x": 1280,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 33,
           "name": "punch3",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 719,
+            "y": 246,
+            "w": 158,
+            "h": 208
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 798,
+          "baseline": 453,
           "runtime": {
             "x": 1920,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 34,
           "name": "punch4",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 229,
-            "w": 229,
-            "h": 229
+            "x": 955,
+            "y": 246,
+            "w": 126,
+            "h": 208
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1018,
+          "baseline": 453,
           "runtime": {
             "x": 2560,
             "y": 1536,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 35,
           "name": "hurt0",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 69,
+            "y": 471,
+            "w": 138,
+            "h": 209
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 138,
+          "baseline": 679,
           "runtime": {
             "x": 0,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 36,
           "name": "hurt1",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 256,
+            "y": 481,
+            "w": 170,
+            "h": 199
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 341,
+          "baseline": 679,
           "runtime": {
             "x": 640,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 37,
           "name": "hurt2",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 472,
+            "y": 487,
+            "w": 177,
+            "h": 193
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 560.5,
+          "baseline": 679,
           "runtime": {
             "x": 1280,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 38,
           "name": "hurt3",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 709,
+            "y": 516,
+            "w": 145,
+            "h": 165
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 781.5,
+          "baseline": 680,
           "runtime": {
             "x": 1920,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 39,
           "name": "hurt4",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 458,
-            "w": 229,
-            "h": 229
+            "x": 930,
+            "y": 493,
+            "w": 144,
+            "h": 188
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1002,
+          "baseline": 680,
           "runtime": {
             "x": 2560,
             "y": 1792,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 40,
           "name": "defeat0",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 62,
+            "y": 702,
+            "w": 136,
+            "h": 200
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 130,
+          "baseline": 901,
           "runtime": {
             "x": 0,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 41,
           "name": "defeat1",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 244,
+            "y": 705,
+            "w": 189,
+            "h": 196
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 338.5,
+          "baseline": 900,
           "runtime": {
             "x": 640,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 42,
           "name": "defeat2",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 456,
+            "y": 719,
+            "w": 189,
+            "h": 175
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 550.5,
+          "baseline": 893,
           "runtime": {
             "x": 1280,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 43,
           "name": "defeat3",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 671,
+            "y": 764,
+            "w": 209,
+            "h": 131
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 775.5,
+          "baseline": 894,
           "runtime": {
             "x": 1920,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 44,
           "name": "defeat4",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 687,
-            "w": 229,
-            "h": 229
+            "x": 894,
+            "y": 817,
+            "w": 235,
+            "h": 83
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1011.5,
+          "baseline": 899,
           "runtime": {
             "x": 2560,
             "y": 2048,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 45,
           "name": "victory0",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 66,
+            "y": 929,
+            "w": 130,
+            "h": 211
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 131,
+          "baseline": 1139,
           "runtime": {
             "x": 0,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 46,
           "name": "victory1",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 284,
+            "y": 929,
+            "w": 131,
+            "h": 211
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 349.5,
+          "baseline": 1139,
           "runtime": {
             "x": 640,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 47,
           "name": "victory2",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 503,
+            "y": 924,
+            "w": 127,
+            "h": 216
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 566.5,
+          "baseline": 1139,
           "runtime": {
             "x": 1280,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 48,
           "name": "victory3",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 725,
+            "y": 922,
+            "w": 126,
+            "h": 218
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 788,
+          "baseline": 1139,
           "runtime": {
             "x": 1920,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 49,
           "name": "victory4",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 916,
-            "w": 229,
-            "h": 229
+            "x": 947,
+            "y": 929,
+            "w": 134,
+            "h": 212
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1014,
+          "baseline": 1140,
           "runtime": {
             "x": 2560,
             "y": 2304,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         }
       ],
-      "specialSource": "sprites/workbench/player_vickie-special.png",
+      "specialSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
       "specialFrames": [
-        {
-          "index": 0,
-          "name": "special-ready",
-          "sheetSource": "sprites/workbench/player_vickie-special.png",
-          "source": {
-            "x": 24,
-            "y": 68,
-            "w": 171,
-            "h": 242
-          },
-          "anchorX": 105.5,
-          "baseline": 295,
-          "runtime": {
-            "x": 0,
-            "y": 0,
-            "w": 640,
-            "h": 256
-          }
-        },
-        {
-          "index": 1,
-          "name": "special-windup",
-          "sheetSource": "sprites/workbench/player_vickie-special.png",
-          "source": {
-            "x": 199,
-            "y": 68,
-            "w": 189,
-            "h": 242
-          },
-          "anchorX": 274.5,
-          "baseline": 295,
-          "runtime": {
-            "x": 640,
-            "y": 0,
-            "w": 640,
-            "h": 256
-          }
-        },
-        {
-          "index": 2,
-          "name": "special-release",
-          "sheetSource": "sprites/workbench/player_vickie-special.png",
-          "source": {
-            "x": 392,
-            "y": 68,
-            "w": 253,
-            "h": 242
-          },
-          "anchorX": 468,
-          "baseline": 296,
-          "runtime": {
-            "x": 1280,
-            "y": 0,
-            "w": 640,
-            "h": 256
-          }
-        },
         {
           "index": 3,
           "name": "special0",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 0,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 62,
+            "y": 1166,
+            "w": 130,
+            "h": 196
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 127,
+          "baseline": 1361,
           "runtime": {
             "x": 1920,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 4,
           "name": "special1",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 229,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 278,
+            "y": 1164,
+            "w": 127,
+            "h": 198
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 341.5,
+          "baseline": 1361,
           "runtime": {
             "x": 2560,
             "y": 0,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 5,
           "name": "special2",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 458,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 472,
+            "y": 1166,
+            "w": 176,
+            "h": 196
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 560,
+          "baseline": 1361,
           "runtime": {
             "x": 0,
             "y": 256,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 6,
           "name": "special3",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 687,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 472,
+            "y": 1166,
+            "w": 176,
+            "h": 196
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 560,
+          "baseline": 1361,
           "runtime": {
             "x": 640,
             "y": 256,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         },
         {
           "index": 7,
           "name": "special4",
           "sheetSource": "sprites/workbench/player_vickie-expanded-poses-transparent.png",
           "source": {
-            "x": 916,
-            "y": 1145,
-            "w": 229,
-            "h": 229
+            "x": 942,
+            "y": 1166,
+            "w": 143,
+            "h": 196
           },
-          "anchorX": 114.5,
-          "baseline": 229,
+          "anchorX": 1013.5,
+          "baseline": 1361,
           "runtime": {
             "x": 1280,
             "y": 256,
             "w": 640,
             "h": 256
-          }
+          },
+          "separatedEffects": true
         }
       ]
     }

@@ -20,11 +20,26 @@ try {
       const ctx=c.getContext('2d');ctx.drawImage(source,0,0);const pixels=ctx.getImageData(0,0,c.width,c.height),d=pixels.data;
       const isPink=(r,g,b)=>r>60&&b>15&&r>g*1.45&&b>g*1.05&&Math.abs(r-b)<240;
       for(let i=0;i<d.length;i+=4)if(isPink(d[i],d[i+1],d[i+2])||d[i+3]<96)d[i+3]=0;
+      const clearFxSeeds=(x0,y0,x1,y1,isFx)=>{
+        const seeds=[];
+        for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const at=(y*c.width+x)*4;if(d[at+3]>=32&&isFx(d[at],d[at+1],d[at+2]))seeds.push([x,y]);}
+        for(const [x,y] of seeds)for(let oy=-2;oy<=2;oy++)for(let ox=-2;ox<=2;ox++){
+          if(ox*ox+oy*oy>5)continue;const nx=x+ox,ny=y+oy;if(nx<x0||nx>=x1||ny<y0||ny>=y1)continue;
+          const at=(ny*c.width+nx)*4,r=d[at],g=d[at+1],b=d[at+2];
+          if(ox===0&&oy===0||r<85&&g<85&&b<85||r>240&&g>240&&b>240)d[at+3]=0;
+        }
+      };
       ctx.putImageData(pixels,0,0);
       const atlas=document.createElement('canvas');atlas.width=3200;atlas.height=special?512:3328;const out=atlas.getContext('2d');const frames=[];let index=0;
-      for(const [rowTop,bottom,xs] of rows) for(let cell=0;cell<xs.length-1;cell++){
+      for(const [rowTop,bottom,xs] of (special?[]:rows)) for(let cell=0;cell<xs.length-1;cell++){
         const top=!special&&index===17?rowTop-16:rowTop;
         const left=xs[cell]+2,right=xs[cell+1]-2,w=right-left,h=bottom-top;
+        // Remove the source sheets' baked starbursts and sparkles. Combat trails
+        // and impacts are drawn by the independent canvas-effects pass.
+        if([2,3,4,5,20,22,23,24].includes(index))clearFxSeeds(left,top,right,bottom,(r,g,b)=>r>235&&g>95&&b<90&&r>g*1.03);
+        // Pink kick arcs are confined to these action cells; preserve neutral
+        // shoe highlights and the hero's skin and costume colors.
+        if([9,10,11].includes(index))clearFxSeeds(left+Math.floor(w*.68),top+Math.floor(h*.34),right,bottom-18,(r,g,b)=>r>230&&b>180&&g<240||r>238&&g>238&&b>238);
         const seen=new Uint8Array(w*h);let largest=[];const components=[];
         // Locate the body rather than anchoring on detached dust/spark effects.
         for(let y=top;y<bottom;y++)for(let x=left;x<right;x++){
@@ -39,11 +54,13 @@ try {
         // Retain the body and nearby floor-level shoe fragments; discard detached FX and edge specks.
         for(const part of components){
           const isBody=part.pixels===largest;
-          const isFoot=part.count>=8&&part.bottom>=baseline-24&&part.top<=baseline+2&&part.right>=bodyLeft-24&&part.left<=bodyRight+24&&part.left<=bodyRight&&part.right>=bodyLeft;
+          const isFoot=!([15,16].includes(index))&&part.count>=8&&part.bottom>=baseline-14&&part.top<=baseline+2&&part.right>=bodyLeft-10&&part.left<=bodyRight+10&&part.left<=bodyRight&&part.right>=bodyLeft;
           if(isBody||isFoot)continue;
           for(const p of part.pixels)d[((top+Math.floor(p/w))*c.width+left+p%w)*4+3]=0;
         }
-        const feet=components.filter(part=>part.pixels===largest||(part.count>=8&&part.bottom>=baseline-24&&part.top<=baseline+2&&part.right>=bodyLeft-24&&part.left<=bodyRight+24&&part.left<=bodyRight&&part.right>=bodyLeft)).flatMap(part=>part.pixels.map(p=>[left+p%w,top+Math.floor(p/w)])).filter(p=>p[1]>=baseline-24&&p[1]<=baseline+2);
+        // Commit per-frame FX/fragment cleanup before copying this crop.
+        ctx.putImageData(pixels,0,0);
+        const feet=components.filter(part=>part.pixels===largest||(part.count>=8&&part.bottom>=baseline-14&&part.top<=baseline+2&&part.right>=bodyLeft-10&&part.left<=bodyRight+10&&part.left<=bodyRight&&part.right>=bodyLeft)).flatMap(part=>part.pixels.map(p=>[left+p%w,top+Math.floor(p/w)])).filter(p=>p[1]>=baseline-14&&p[1]<=baseline+2);
         const anchor=index===22?(left+right)/2:(Math.min(...feet.map(p=>p[0]))+Math.max(...feet.map(p=>p[0])))/2;
         const rx=(index%5)*640,ry=Math.floor(index/5)*256;
         out.save();out.beginPath();out.rect(rx,ry,640,256);out.clip();out.drawImage(c,left,top,w,h,rx+320+left-anchor,ry+244+top-baseline,w,h);out.restore();
@@ -108,15 +125,72 @@ try {
       const expanded=new Image();expanded.src=expandedPath;await expanded.decode();
       const expandedRows=special?[5]:[0,1,2,3,4];
       for(const row of expandedRows)for(let col=0;col<5;col++){
-        const sw=expanded.width/5,sh=expanded.height/6,sx=col*sw,sy=row*sh;
+        const sw=expanded.width/5,sh=expanded.height/6,sourceCol=special&&col===3?2:col,sx=sourceCol*sw,sy=row*sh;
         const targetIndex=special?3+col:25+row*5+col;
         const rx=(targetIndex%5)*640,ry=Math.floor(targetIndex/5)*256;
-        const scale=Math.min(640/sw,256/sh),dw=sw*scale,dh=sh*scale;
+        // The expanded source poses can spill into adjacent grid cells. Read a
+        // padded crop, keep its largest component overlapping the intended
+        // cell (the fighter), and leave detached effects for the canvas FX pass.
+        const padX=Math.round(sw*.36),padY=Math.round(sh*.3),left=Math.max(0,Math.floor(sx)-padX),top=Math.max(0,Math.floor(sy)-padY),right=Math.min(expanded.width,Math.ceil(sx+sw)+padX),bottom=Math.min(expanded.height,Math.ceil(sy+sh)+padY),cw=right-left,ch=bottom-top;
+        const scratch=document.createElement('canvas');scratch.width=cw;scratch.height=ch;
+        const sctx=scratch.getContext('2d',{willReadFrequently:true});sctx.drawImage(expanded,left,top,cw,ch,0,0,cw,ch);
+        const pixels=sctx.getImageData(0,0,cw,ch),px=pixels.data,seen=new Uint8Array(cw*ch),components=[];
+        const core={left:sx-left,top:sy-top,right:sx-left+sw,bottom:sy-top+sh};
+        for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){
+          const start=y*cw+x;if(seen[start]||px[start*4+3]<32)continue;
+          const stack=[start];seen[start]=1;let minX=x,maxX=x,minY=y,maxY=y,inside=0;
+          for(let head=0;head<stack.length;head++){
+            const at=stack[head],cx=at%cw,cy=Math.floor(at/cw);minX=Math.min(minX,cx);maxX=Math.max(maxX,cx);minY=Math.min(minY,cy);maxY=Math.max(maxY,cy);
+            if(cx>=core.left&&cx<core.right&&cy>=core.top&&cy<core.bottom)inside++;
+            for(let oy=-1;oy<=1;oy++)for(let ox=-1;ox<=1;ox++){
+              if(!ox&&!oy)continue;const nx=cx+ox,ny=cy+oy;if(nx<0||nx>=cw||ny<0||ny>=ch)continue;
+              const next=ny*cw+nx;if(!seen[next]&&px[next*4+3]>=32){seen[next]=1;stack.push(next);}
+            }
+          }
+          if(inside)components.push({pixels:stack,count:stack.length,inside,left:minX,right:maxX,top:minY,bottom:maxY});
+        }
+        if(!components.length)throw Error(`No fighter pixels found in ${hero} expanded pose ${row}/${col}`);
+        const body=components.reduce((best,part)=>part.inside>best.inside?part:best,components[0]);
+        if((row===1&&col>=2)||(row===5&&col===3)){
+          const seeds=[];
+          for(let y=core.top;y<core.bottom;y++)for(let x=core.left;x<core.right;x++){
+            const at=(y*cw+x)*4,r=px[at],g=px[at+1],b=px[at+2];
+            if(px[at+3]>=32&&r>235&&g>95&&b<90&&r>g*1.03)seeds.push([x,y]);
+          }
+          for(const [x,y] of seeds)for(let oy=-2;oy<=2;oy++)for(let ox=-2;ox<=2;ox++){
+            if(ox*ox+oy*oy>5)continue;const nx=x+ox,ny=y+oy;if(nx<core.left||nx>=core.right||ny<core.top||ny>=core.bottom)continue;
+            const at=(ny*cw+nx)*4,r=px[at],g=px[at+1],b=px[at+2];
+            if(ox===0&&oy===0||r<85&&g<85&&b<85||r>240&&g>240&&b>240)px[at+3]=0;
+          }
+        }
+        const mask=new Uint8Array(cw*ch);for(const at of body.pixels)mask[at]=1;
+        for(let i=0;i<mask.length;i++){
+          const detached= !mask[i];
+          if(detached)px[i*4+3]=0;
+        }
+        sctx.putImageData(pixels,0,0);
+        const bodyW=body.right-body.left+1,bodyH=body.bottom-body.top+1;
+        // Match the walk/run silhouette height and retain room for hair, hands,
+        // and feet. Every source pixel stays inside its runtime cell.
+        const scale=Math.min(520/bodyW,220/bodyH),dw=bodyW*scale,dh=bodyH*scale;
         out.imageSmoothingEnabled=false;
-        out.save();out.beginPath();out.rect(rx,ry,640,256);out.clip();out.drawImage(expanded,sx,sy,sw,sh,rx+(640-dw)/2,ry+244-dh,dw,dh);out.restore();
+        out.save();out.beginPath();out.rect(rx,ry,640,256);out.clip();
+        out.drawImage(scratch,body.left,body.top,bodyW,bodyH,rx+(640-dw)/2,ry+244-dh,dw,dh);out.restore();
         const names=special?['special0','special1','special2','special3','special4']:
           ['idle0','idle1','idle2','idle3','idle4','punch0','punch1','punch2','punch3','punch4','hurt0','hurt1','hurt2','hurt3','hurt4','defeat0','defeat1','defeat2','defeat3','defeat4','victory0','victory1','victory2','victory3','victory4'];
-        frames.push({index:targetIndex,name:special?names[col]:names[(row*5)+col],sheetSource:expandedPath,source:{x:sx,y:sy,w:sw,h:sh},anchorX:sw/2,baseline:sh,runtime:{x:rx,y:ry,w:640,h:256}});
+        frames.push({index:targetIndex,name:special?names[col]:names[(row*5)+col],sheetSource:expandedPath,source:{x:left+body.left,y:top+body.top,w:bodyW,h:bodyH},anchorX:left+body.left+bodyW/2,baseline:top+body.bottom,runtime:{x:rx,y:ry,w:640,h:256},separatedEffects:true});
+      }
+      if(!special){
+        // The legacy atlas has four duplicate punch poses with baked sparks.
+        // Replace those cells with the clean expanded punch artwork; live
+        // trails and hit flashes are already drawn on the separate FX layer.
+        for(let pose=0;pose<4;pose++){
+          const sourceIndex=30+pose,targetIndex=2+pose,sx=(sourceIndex%5)*640,sy=Math.floor(sourceIndex/5)*256,tx=(targetIndex%5)*640,ty=Math.floor(targetIndex/5)*256;
+          const snapshot=document.createElement('canvas');snapshot.width=640;snapshot.height=256;
+          snapshot.getContext('2d').drawImage(atlas,sx,sy,640,256,0,0,640,256);out.clearRect(tx,ty,640,256);out.drawImage(snapshot,tx,ty);
+          const sourceFrame=frames.find(frame=>frame.index===sourceIndex),targetFrame=frames.find(frame=>frame.index===targetIndex);
+          Object.assign(targetFrame,{sheetSource:sourceFrame.sheetSource,source:sourceFrame.source,anchorX:sourceFrame.anchorX,baseline:sourceFrame.baseline,separatedEffects:true});
+        }
       }
       // Runtime art is centered with ample padding; keep neighbouring panel-edge pixels out of every crop.
       for(const frame of frames){const {x,y,w,h}=frame.runtime;out.clearRect(x,y,w,4);out.clearRect(x,y+h-4,w,4);out.clearRect(x,y,4,h);out.clearRect(x+w-4,y,4,h);}
@@ -124,18 +198,13 @@ try {
       portrait.getContext('2d').drawImage(atlas,192,0,256,256,0,0,192,192);
       return {png:atlas.toDataURL().split(',')[1],portrait:portrait.toDataURL().split(',')[1],frames};
   };
-  const specialCuts = {
-    kyle: [68,312,[22,200,401,650]], eric: [67,308,[21,197,390,645]],
-    kristen: [64,305,[23,203,396,636]], rochelle: [66,301,[22,208,401,654]],
-    vickie: [68,310,[22,197,390,647]],
-  };
   for (const [hero, rows] of Object.entries(cuts)) {
     const result = await page.evaluate(pack,{hero,rows});
-    const special = await page.evaluate(pack,{hero,rows:[specialCuts[hero]],special:true});
+    const special = await page.evaluate(pack,{hero,rows:[],special:true});
     await fs.writeFile(`sprites/runtime/player_${hero}.png`,Buffer.from(result.png,'base64'));
     await fs.writeFile(`sprites/runtime/player_${hero}-portrait.png`,Buffer.from(result.portrait,'base64'));
     await fs.writeFile(`sprites/runtime/player_${hero}-special.png`,Buffer.from(special.png,'base64'));
-    manifest[hero]={source:`sprites/workbench/player_${hero}.png`,frames:result.frames,specialSource:`sprites/workbench/player_${hero}-special.png`,specialFrames:special.frames};
+    manifest[hero]={source:`sprites/workbench/player_${hero}.png`,frames:result.frames,specialSource:special.frames[0].sheetSource,specialFrames:special.frames};
   }
   await fs.writeFile('sprites/runtime/hero-frames.json',JSON.stringify({cell:{w:640,h:256,anchorX:320,baseline:244},heroes:manifest},null,2)+'\n');
   console.log('Built 63 base poses, including eight-pose walk and run clips, and eight special poses for each of five heroes.');

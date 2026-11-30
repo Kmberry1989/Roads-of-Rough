@@ -321,7 +321,7 @@
         resolve(surface);
       };
       image.onerror = () => { assets.failed += 1; resolve(null); };
-      image.src = PATH + (HEROES.some(hero => hero.base === name || hero.special === name) ? 'runtime/' : '') + name + '?v=20261128-city-traffic-combos';
+      image.src = PATH + (HEROES.some(hero => hero.base === name || hero.special === name) ? 'runtime/' : '') + name + '?v=20261130-hero-sprite-boundaries';
     });
   }
 
@@ -744,6 +744,7 @@
         player.combo = clamp(player.combo + 1, 1, 4);
         player.comboTimer = .65;
         player.actionTime = 0; player.actionTotal = .42; player.actionHit = false;
+        state.effects.push({ type: 'attack-trail', x: player.x, y: player.y - 106, facing: player.facing, kind: 'light', time: .24, max: .24, color: player.hero.color });
         return;
       }
       return;
@@ -755,6 +756,7 @@
     player.combo = type === 'light' ? clamp(player.combo + 1, 1, 4) : 0;
     player.comboTimer = type === 'light' ? .65 : 0;
     player.state = type;
+    state.effects.push({ type: 'attack-trail', x: player.x, y: player.y - (type === 'heavy' ? 88 : 106), facing: player.facing, kind: type, time: type === 'heavy' ? .32 : .24, max: type === 'heavy' ? .32 : .24, color: type === 'heavy' ? '#ffae42' : player.hero.color });
     if (type === 'heavy') audio.play('heavy');
   }
 
@@ -1493,6 +1495,18 @@
         ctx.strokeStyle = effect.color; ctx.lineWidth = 7; ctx.shadowColor = effect.color; ctx.shadowBlur = 20;
         ctx.beginPath(); ctx.arc(effect.x - state.cameraX, effect.y, 24 + progress * 50, 0, Math.PI * 2); ctx.stroke();
         drawText('TRAFFIC HIT', effect.x - state.cameraX, effect.y - 52 - progress * 20, 16, effect.color, 'center');
+        ctx.restore(); return;
+      }
+      if (effect.type === 'attack-trail') {
+        const progress = 1 - effect.time / effect.max;
+        ctx.save(); ctx.globalAlpha = Math.sin(progress * Math.PI) * .9;
+        ctx.translate(effect.x - state.cameraX, effect.y); ctx.scale(effect.facing || 1, 1);
+        ctx.strokeStyle = effect.color; ctx.lineCap = 'round'; ctx.shadowColor = effect.color; ctx.shadowBlur = 15;
+        ctx.lineWidth = effect.kind === 'heavy' ? 7 : 5;
+        const reach = effect.kind === 'heavy' ? 64 : 52;
+        ctx.beginPath(); ctx.ellipse(26 + progress * reach, 0, effect.kind === 'heavy' ? 48 : 37, effect.kind === 'heavy' ? 26 : 20, -.24, -1.12, .72); ctx.stroke();
+        ctx.globalAlpha *= .62; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(30 + progress * reach, -4, effect.kind === 'heavy' ? 39 : 29, effect.kind === 'heavy' ? 19 : 14, -.24, -1.04, .64); ctx.stroke();
         ctx.restore(); return;
       }
       if (effect.type === 'impact') {
