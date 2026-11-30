@@ -167,6 +167,8 @@ Original prompt: Code a 2D Beat-em-up side scroller with assumptions you can mak
 
 ## 2026-11-29 — Kyle walk-frame leg overlap
 
-- Fixed the generated `walk4` pose: the lower-body reflection now replaces the original lower half instead of compositing a second leg set over it. Rebuilt all five hero atlases and frame metadata from the existing workbench sources.
-- Animation-lab verification passed across 16 actors, 135 clips, and 621 poses with no browser errors. Visually inspected Kyle walk frame 3/8 and confirmed it now shows one clear pair of legs.
-- Bumped the game/viewer asset cache keys so the rebuilt atlases load on GitHub Pages without waiting on the old cached PNG URLs.
+- First removed the duplicate lower-body overlay, but that still mirrored the second source pose and reversed its shoe direction; the final correction below removes the unnecessary reflection entirely.
+- The source walk-additions sheet already contains two distinct, correctly oriented poses. Removed the generated horizontal flip, rebuilt all five hero atlases and frame metadata, and confirmed Kyle walk frame 3/8 shows one natural pair of legs facing right.
+- Animation-lab verification passed across 16 actors, 135 clips, and 621 poses with no browser errors. Bumped game/viewer asset cache keys so the corrected atlases load on GitHub Pages.
+
+- 2026-11-29 follow-up: corrected the shipped `walk4` a second time after visual feedback showed the mirrored shoe direction. The latest local pose uses the authored source legs without mirroring; awaiting publication.

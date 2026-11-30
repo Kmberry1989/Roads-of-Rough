@@ -501,8 +501,7 @@
             "y": 2560,
             "w": 640,
             "h": 256
-          },
-          "phaseMirrored": false
+          }
         },
         {
           "index": 51,
@@ -521,8 +520,7 @@
             "y": 2560,
             "w": 640,
             "h": 256
-          },
-          "phaseMirrored": true
+          }
         },
         {
           "index": 52,
@@ -1871,8 +1869,7 @@
             "y": 2560,
             "w": 640,
             "h": 256
-          },
-          "phaseMirrored": false
+          }
         },
         {
           "index": 51,
@@ -1891,8 +1888,7 @@
             "y": 2560,
             "w": 640,
             "h": 256
-          },
-          "phaseMirrored": true
+          }
         },
         {
           "index": 52,
@@ -3241,8 +3237,7 @@
             "y": 2560,
             "w": 640,
             "h": 256
-          },
-          "phaseMirrored": false
+          }
         },
         {
           "index": 51,
@@ -3261,8 +3256,7 @@
             "y": 2560,
             "w": 640,
             "h": 256
-          },
-          "phaseMirrored": true
+          }
         },
         {
           "index": 52,
@@ -4611,8 +4605,7 @@
             "y": 2560,
             "w": 640,
             "h": 256
-          },
-          "phaseMirrored": false
+          }
         },
         {
           "index": 51,
@@ -4631,8 +4624,7 @@
             "y": 2560,
             "w": 640,
             "h": 256
-          },
-          "phaseMirrored": true
+          }
         },
         {
           "index": 52,
@@ -5981,8 +5973,7 @@
             "y": 2560,
             "w": 640,
             "h": 256
-          },
-          "phaseMirrored": false
+          }
         },
         {
           "index": 51,
@@ -6001,8 +5992,7 @@
             "y": 2560,
             "w": 640,
             "h": 256
-          },
-          "phaseMirrored": true
+          }
         },
         {
           "index": 52,
