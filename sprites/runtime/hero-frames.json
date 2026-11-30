@@ -1250,6 +1250,25 @@
             "h": 192
           },
           "separatedEffects": true
+        },
+        {
+          "index": 63,
+          "name": "thumbsUp",
+          "sheetSource": "output/imagegen/hero-selection-thumbs/kyle.png",
+          "source": {
+            "x": 172,
+            "y": 9,
+            "w": 149,
+            "h": 314
+          },
+          "anchorX": 246.5,
+          "baseline": 322,
+          "runtime": {
+            "x": 1440,
+            "y": 2304,
+            "w": 480,
+            "h": 192
+          }
         }
       ],
       "specialSource": "output/imagegen/hero-actions/player_kyle-expanded-style.png",
@@ -2600,6 +2619,25 @@
             "h": 192
           },
           "separatedEffects": true
+        },
+        {
+          "index": 63,
+          "name": "thumbsUp",
+          "sheetSource": "output/imagegen/hero-selection-thumbs/eric.png",
+          "source": {
+            "x": 147,
+            "y": 28,
+            "w": 193,
+            "h": 407
+          },
+          "anchorX": 243.5,
+          "baseline": 434,
+          "runtime": {
+            "x": 1440,
+            "y": 2304,
+            "w": 480,
+            "h": 192
+          }
         }
       ],
       "specialSource": "output/imagegen/hero-actions/player_eric-expanded-style.png",
@@ -3950,6 +3988,25 @@
             "h": 192
           },
           "separatedEffects": true
+        },
+        {
+          "index": 63,
+          "name": "thumbsUp",
+          "sheetSource": "output/imagegen/hero-selection-thumbs/kristen.png",
+          "source": {
+            "x": 82,
+            "y": 10,
+            "w": 200,
+            "h": 471
+          },
+          "anchorX": 182,
+          "baseline": 480,
+          "runtime": {
+            "x": 1440,
+            "y": 2304,
+            "w": 480,
+            "h": 192
+          }
         }
       ],
       "specialSource": "output/imagegen/hero-actions/player_kristen-expanded-style.png",
@@ -5300,6 +5357,25 @@
             "h": 192
           },
           "separatedEffects": true
+        },
+        {
+          "index": 63,
+          "name": "thumbsUp",
+          "sheetSource": "output/imagegen/hero-selection-thumbs/rochelle.png",
+          "source": {
+            "x": 74,
+            "y": 30,
+            "w": 196,
+            "h": 449
+          },
+          "anchorX": 172,
+          "baseline": 478,
+          "runtime": {
+            "x": 1440,
+            "y": 2304,
+            "w": 480,
+            "h": 192
+          }
         }
       ],
       "specialSource": "output/imagegen/hero-actions/player_rochelle-expanded-style.png",
@@ -6650,6 +6726,25 @@
             "h": 192
           },
           "separatedEffects": true
+        },
+        {
+          "index": 63,
+          "name": "thumbsUp",
+          "sheetSource": "output/imagegen/hero-selection-thumbs/vickie.png",
+          "source": {
+            "x": 74,
+            "y": 24,
+            "w": 191,
+            "h": 465
+          },
+          "anchorX": 169.5,
+          "baseline": 488,
+          "runtime": {
+            "x": 1440,
+            "y": 2304,
+            "w": 480,
+            "h": 192
+          }
         }
       ],
       "specialSource": "output/imagegen/hero-actions/player_vickie-expanded-style.png",
@@ -7841,12 +7936,12 @@
           "name": "defeat2",
           "sheetSource": "output/imagegen/hero-actions/player_donald-expanded-style.png",
           "source": {
-            "x": 434,
-            "y": 704,
-            "w": 160,
-            "h": 134
+            "x": 224,
+            "y": 698,
+            "w": 170,
+            "h": 140
           },
-          "anchorX": 514,
+          "anchorX": 309,
           "baseline": 837,
           "runtime": {
             "x": 960,
@@ -7861,12 +7956,12 @@
           "name": "defeat3",
           "sheetSource": "output/imagegen/hero-actions/player_donald-expanded-style.png",
           "source": {
-            "x": 434,
-            "y": 704,
-            "w": 160,
-            "h": 134
+            "x": 224,
+            "y": 698,
+            "w": 170,
+            "h": 140
           },
-          "anchorX": 514,
+          "anchorX": 309,
           "baseline": 837,
           "runtime": {
             "x": 1440,
@@ -7881,12 +7976,12 @@
           "name": "defeat4",
           "sheetSource": "output/imagegen/hero-actions/player_donald-expanded-style.png",
           "source": {
-            "x": 434,
-            "y": 704,
-            "w": 160,
-            "h": 134
+            "x": 224,
+            "y": 698,
+            "w": 170,
+            "h": 140
           },
-          "anchorX": 514,
+          "anchorX": 309,
           "baseline": 837,
           "runtime": {
             "x": 1920,
@@ -7995,6 +8090,25 @@
             "h": 192
           },
           "separatedEffects": true
+        },
+        {
+          "index": 63,
+          "name": "thumbsUp",
+          "sheetSource": "output/imagegen/hero-selection-thumbs/donald.png",
+          "source": {
+            "x": 59,
+            "y": 21,
+            "w": 207,
+            "h": 459
+          },
+          "anchorX": 162.5,
+          "baseline": 479,
+          "runtime": {
+            "x": 1440,
+            "y": 2304,
+            "w": 480,
+            "h": 192
+          }
         }
       ],
       "specialSource": "output/imagegen/hero-actions/player_donald-expanded-style.png",
@@ -9340,6 +9454,25 @@
             "h": 192
           },
           "separatedEffects": true
+        },
+        {
+          "index": 63,
+          "name": "thumbsUp",
+          "sheetSource": "output/imagegen/hero-selection-thumbs/jonah.png",
+          "source": {
+            "x": 62,
+            "y": 7,
+            "w": 262,
+            "h": 494
+          },
+          "anchorX": 193,
+          "baseline": 500,
+          "runtime": {
+            "x": 1440,
+            "y": 2304,
+            "w": 480,
+            "h": 192
+          }
         }
       ],
       "specialSource": "output/imagegen/hero-actions/player_jonah-expanded-style.png",

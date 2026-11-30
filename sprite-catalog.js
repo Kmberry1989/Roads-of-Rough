@@ -14,7 +14,7 @@ window.RoughSprites = (() => {
     run: [55, 56, 57, 58, 59, 60, 61, 62].map(heroFrame),
     punch: [30, 31, 32, 33, 34].map(heroFrame), kick: [6, 7, 9, 10, 11].map(heroFrame),
     hurt: [35, 36, 37, 38, 39].map(heroFrame), defeat: [40, 41, 42, 43, 44].map(heroFrame),
-    victory: [45, 46, 47, 48, 49].map(heroFrame),
+    victory: [45, 46, 47, 48, 49].map(heroFrame), thumbsUp: [63].map(heroFrame),
   };
   const specialFrames = [3, 4, 5, 6, 7].map(heroFrame);
   // Enemy poses share fixed 640×320 runtime cells. The atlas builder packs

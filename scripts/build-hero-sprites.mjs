@@ -242,12 +242,24 @@ try {
         }
       }
       if(!special&&hero==='donald'){
-        const sourceFrame=frames.find(frame=>frame.index===42);
-        for(const targetIndex of [43,44]){
-          const sx=(42%5)*640,sy=Math.floor(42/5)*256,tx=(targetIndex%5)*640,ty=Math.floor(targetIndex/5)*256;
+        // Frame 42 is a face-down recovery crouch. Hold the preceding
+        // face-up landing pose through the final defeat frames instead.
+        const sourceFrame=frames.find(frame=>frame.index===41);
+        for(const targetIndex of [42,43,44]){
+          const sx=(41%5)*640,sy=Math.floor(41/5)*256,tx=(targetIndex%5)*640,ty=Math.floor(targetIndex/5)*256;
           out.clearRect(tx,ty,640,256);out.drawImage(atlas,sx*.75,sy*.75,480,192,tx,ty,640,256);
           Object.assign(frames.find(frame=>frame.index===targetIndex),sourceFrame,{index:targetIndex,name:`defeat${targetIndex-40}`,runtime:{x:tx*.75,y:ty*.75,w:480,h:192}});
         }
+      }
+      if(!special){
+        const thumbPath=`output/imagegen/hero-selection-thumbs/${hero}.png`,thumb=new Image();thumb.src=thumbPath;await thumb.decode();
+        const crop=document.createElement('canvas');crop.width=thumb.width;crop.height=thumb.height;const cctx=crop.getContext('2d',{willReadFrequently:true});cctx.drawImage(thumb,0,0);
+        const pixels=cctx.getImageData(0,0,crop.width,crop.height).data;let left=crop.width,top=crop.height,right=-1,bottom=-1;
+        for(let y=0;y<crop.height;y++)for(let x=0;x<crop.width;x++)if(pixels[(y*crop.width+x)*4+3]>=32){left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);}
+        if(right<left||bottom<top)throw Error(`Empty thumbs-up pose for ${hero}`);
+        const w=right-left+1,h=bottom-top+1,targetIndex=63,rx=(targetIndex%5)*640,ry=Math.floor(targetIndex/5)*256,scale=Math.min(520/w,210/h),dw=w*scale,dh=h*scale;
+        out.imageSmoothingEnabled=true;out.save();out.beginPath();out.rect(rx,ry,640,256);out.clip();out.drawImage(crop,left,top,w,h,rx+(640-dw)/2,ry+244-dh,dw,dh);out.restore();
+        frames.push({index:targetIndex,name:'thumbsUp',sheetSource:thumbPath,source:{x:left,y:top,w,h},anchorX:(left+right+1)/2,baseline:bottom,runtime:{x:rx*.75,y:ry*.75,w:480,h:192}});
       }
       // Runtime art is centered with ample padding; keep neighbouring panel-edge pixels out of every crop.
       for(const frame of frames){const x=(frame.index%5)*640,y=Math.floor(frame.index/5)*256;out.clearRect(x,y,640,6);out.clearRect(x,y+250,640,6);out.clearRect(x,y,6,256);out.clearRect(x+634,y,6,256);}
@@ -269,5 +281,5 @@ try {
     manifest[hero]={source:`sprites/workbench/player_${hero}.png`,frames:result.frames,specialSource:special.frames[0].sheetSource,specialFrames:special.frames};
   }
   await fs.writeFile('sprites/runtime/hero-frames.json',JSON.stringify({cell:{w:480,h:192,anchorX:240,baseline:183},heroes:manifest},null,2)+'\n');
-  console.log('Built 63 base poses, including eight-pose walk and run clips, and five special poses for each of seven heroes.');
+  console.log('Built 64 base poses, including eight-pose walk and run clips, thumbs-up holds, and five special poses for each of seven heroes.');
 }finally{await browser.close();}

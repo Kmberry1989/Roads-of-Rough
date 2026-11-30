@@ -14,11 +14,12 @@ Every cell places its body anchor at x=320 and its ground baseline at y=244. The
 | Walk | 12, 52, 51, 13, 53, 50, 14, 54 (eight-pose cycle) |
 | Run | 55–62 (eight-pose cycle) |
 | Hurt/recovery | 35–39 (five distinct frames) |
-| Defeat | 40–44 (five-frame fall; Donald's last two cells hold his face-up pose) |
+| Defeat | 40–44 (five-frame fall; Donald's last three cells hold his face-up landing pose) |
 | Victory | 45–49 (five distinct frames) |
+| Thumbs-up | 63 (unique selection hold) |
 | Special | 3–7 in the special atlas (five distinct frames) |
 
-The jump, crouch, guard, and duplicate ready poses are measured but do not add mechanics. Every hero also has an alternate full-meter special move, with a named move profile and separately rendered effect. Face-forward head-and-shoulders roster portraits are individual illustrations in `output/imagegen/hero-portraits-front/`; the builder scales them to 512×512 transparent runtime PNGs. On the desktop selection screen, the highlighted hero plays the victory/cheer clip once and then loops idle until selection changes. Defeat animation advances once and holds its final pose; Donald's final two cells use his existing face-up pose.
+The jump, crouch, guard, and duplicate ready poses are measured but do not add mechanics. Every hero also has an alternate full-meter special move, with a named move profile and separately rendered effect. Face-forward head-and-shoulders roster portraits are individual illustrations in `output/imagegen/hero-portraits-front/`; the builder scales them to 512×512 transparent runtime PNGs. On the desktop selection screen, the highlighted hero plays the victory/cheer clip, holds a unique thumbs-up pose from `output/imagegen/hero-selection-thumbs/`, then loops idle until selection changes. Defeat animation advances once and holds its final pose; Donald's final three cells use his face-up landing pose because the next source pose is face-down.
 
 ## Street weapons
 

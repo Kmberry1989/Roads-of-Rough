@@ -324,7 +324,7 @@
         resolve(surface);
       };
       image.onerror = () => { assets.failed += 1; resolve(null); };
-      image.src = PATH + (HEROES.some(hero => hero.base === name || hero.special === name || hero.portrait === name) ? 'runtime/' : '') + name + '?v=20261130-select-portraits-defeat-fix';
+      image.src = PATH + (HEROES.some(hero => hero.base === name || hero.special === name || hero.portrait === name) ? 'runtime/' : '') + name + '?v=20261130-thumb-celebration-faceup';
     });
   }
 
@@ -1670,11 +1670,13 @@
       if (selected) { ctx.strokeStyle = hero.color; ctx.lineWidth = 2; ctx.strokeRect(x - 4, cardTop - 6, cardW + 8, 318); }
       const previewX = x + cardW / 2, previewHeight = compact ? 192 : 225;
       if (selected) {
-        const elapsed = Math.max(0, state.time - state.selectionAnimationStartedAt), celebrationDuration = .8;
+        const elapsed = Math.max(0, state.time - state.selectionAnimationStartedAt), celebrationDuration = .8, thumbsUpDuration = .55;
         if (elapsed < celebrationDuration) {
           drawAnimatedSprite(image(hero.base), heroFrames.victory, elapsed * heroFrames.victory.length / celebrationDuration, previewX, 452, previewHeight, 1, 1, false);
+        } else if (elapsed < celebrationDuration + thumbsUpDuration) {
+          drawSprite(image(hero.base), heroFrames.thumbsUp[0], previewX, 452, previewHeight, 1, 1);
         } else {
-          drawAnimatedSprite(image(hero.base), heroFrames.idle, (elapsed - celebrationDuration) * 2.8, previewX, 452, previewHeight, 1, 1, true);
+          drawAnimatedSprite(image(hero.base), heroFrames.idle, (elapsed - celebrationDuration - thumbsUpDuration) * 2.8, previewX, 452, previewHeight, 1, 1, true);
         }
       } else drawSprite(image(hero.base), heroFrames.idle[0], previewX, 452, previewHeight, 1, 1);
       const face = image(hero.portrait);
@@ -1861,7 +1863,7 @@
     const button = document.createElement('button');
     button.type = 'button'; button.dataset.hero = index;
     const picture = document.createElement('img');
-    picture.src = `${PATH}runtime/player_${hero.name.toLowerCase()}-portrait.png?v=20261130-select-portraits-defeat-fix`; picture.alt = '';
+    picture.src = `${PATH}runtime/player_${hero.name.toLowerCase()}-portrait.png?v=20261130-thumb-celebration-faceup`; picture.alt = '';
     const details = document.createElement('span');
     const name = document.createElement('strong'); name.textContent = hero.name;
     const role = document.createElement('span'); role.textContent = hero.role;
