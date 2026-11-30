@@ -35,7 +35,7 @@
           <button id="online-leave" type="button" hidden>LEAVE ROOM</button>
           <p id="online-status" role="status" aria-live="polite">Play together from two devices. Use keyboard or a PS4 controller.</p>
           <small id="gamepad-status">Controller not detected</small>
-          <small class="gamepad-map">PS4: Cross / Square hit · Circle / Triangle kick · L1 / R1 special · L2 / R2 dodge · Options pause</small>
+          <small class="gamepad-map">PS4: Cross / Square hit · Circle / Triangle kick · L1 or R1 special · L1 + R1 alternate special · L2 / R2 dodge · Options pause</small>
         </div>
       </section>
       <section id="portrait-select" class="portrait-ui portrait-select" hidden>
@@ -54,6 +54,7 @@
           <button class="touch-heavy" data-action="heavy" aria-label="Heavy attack">KICK</button>
           <button class="touch-light" data-action="light" aria-label="Light attack">HIT</button>
           <button class="touch-special" data-action="special" aria-label="Special attack">SPEC</button>
+          <button class="touch-special-alt" data-action="specialAlt" aria-label="Alternate special attack">ALT SPEC</button>
           <button class="touch-dodge" data-action="dodge" aria-label="Dodge">DODGE</button>
         </div>
       </div>
@@ -69,6 +70,6 @@
     </main>
     <script src="sprite-catalog.js?v=20261130-seven-heroes-style-match"></script>
     <script src="vendor/peerjs-1.5.5.min.js"></script>
-    <script src="game.js?v=20261130-seven-heroes-style-match"></script>
+    <script src="game.js?v=20261130-alt-specials-face-roster"></script>
   </body>
 </html>

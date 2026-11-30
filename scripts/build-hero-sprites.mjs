@@ -244,7 +244,8 @@ try {
       // Runtime art is centered with ample padding; keep neighbouring panel-edge pixels out of every crop.
       for(const frame of frames){const x=(frame.index%5)*640,y=Math.floor(frame.index/5)*256;out.clearRect(x,y,640,6);out.clearRect(x,y+250,640,6);out.clearRect(x,y,6,256);out.clearRect(x+634,y,6,256);}
       const portrait=document.createElement('canvas');portrait.width=192;portrait.height=192;
-      portrait.getContext('2d').drawImage(atlas,144,0,192,192,0,0,192,192);
+      const idleHead=frames.find(frame=>frame.index===25)?.runtime;
+      if(idleHead)portrait.getContext('2d').drawImage(atlas,idleHead.x+176,idleHead.y,128,128,0,0,192,192);
       return {png:atlas.toDataURL().split(',')[1],portrait:portrait.toDataURL().split(',')[1],frames};
   };
   for (const [hero, rows] of Object.entries(cuts)) {

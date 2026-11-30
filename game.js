@@ -57,13 +57,13 @@
   const MAGENTA = [245, 8, 130];
 
   const HEROES = [
-    { name: 'KYLE', role: 'ALL-ROUNDER', specialName: 'SONIC BREAK', color: '#62e8ff', base: 'player_kyle.png', special: 'player_kyle-special.png', speed: 260, maxHealth: 100, meterStart: 35, damage: 1, dodge: 175 },
-    { name: 'ERIC', role: 'CASH CRASHER', specialName: 'IRON RUSH', color: '#ffc857', base: 'player_eric.png', special: 'player_eric-special.png', speed: 220, maxHealth: 125, meterStart: 25, damage: 1.18, dodge: 145 },
-    { name: 'KRISTEN', role: 'COMBO RUNNER', specialName: 'NEON STORM', color: '#ff7ccf', base: 'player_kristen.png', special: 'player_kristen-special.png', speed: 305, maxHealth: 85, meterStart: 45, damage: .92, dodge: 220 },
-    { name: 'ROCHELLE', role: 'STREET GUARDIAN', specialName: 'GREEN LIGHT', color: '#9dff75', base: 'player_rochelle.png', special: 'player_rochelle-special.png', speed: 245, maxHealth: 110, meterStart: 30, damage: 1.06, dodge: 185 },
-    { name: 'VICKIE', role: 'SPECIALIST', specialName: 'PURPLE HAZE', color: '#bf9aff', base: 'player_vickie.png', special: 'player_vickie-special.png', speed: 240, maxHealth: 95, meterStart: 60, damage: 1.02, dodge: 195 },
-    { name: 'DONALD', role: 'WORKING CLASS', specialName: 'OVERALL ASSAULT', color: '#9bc7df', base: 'player_donald.png', special: 'player_donald-special.png', speed: 225, maxHealth: 120, meterStart: 30, damage: 1.12, dodge: 150 },
-    { name: 'JONAH', role: 'HEAVY HITTER', specialName: 'HOODIE HURRICANE', color: '#61d99b', base: 'player_jonah.png', special: 'player_jonah-special.png', speed: 215, maxHealth: 130, meterStart: 25, damage: 1.2, dodge: 140 },
+    { name: 'KYLE', role: 'ALL-ROUNDER', specialName: 'SONIC BREAK', altSpecial: { name: 'AFTERIMAGE RUSH', animation: 'run', effect: 'dash', reach: 245, radius: 108, damage: 24, knockback: 430, advance: 82, color: '#62e8ff' }, color: '#62e8ff', base: 'player_kyle.png', special: 'player_kyle-special.png', portrait: 'player_kyle-portrait.png', speed: 260, maxHealth: 100, meterStart: 35, damage: 1, dodge: 175 },
+    { name: 'ERIC', role: 'CASH CRASHER', specialName: 'IRON RUSH', altSpecial: { name: 'CASH OUT', animation: 'kick', effect: 'breaker', reach: 82, radius: 92, damage: 62, knockback: 620, color: '#ffc857' }, color: '#ffc857', base: 'player_eric.png', special: 'player_eric-special.png', portrait: 'player_eric-portrait.png', speed: 220, maxHealth: 125, meterStart: 25, damage: 1.18, dodge: 145 },
+    { name: 'KRISTEN', role: 'COMBO RUNNER', specialName: 'NEON STORM', altSpecial: { name: 'NEON OVERDRIVE', animation: 'run', effect: 'neon', reach: 300, radius: 86, damage: 28, knockback: 340, advance: 112, color: '#ff7ccf' }, color: '#ff7ccf', base: 'player_kristen.png', special: 'player_kristen-special.png', portrait: 'player_kristen-portrait.png', speed: 305, maxHealth: 85, meterStart: 45, damage: .92, dodge: 220 },
+    { name: 'ROCHELLE', role: 'STREET GUARDIAN', specialName: 'GREEN LIGHT', altSpecial: { name: 'SAFEHOUSE PULSE', animation: 'kick', effect: 'guardian', reach: 120, radius: 138, damage: 24, knockback: 250, heal: 18, color: '#9dff75' }, color: '#9dff75', base: 'player_rochelle.png', special: 'player_rochelle-special.png', portrait: 'player_rochelle-portrait.png', speed: 245, maxHealth: 110, meterStart: 30, damage: 1.06, dodge: 185 },
+    { name: 'VICKIE', role: 'SPECIALIST', specialName: 'PURPLE HAZE', altSpecial: { name: 'PURPLE REIGN', animation: 'kick', effect: 'sweep', reach: 50, radius: 178, damage: 32, knockback: 410, omnidirectional: true, color: '#bf9aff' }, color: '#bf9aff', base: 'player_vickie.png', special: 'player_vickie-special.png', portrait: 'player_vickie-portrait.png', speed: 240, maxHealth: 95, meterStart: 60, damage: 1.02, dodge: 195 },
+    { name: 'DONALD', role: 'WORKING CLASS', specialName: 'OVERALL ASSAULT', altSpecial: { name: 'BULLDOZER BLUES', animation: 'run', effect: 'bulldoze', reach: 195, radius: 132, damage: 42, knockback: 540, advance: 70, color: '#9bc7df' }, color: '#9bc7df', base: 'player_donald.png', special: 'player_donald-special.png', portrait: 'player_donald-portrait.png', speed: 225, maxHealth: 120, meterStart: 30, damage: 1.12, dodge: 150 },
+    { name: 'JONAH', role: 'HEAVY HITTER', specialName: 'HOODIE HURRICANE', altSpecial: { name: 'PARKING LOT SLAM', animation: 'kick', effect: 'slam', reach: 0, radius: 230, damage: 52, knockback: 275, omnidirectional: true, color: '#61d99b' }, color: '#61d99b', base: 'player_jonah.png', special: 'player_jonah-special.png', portrait: 'player_jonah-portrait.png', speed: 215, maxHealth: 130, meterStart: 25, damage: 1.2, dodge: 140 },
   ];
   const ENEMY_FILES = Array.from({ length: 10 }, (_, i) => `runtime/enemy_baddy${i + 1}.png`);
   const PATH = 'sprites/';
@@ -302,7 +302,7 @@
     return new Promise((resolve) => {
       const image = new Image();
       image.onload = () => {
-        if (!keyed || HEROES.some(hero => hero.base === name || hero.special === name)) return resolve(image);
+        if (!keyed || HEROES.some(hero => hero.base === name || hero.special === name || hero.portrait === name)) return resolve(image);
         const surface = document.createElement('canvas');
         surface.width = image.naturalWidth;
         surface.height = image.naturalHeight;
@@ -323,14 +323,14 @@
         resolve(surface);
       };
       image.onerror = () => { assets.failed += 1; resolve(null); };
-      image.src = PATH + (HEROES.some(hero => hero.base === name || hero.special === name) ? 'runtime/' : '') + name + '?v=20261130-seven-heroes-style-match';
+      image.src = PATH + (HEROES.some(hero => hero.base === name || hero.special === name || hero.portrait === name) ? 'runtime/' : '') + name + '?v=20261130-alt-specials-face-roster';
     });
   }
 
   async function loadAssets() {
     const names = [
       ['ground_city.png', false], ['ground_city2.png', false], ['interface.png', true],
-      ...HEROES.flatMap((hero) => [[hero.base, true], [hero.special, true]]),
+      ...HEROES.flatMap((hero) => [[hero.base, true], [hero.special, true], [hero.portrait, false]]),
       ...ENEMY_FILES.map((file) => [file, false]),
       ...LEVELS.map((level) => [level.background, false]),
       [THROWER_SHEET, false],
@@ -570,7 +570,7 @@
     state.messageTimer = 1.6;
     spawnWave(0);
     touchControls.hidden = !isTouchCapable();
-    updateStatus('Fight through the street. Chain up to four J/X hits; dodge during a combo and press hit again for a Rush Strike. K/C kick, E pickup, Shift dodge, L/V special.');
+    updateStatus('Fight through the street. Chain up to four J/X hits; dodge during a combo and press hit again for a Rush Strike. K/C kick, E pickup, Shift dodge, L/V special, U/N alternate special.');
     audio.play('select');
     syncPortraitUi();
   }
@@ -694,7 +694,7 @@
     const actionSet = online.role === 'guest' ? online.localActions : pressedActions;
     if (pressed(0, 2)) actionSet.add('light');     // Cross / Square
     if (pressed(1, 3)) actionSet.add('heavy');     // Circle / Triangle
-    if (pressed(4, 5)) actionSet.add('special');   // L1 / R1
+    if (pressed(4, 5)) actionSet.add(pressed(4) && pressed(5) ? 'specialAlt' : 'special'); // L1/R1, both together for alternate
     if (pressed(6, 7)) actionSet.add('dodge');     // L2 / R2
   }
 
@@ -732,6 +732,15 @@
 
   function startAttack(type, player = state.player) {
     if (!player || player.hurtTimer > 0 || player.state === 'defeat') return;
+    if (type === 'specialAlt') {
+      const move = player.hero.altSpecial;
+      if (player.meter < 100 || player.action) return;
+      player.action = 'specialAlt'; player.actionTime = 0; player.actionTotal = .9; player.actionHit = false; player.state = 'specialAlt';
+      player.specialAltAdvanced = false; player.combo = 0; player.comboTimer = 0; player.meter = 0;
+      state.effects.push({ type: 'special-alt', style: move.effect, x: player.x, y: player.y - 92, time: .82, max: .82, color: move.color, facing: player.facing });
+      state.message = `${move.name}!`; state.messageTimer = .8; audio.play('special');
+      return;
+    }
     if (type === 'special') {
       if (player.meter < 100 || player.action) return;
       player.action = 'special'; player.actionTime = 0; player.actionTotal = .95; player.actionHit = false; player.state = 'special';
@@ -783,11 +792,14 @@
     if (player.action === 'light') return player.actionTime > .1 && player.actionTime < .28;
     if (player.action === 'heavy') return player.actionTime > .17 && player.actionTime < .4;
     if (player.action === 'special') return player.actionTime > .2 && player.actionTime < .78;
+    if (player.action === 'specialAlt') return player.actionTime > .16 && player.actionTime < .72;
     return false;
   }
 
   function attackRange(player) {
     const special = player.action === 'special';
+    const alt = player.action === 'specialAlt' ? player.hero.altSpecial : null;
+    if (alt) return { x: player.x + player.facing * alt.reach, y: player.y - 88, radius: alt.radius, omnidirectional: Boolean(alt.omnidirectional) };
     const weaponReach = special ? 0 : player.weapon?.reach || 0;
     const rush = player.action === 'rush';
     return { x: player.x + player.facing * ((special ? 160 : rush ? 118 : player.action === 'heavy' ? 88 : 68) + weaponReach * .45), y: player.y - 88, radius: (special ? 190 : rush ? 108 : player.action === 'heavy' ? 85 : 67) + weaponReach * .55 };
@@ -807,7 +819,7 @@
   }
 
   function hitEnemy(enemy, damage, knockback, attackKind = 'light', attacker = state.player) {
-    const special = attackKind === 'special';
+    const special = attackKind === 'special' || attackKind === 'specialAlt';
     const armoredDamage = enemy.type === 'tank' && !['heavy', 'special'].includes(attackKind) ? damage * .55 : damage;
     enemy.health -= armoredDamage;
     enemy.hurtTimer = special ? .42 : .25;
@@ -822,7 +834,7 @@
       enemy.deathTimer = 1.1;
       state.score += enemy.boss ? 1500 : special ? 450 : 100 + state.wave * 25;
       attacker.meter = clamp(attacker.meter + (special ? 4 : 10), 0, 100);
-      state.message = enemy.boss ? 'BOSS DOWN!' : special ? `${attacker.hero.specialName}!` : 'ROUGH HIT!';
+      state.message = enemy.boss ? 'BOSS DOWN!' : special ? `${attacker.action === 'specialAlt' ? attacker.hero.altSpecial.name : attacker.hero.specialName}!` : 'ROUGH HIT!';
       state.messageTimer = .36;
       if (enemy.boss) { state.bossDefeated = true; state.bossesDefeated += 1; }
       audio.play(enemy.boss ? 'boss-defeat' : 'enemy-defeat');
@@ -830,7 +842,7 @@
       attacker.meter = clamp(attacker.meter + 5, 0, 100);
     }
     state.shake = special ? .22 : attackKind === 'heavy' ? .16 : .1;
-    addImpact(enemy.x, enemy.y - 100, attackKind, special ? '#ffd764' : attackKind === 'heavy' ? '#ff9f43' : '#ff68d3');
+    addImpact(enemy.x, enemy.y - 100, special ? 'special' : attackKind, special ? (attacker.action === 'specialAlt' ? attacker.hero.altSpecial.color : '#ffd764') : attackKind === 'heavy' ? '#ff9f43' : '#ff68d3');
     if (!special) audio.play('hit');
   }
 
@@ -916,22 +928,38 @@
       player.vx *= .8;
       player.actionTime += dt;
       if (player.action === 'rush') player.x = clamp(player.x + player.dodgeVx * dt, 45, WORLD_WIDTH - 90);
+      if (player.action === 'specialAlt' && player.hero.altSpecial.advance && !player.specialAltAdvanced && player.actionTime >= .08) {
+        player.x = clamp(player.x + player.facing * player.hero.altSpecial.advance, 45, WORLD_WIDTH - 90);
+        player.specialAltAdvanced = true;
+      }
       if (!player.actionHit && attackWindow(player)) {
         player.actionHit = true;
         const range = attackRange(player);
+        const alt = player.action === 'specialAlt' ? player.hero.altSpecial : null;
         let hitCount = 0;
         activeEnemies().forEach((enemy) => {
           const horizontal = (enemy.x - player.x) * player.facing;
           const reach = (range.x - player.x) * player.facing + range.radius;
-          if (horizontal >= 0 && horizontal < reach && Math.abs(enemy.y - player.y) < 42 && enemy.invuln <= 0) {
-            const baseDamage = player.action === 'special' ? 36 : player.action === 'heavy' ? 20 : 12 + player.combo * 2;
-            const damage = baseDamage * player.hero.damage * (player.weapon && player.action !== 'special' ? player.weapon.damage : 1);
-            const knockback = (enemy.boss ? 75 : (player.action === 'special' ? 290 : player.action === 'heavy' ? 180 : player.action === 'rush' || player.combo === 4 ? 340 : 120)) * (player.weapon && player.action !== 'special' ? (player.weapon.knockback || 1) : 1);
-            hitEnemy(enemy, damage, player.facing * knockback, player.action === 'rush' ? 'heavy' : player.action, player);
+          const inHorizontalRange = range.omnidirectional ? Math.abs(enemy.x - player.x) < range.radius : horizontal >= 0 && horizontal < reach;
+          if (inHorizontalRange && Math.abs(enemy.y - player.y) < 42 && enemy.invuln <= 0) {
+            const special = player.action === 'special' || Boolean(alt);
+            const baseDamage = alt ? alt.damage : player.action === 'special' ? 36 : player.action === 'heavy' ? 20 : 12 + player.combo * 2;
+            const damage = baseDamage * player.hero.damage * (player.weapon && !special ? player.weapon.damage : 1);
+            const baseKnockback = enemy.boss ? 85 : alt ? alt.knockback : player.action === 'special' ? 290 : player.action === 'heavy' ? 180 : player.action === 'rush' || player.combo === 4 ? 340 : 120;
+            const knockback = baseKnockback * (player.weapon && !special ? (player.weapon.knockback || 1) : 1);
+            hitEnemy(enemy, damage, player.facing * knockback, special ? 'special' : player.action === 'rush' ? 'heavy' : player.action, player);
             hitCount += 1;
           }
         });
-        if (hitCount > 0 && player.weapon && player.action !== 'special') {
+        if (alt?.heal) {
+          const healed = players().map(target => {
+            const amount = Math.min(alt.heal, target.maxHealth - target.health);
+            target.health += amount;
+            return amount;
+          }).reduce((sum, amount) => sum + amount, 0);
+          if (healed) { state.message = `${alt.name} · TEAM +${alt.heal} HP`; state.messageTimer = .9; }
+        }
+        if (hitCount > 0 && player.weapon && !alt && player.action !== 'special') {
           player.weapon.durability -= 1;
           if (player.weapon.durability <= 0) {
             state.message = `${player.weapon.name} BROKE`;
@@ -951,6 +979,7 @@
     if (actionPressed('light', slot)) startAttack('light', player);
     if (actionPressed('heavy', slot)) startAttack('heavy', player);
     if (actionPressed('special', slot)) startAttack('special', player);
+    if (actionPressed('specialAlt', slot)) startAttack('specialAlt', player);
   }
 
   function updateEnemy(enemy, dt) {
@@ -1275,12 +1304,12 @@
   function drawPlayer(player) {
     if (!player) return;
     const hero = player.hero || HEROES[player.heroIndex ?? state.selectedHero];
-    const animationState = player.state === 'light' ? 'punch' : player.state === 'heavy' ? 'kick' : player.state === 'dodge' ? 'run' : player.state;
+    const animationState = player.state === 'specialAlt' ? hero.altSpecial.animation : player.state === 'light' ? 'punch' : player.state === 'heavy' ? 'kick' : player.state === 'dodge' ? 'run' : player.state;
     let frames = heroFrames[animationState] || heroFrames.idle;
     let sheet = image(hero.base);
     if (player.state === 'special') { frames = specialFrames; sheet = image(hero.special); }
     const alpha = player.invuln > 0 && player.hurtTimer <= 0 && Math.floor(player.invuln * 18) % 2 === 0 ? .42 : 1;
-    const action = ['light', 'heavy', 'special'].includes(player.state);
+    const action = ['light', 'heavy', 'special', 'specialAlt'].includes(player.state);
     const progress = action ? (player.actionTime / Math.max(.001, player.actionTotal)) * (frames.length - .001) : ['walk','run'].includes(animationState) ? player.gaitPhase * frames.length : player.anim;
     ctx.save();
     if (player.flashTimer > 0) { ctx.filter = 'brightness(3.6) saturate(0)'; ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 18; }
@@ -1529,6 +1558,41 @@
         ctx.restore();
         return;
       }
+      if (effect.type === 'special-alt') {
+        const progress = 1 - effect.time / effect.max, fade = Math.sin(progress * Math.PI);
+        const x = effect.x - state.cameraX, y = effect.y;
+        ctx.save(); ctx.globalAlpha = fade; ctx.translate(x, y); ctx.strokeStyle = effect.color; ctx.fillStyle = effect.color;
+        ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.shadowColor = effect.color; ctx.shadowBlur = 18;
+        if (effect.style === 'dash' || effect.style === 'neon' || effect.style === 'bulldoze') {
+          ctx.scale(effect.facing, 1);
+          const trails = effect.style === 'bulldoze' ? 3 : 5;
+          for (let i = 0; i < trails; i += 1) {
+            const offset = (i - (trails - 1) / 2) * (effect.style === 'bulldoze' ? 20 : 14);
+            const reach = 58 + progress * (effect.style === 'neon' ? 185 : effect.style === 'bulldoze' ? 142 : 120) - i * 10;
+            ctx.beginPath();
+            if (effect.style === 'neon') { ctx.moveTo(16, offset); ctx.lineTo(reach * .35, offset - 13); ctx.lineTo(reach * .68, offset + 10); ctx.lineTo(reach, offset - 3); }
+            else if (effect.style === 'bulldoze') { ctx.moveTo(4, offset); ctx.lineTo(reach, offset); ctx.lineTo(reach - 18, offset - 9); }
+            else { ctx.moveTo(10, offset); ctx.lineTo(reach, offset); }
+            ctx.globalAlpha = fade * (1 - i * .12); ctx.stroke();
+          }
+        } else if (effect.style === 'breaker') {
+          const radius = 34 + progress * 58;
+          ctx.beginPath(); ctx.arc(40, -6, radius, -.82, .82); ctx.stroke();
+          for (let i = -2; i <= 2; i += 1) { ctx.beginPath(); ctx.moveTo(45, -6); ctx.lineTo(45 + Math.cos(i * .34) * radius, -6 + Math.sin(i * .34) * radius); ctx.stroke(); }
+        } else if (effect.style === 'guardian') {
+          const radius = 42 + progress * 32;
+          ctx.beginPath(); ctx.arc(0, 0, radius, Math.PI * .72, Math.PI * 2.28); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, -radius); ctx.quadraticCurveTo(radius * 1.25, -radius * .8, radius * .72, radius * .62); ctx.quadraticCurveTo(0, radius * 1.35, -radius * .72, radius * .62); ctx.quadraticCurveTo(-radius * 1.25, -radius * .8, 0, -radius); ctx.stroke();
+          ctx.font = '900 24px system-ui'; ctx.fillText('+', -7, 9);
+        } else if (effect.style === 'sweep') {
+          const radius = 42 + progress * 116;
+          for (const direction of [-1, 1]) { ctx.beginPath(); ctx.arc(0, 4, radius, direction < 0 ? Math.PI * .96 : Math.PI * .04, direction < 0 ? Math.PI * 1.58 : Math.PI * .96, direction < 0); ctx.stroke(); }
+        } else if (effect.style === 'slam') {
+          ctx.scale(1, .45);
+          for (let ring = 0; ring < 4; ring += 1) { ctx.beginPath(); ctx.ellipse(0, 92, 22 + progress * 112 + ring * 18, 18 + progress * 14, 0, 0, Math.PI * 2); ctx.stroke(); }
+        }
+        ctx.restore(); return;
+      }
       if (effect.type !== 'special') return;
       const progress = 1 - effect.time / effect.max;
       ctx.save(); ctx.globalAlpha = effect.time / effect.max;
@@ -1594,14 +1658,23 @@
       drawPanel(x, cardTop, cardW, 306, selected ? hero.color : '#53536f', selected ? 'rgba(36,12,50,.95)' : 'rgba(12,10,28,.88)');
       if (selected) { ctx.strokeStyle = hero.color; ctx.lineWidth = 2; ctx.strokeRect(x - 4, cardTop - 6, cardW + 8, 318); }
       drawSprite(image(hero.base), heroFrames.idle[0], x + cardW / 2, 452, compact ? 192 : 225, 1, 1);
+      const face = image(hero.portrait);
+      if (face) {
+        const portraitSize = compact ? 46 : 54, portraitX = x + cardW - portraitSize - 9, portraitY = cardTop + 9;
+        ctx.save(); ctx.beginPath(); ctx.arc(portraitX + portraitSize / 2, portraitY + portraitSize / 2, portraitSize / 2, 0, Math.PI * 2); ctx.clip();
+        ctx.drawImage(face, portraitX, portraitY, portraitSize, portraitSize); ctx.restore();
+        ctx.strokeStyle = selected ? hero.color : 'rgba(255,255,255,.78)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(portraitX + portraitSize / 2, portraitY + portraitSize / 2, portraitSize / 2, 0, Math.PI * 2); ctx.stroke();
+      }
       drawText(hero.name, x + cardW / 2, 465, compact ? 15 : 18, selected ? hero.color : '#f7edf9', 'center');
       drawText(hero.role, x + cardW / 2, 486, compact ? 9 : 11, selected ? '#ffe45d' : '#aaa4c0', 'center');
       drawText(hero.specialName, x + cardW / 2, 506, compact ? 8 : 10, selected ? '#f7edf9' : '#8d87a6', 'center');
+      drawText(hero.altSpecial.name, x + cardW / 2, 519, compact ? 7 : 8, selected ? hero.altSpecial.color : '#b9a9cf', 'center');
     });
     drawText('CHOOSE YOUR ROUGH ONE', W / 2, 545, 14, '#a8a2bf', 'center');
     drawText('← → / A D TO CHOOSE    ENTER / SPACE TO START', W / 2, 594, 17, '#fff', 'center');
-    drawText('J / X 4-HIT FINISHER · DODGE + HIT = RUSH STRIKE · K / C KICK · E PICKUP · L / V SPECIAL', W / 2, 625, 12, '#bcb5d7', 'center');
-    drawText('GAMEPAD: A/X HIT · B/Y KICK · LB/RB SPECIAL · LT DODGE · START PAUSE · BACK RESTART', W / 2, 667, 12, '#ff65d8', 'center');
+    drawText('J / X 4-HIT FINISHER · DODGE + HIT = RUSH STRIKE · K / C KICK · E PICKUP · L / V SPECIAL · U / N ALT', W / 2, 625, 12, '#bcb5d7', 'center');
+    drawText('GAMEPAD: A/X HIT · B/Y KICK · LB OR RB SPECIAL · LB+RB ALT · LT DODGE · START PAUSE', W / 2, 667, 12, '#ff65d8', 'center');
   }
 
   function drawOverlay(title, subtitle, color) {
@@ -1640,7 +1713,7 @@
     heldActions.clear();
     pressedActions.clear();
     pressedActionsByPlayer[1].clear(); heldActionsByPlayer[1].clear();
-    for (let slot = 0; slot < 2; slot += 1) for (const action of ['light', 'heavy', 'special', 'dodge', 'pickup']) state[`last${slot}:${action}`] = false;
+    for (let slot = 0; slot < 2; slot += 1) for (const action of ['light', 'heavy', 'special', 'specialAlt', 'dodge', 'pickup']) state[`last${slot}:${action}`] = false;
     touchControls.querySelectorAll('.is-held').forEach((button) => button.classList.remove('is-held'));
   }
 
@@ -1693,6 +1766,7 @@
     if (key === 'j' || key === 'x') actions.add('light');
     if (key === 'k' || key === 'c') actions.add('heavy');
     if (key === 'l' || key === 'v') actions.add('special');
+    if (key === 'u' || key === 'n') actions.add('specialAlt');
     if (key === 'b' || key === 'Shift') actions.add('dodge');
     keys.add(key);
   }
@@ -1705,6 +1779,7 @@
     if (key === 'j' || key === 'x') actions.delete('light');
     if (key === 'k' || key === 'c') actions.delete('heavy');
     if (key === 'l' || key === 'v') actions.delete('special');
+    if (key === 'u' || key === 'n') actions.delete('specialAlt');
     if (key === 'b' || key === 'Shift') actions.delete('dodge');
   }
 
@@ -1720,7 +1795,7 @@
       if (state.mode === 'paused') return;
       canvas.focus({ preventScroll: true });
       button.classList.add('is-held'); heldActions.add(action);
-      if (['light', 'heavy', 'special', 'pickup'].includes(action)) pressedActions.add(action);
+    if (['light', 'heavy', 'special', 'specialAlt', 'pickup'].includes(action)) pressedActions.add(action);
       if (state.mode === 'select' || state.mode === 'victory' || state.player?.health <= 0) beginFromInput();
     };
     const up = (event) => {
@@ -1767,12 +1842,13 @@
     const button = document.createElement('button');
     button.type = 'button'; button.dataset.hero = index;
     const picture = document.createElement('img');
-    picture.src = `${PATH}runtime/player_${hero.name.toLowerCase()}-portrait.png?v=20261130-seven-heroes`; picture.alt = '';
+    picture.src = `${PATH}runtime/player_${hero.name.toLowerCase()}-portrait.png?v=20261130-alt-specials-face-roster`; picture.alt = '';
     const details = document.createElement('span');
     const name = document.createElement('strong'); name.textContent = hero.name;
     const role = document.createElement('span'); role.textContent = hero.role;
     const special = document.createElement('small'); special.textContent = hero.specialName;
-    details.append(name, role, special); button.append(picture, details);
+    const altSpecial = document.createElement('small'); altSpecial.textContent = hero.altSpecial.name;
+    details.append(name, role, special, altSpecial); button.append(picture, details);
     button.addEventListener('click', () => { state.selectedHero = index; beginRun(); canvas.focus({ preventScroll: true }); });
     portraitRoster.append(button);
   });

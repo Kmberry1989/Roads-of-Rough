@@ -143,7 +143,7 @@ body { display: grid; place-items: center; min-height: 100vh; min-height: 100dvh
 .touch-dpad button:nth-child(2) { grid-column: 1; grid-row: 2; }
 .touch-dpad button:nth-child(3) { grid-column: 2; grid-row: 2; }
 .touch-dpad button:nth-child(4) { grid-column: 3; grid-row: 2; }
-.touch-actions { grid-template-columns: repeat(4, 68px); }
+.touch-actions { grid-template-columns: repeat(3, 68px); }
 
 .touch-controls button, #touch-controls button {
   min-height: 44px;
@@ -167,6 +167,7 @@ body { display: grid; place-items: center; min-height: 100vh; min-height: 100dvh
 .touch-light { border-color: #5de7ff !important; }
 .touch-heavy { border-color: #ff77dc !important; }
 .touch-special { border-color: #ffde61 !important; }
+.touch-special-alt { border-color: #d6a0ff !important; }
 .touch-dodge { border-color: #9dff75 !important; }
 
 .screen-reader {
@@ -188,7 +189,7 @@ body { display: grid; place-items: center; min-height: 100vh; min-height: 100dvh
 }
 
 @container (max-width: 380px) {
-  .touch-actions { grid-template-columns: repeat(2, 68px); }
+  .touch-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 body.portrait .game-shell {
@@ -211,7 +212,7 @@ body.portrait .audio-panel { position: absolute; top: 54px; right: 0; min-height
 body.portrait .portrait-hud label { padding-right: 80px; }
 body.portrait #touch-controls { position: static; grid-row: 3; width: 100%; transform: none; align-self: end; align-items: end; gap: 8px; }
 body.portrait .touch-dpad { gap: 4px; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(2, 44px); }
-body.portrait .touch-actions { gap: 6px; grid-template-columns: repeat(2, minmax(0, 1fr)); flex: 1; }
+body.portrait .touch-actions { gap: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); flex: 1; }
 body.portrait #touch-controls button { min-height: 44px; border-radius: 8px; font-size: 12px; padding-inline: 2px; }
 .portrait-ui button, #portrait-pause { border: 1px solid #62e8ff; color: var(--ink); background: #151027; border-radius: 7px; font-family: inherit; font-weight: 900; cursor: pointer; touch-action: manipulation; }
 .portrait-ui button:focus-visible, #portrait-pause:focus-visible { outline: 3px solid #ffd447; outline-offset: 2px; }

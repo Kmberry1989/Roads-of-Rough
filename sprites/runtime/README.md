@@ -4,7 +4,7 @@ The original base and special sheets in `sprites/` remain byte-for-byte unchange
 
 `hero-frames.json` records source rectangles, pose names, body baselines, horizontal foot anchors, and packed runtime rectangles for all seven heroes. Base atlases contain 63 poses in five columns of 480×192 output cells, rendered at the same 640×256 logical size used by the game. Each hero has eight walk frames and eight run frames. The gait sheets remain the movement reference; the other action poses use matching generated art, including five clean kick poses for the original cast. Donald and Jonah have their own complete action and gait source art. Special atlases contain five distinct effect-free frames per hero. Combat trails and impacts render in the separate canvas effects pass.
 
-Every cell places its body anchor at x=320 and its ground baseline at y=244. The builder identifies the largest opaque connected body component so detached authored dust/sparks do not move the foot anchor, retains nearby shoe fragments, and drops isolated effects/specks. Pink matte edge contamination is keyed before packing. Knockdown uses the cell's horizontal centre. The five transparent `player_*-portrait.png` files are detailed head-and-shoulders close-ups for the phone roster.
+Every cell places its body anchor at x=320 and its ground baseline at y=244. The builder identifies the largest opaque connected body component so detached authored dust/sparks do not move the foot anchor, retains nearby shoe fragments, and drops isolated effects/specks. Pink matte edge contamination is keyed before packing. Knockdown uses the cell's horizontal centre. The seven transparent `player_*-portrait.png` files are detailed head-and-shoulders close-ups for the phone roster.
 
 | Clip | Base atlas indices |
 | --- | --- |
@@ -18,7 +18,7 @@ Every cell places its body anchor at x=320 and its ground baseline at y=244. The
 | Victory | 45–49 (five distinct frames) |
 | Special | 3–7 in the special atlas (five distinct frames) |
 
-The jump, crouch, guard, and duplicate ready poses are measured but do not add mechanics. All clips draw one authored pose at a time to avoid doubled silhouettes.
+The jump, crouch, guard, and duplicate ready poses are measured but do not add mechanics. Every hero also has an alternate full-meter special move, with a named move profile and separately rendered effect. The transparent `player_*-portrait.png` assets are face-forward closeups for desktop and phone character selection.
 
 ## Street weapons
 

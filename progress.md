@@ -181,3 +181,9 @@ Original prompt: Code a 2D Beat-em-up side scroller with assumptions you can mak
 - Added Donald in pale-blue overalls and Jonah in a green hoodie with blue pants, each with 63 base poses, five special poses, eight-frame walk/run cycles, a portrait, and source art. Integrated both into desktop/touch selection and the animation viewer. Eric's role is now **CASH CRASHER**.
 - Scaled runtime hero atlases to 480×192 image cells at the same 640×256 logical render size so all seven heroes decode together in the viewer. Builder output, frame manifest, renderer, cache keys, and documentation use the new dimensions.
 - Verification passed: animation viewer covered 18 actors, 161 clips, and 737 poses with no browser errors; all 476 base/special frames have zero nontransparent pixels in the 4px cell border; seven heroes have eight unique walk and run frames each with transparent gait-cell edges. Desktop pointer selection and the seven-entry mobile roster were checked. JavaScript syntax and `git diff --check` passed. Captures are in `output/playwright/seven-heroes-2026-11-30/`.
+
+## 2026-11-30 — Added signature alternate specials and face portraits
+
+- Added a second full-meter signature move for each of the seven heroes with distinct movement, range, damage, knockback, healing, and effect profiles. The original special remains available. Alternate specials use U/N, the dedicated touch button, or the LB+RB gamepad chord.
+- Added face closeups beside the desktop full-body previews, rebuilt all seven phone roster portraits from the matching character art, and show both special names on desktop and phone selection.
+- Browser verification is in progress.
