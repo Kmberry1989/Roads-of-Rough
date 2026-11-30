@@ -2,7 +2,7 @@
 
 The original base and special sheets in `sprites/` remain byte-for-byte unchanged. These transparent runtime PNGs are built from measured, per-hero cells rather than guessed shared crops.
 
-`hero-frames.json` records source rectangles, pose names, body baselines, horizontal foot anchors, and packed runtime rectangles for all seven heroes. Base atlases contain 63 poses in five columns of 480×192 output cells, rendered at the same 640×256 logical size used by the game. Each hero has eight walk frames and eight run frames. The gait sheets remain the movement reference; the other action poses use matching generated art, including five clean kick poses for the original cast. Donald and Jonah have their own complete action and gait source art. Special atlases contain five distinct effect-free frames per hero. Combat trails and impacts render in the separate canvas effects pass.
+`hero-frames.json` records source rectangles, pose names, body baselines, horizontal anchors, and packed runtime rectangles for all seven heroes. Base atlases contain 64 poses in five columns of 480×192 output cells, rendered at the same 640×256 logical size used by the game. Each hero has eight walk frames and eight run frames. The gait sheets remain the movement reference; locomotion uses the body center as its fixed horizontal root so alternating foot contacts do not shift the fighter. The other action poses use matching generated art, including five clean kick poses for the original cast. Donald and Jonah have their own complete action and gait source art. Special atlases contain five distinct effect-free frames per hero. Combat trails and impacts render in the separate canvas effects pass.
 
 Every cell places its body anchor at x=320 and its ground baseline at y=244. The builder identifies the largest opaque connected body component so detached authored dust/sparks do not move the foot anchor, retains nearby shoe fragments, and drops isolated effects/specks. Pink matte edge contamination is keyed before packing. Knockdown uses the cell's horizontal centre. The seven transparent `player_*-portrait.png` files are frontal head-and-shoulders illustrations for desktop and phone selection.
 
@@ -20,6 +20,8 @@ Every cell places its body anchor at x=320 and its ground baseline at y=244. The
 | Special | 3–7 in the special atlas (five distinct frames) |
 
 The jump, crouch, guard, and duplicate ready poses are measured but do not add mechanics. Every hero also has an alternate full-meter special move, with a named move profile and separately rendered effect. Face-forward head-and-shoulders roster portraits are individual illustrations in `output/imagegen/hero-portraits-front/`; the builder scales them to 512×512 transparent runtime PNGs. On the desktop selection screen, the highlighted hero plays the victory/cheer clip, holds a unique thumbs-up pose from `output/imagegen/hero-selection-thumbs/`, then loops idle until selection changes. Defeat animation advances once and holds its final pose; Donald's final three cells use his face-up landing pose because the next source pose is face-down.
+
+Each hero has a four-frame transparent weapon atlas (`ready`, `windup`, `strike`, `recover`) built from `output/imagegen/hero-weapon-poses/`. `hero-weapon-frames.json` records the grip point for each pose; the six weapon props are layered at that point and rotate with the attack. Character-select face portraits are enlarged in both the desktop cards and phone roster.
 
 ## Street weapons
 

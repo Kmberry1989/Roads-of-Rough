@@ -188,3 +188,9 @@ Original prompt: Code a 2D Beat-em-up side scroller with assumptions you can mak
 - Added individually illustrated, transparent, front-facing bust portraits for all seven heroes. Desktop selection displays each portrait beside its full-body card preview; the phone roster uses the same artwork and lists both specials.
 - The highlighted desktop preview plays its five-frame victory/cheer clip, holds a unique thumbs-up pose, then loops idle frames until another hero is highlighted. Defeat animations advance once and hold their final frame; Donald's final three frames use his face-up landing pose because the next source pose is face-down.
 - Earlier browser verification covered all seven alternate specials, Rochelle's heal, dash movement, portrait loading and phone selection at 390×844, and the held defeat pose. This follow-up adds a unique thumbs-up atlas cell and cheer → thumbs-up → idle timing; the sprite build, JavaScript syntax, and `git diff --check` passed.
+
+## 2026-11-30 — Anchored movement, weapon poses, and larger roster portraits
+
+- Recentered walk/run frame roots on the body bounds rather than alternating support feet to prevent forward/back sprite jitter while the world position advances.
+- Added generated four-pose weapon-ready/windup/strike/recover body sprites and per-pose grip anchors for all seven heroes. Existing six weapon props now follow the grip point and rotate with each action; locomotion retains its gait while carrying the held prop.
+- Enlarged frontal character portraits on desktop selection cards and the phone roster.

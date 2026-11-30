@@ -45,12 +45,12 @@
   const BROKEN_WEAPON_SHEET = 'runtime/weapons/weapons-broken.png';
   const VEHICLE_SHEET = 'runtime/vehicles.png';
   const WEAPONS = [
-    { id: 'pipe', name: 'STEEL PIPE', frame: 0, damage: 1.34, reach: 34, durability: 7, color: '#5de7ff' },
-    { id: 'bat', name: 'BASEBALL BAT', frame: 1, damage: 1.58, reach: 45, durability: 6, color: '#ffcf65' },
-    { id: 'chain', name: 'CHAIN', frame: 2, damage: 1.22, reach: 58, durability: 5, color: '#bf9aff' },
-    { id: 'wrench', name: 'MONKEY WRENCH', frame: 3, damage: 1.42, reach: 40, durability: 9, knockback: 1.05, color: '#8dffc0' },
-    { id: 'hockey-stick', name: 'HOCKEY STICK', frame: 4, damage: 1.16, reach: 76, durability: 5, knockback: .9, color: '#ff83b7' },
-    { id: 'sign', name: 'STREET SIGN', frame: 5, damage: 1.82, reach: 54, durability: 3, knockback: 1.5, color: '#ff795e' },
+    { id: 'pipe', name: 'STEEL PIPE', frame: 0, damage: 1.34, reach: 34, durability: 7, color: '#5de7ff', artWidth: 114, artHeight: 34, grip: .16 },
+    { id: 'bat', name: 'BASEBALL BAT', frame: 1, damage: 1.58, reach: 45, durability: 6, color: '#ffcf65', artWidth: 126, artHeight: 38, grip: .15 },
+    { id: 'chain', name: 'CHAIN', frame: 2, damage: 1.22, reach: 58, durability: 5, color: '#bf9aff', artWidth: 112, artHeight: 42, grip: .10 },
+    { id: 'wrench', name: 'MONKEY WRENCH', frame: 3, damage: 1.42, reach: 40, durability: 9, knockback: 1.05, color: '#8dffc0', artWidth: 92, artHeight: 44, grip: .20 },
+    { id: 'hockey-stick', name: 'HOCKEY STICK', frame: 4, damage: 1.16, reach: 76, durability: 5, knockback: .9, color: '#ff83b7', artWidth: 130, artHeight: 38, grip: .29 },
+    { id: 'sign', name: 'STREET SIGN', frame: 5, damage: 1.82, reach: 54, durability: 3, knockback: 1.5, color: '#ff795e', artWidth: 118, artHeight: 42, grip: .50 },
   ];
   const FLOOR_TOP = 430;
   const FLOOR_BOTTOM = 635;
@@ -65,6 +65,7 @@
     { name: 'DONALD', role: 'WORKING CLASS', specialName: 'OVERALL ASSAULT', altSpecial: { name: 'BULLDOZER BLUES', animation: 'run', effect: 'bulldoze', reach: 195, radius: 132, damage: 42, knockback: 540, advance: 70, color: '#9bc7df' }, color: '#9bc7df', base: 'player_donald.png', special: 'player_donald-special.png', portrait: 'player_donald-portrait.png', speed: 225, maxHealth: 120, meterStart: 30, damage: 1.12, dodge: 150 },
     { name: 'JONAH', role: 'HEAVY HITTER', specialName: 'HOODIE HURRICANE', altSpecial: { name: 'PARKING LOT SLAM', animation: 'kick', effect: 'slam', reach: 0, radius: 230, damage: 52, knockback: 275, omnidirectional: true, color: '#61d99b' }, color: '#61d99b', base: 'player_jonah.png', special: 'player_jonah-special.png', portrait: 'player_jonah-portrait.png', speed: 215, maxHealth: 130, meterStart: 25, damage: 1.2, dodge: 140 },
   ];
+  HEROES.forEach((hero) => { hero.weaponPoses = hero.base.replace('.png', '-weapon.png'); });
   const ENEMY_FILES = Array.from({ length: 10 }, (_, i) => `runtime/enemy_baddy${i + 1}.png`);
   const PATH = 'sprites/';
   const THROWER_SHEET = 'expansion/runtime/enemy-thrower.png';
@@ -324,14 +325,14 @@
         resolve(surface);
       };
       image.onerror = () => { assets.failed += 1; resolve(null); };
-      image.src = PATH + (HEROES.some(hero => hero.base === name || hero.special === name || hero.portrait === name) ? 'runtime/' : '') + name + '?v=20261130-thumb-celebration-faceup';
+      image.src = PATH + (HEROES.some(hero => hero.base === name || hero.special === name || hero.portrait === name || hero.weaponPoses === name) ? 'runtime/' : '') + name + '?v=20261130-gait-weapons-portraits';
     });
   }
 
   async function loadAssets() {
     const names = [
       ['ground_city.png', false], ['ground_city2.png', false], ['interface.png', true],
-      ...HEROES.flatMap((hero) => [[hero.base, true], [hero.special, true], [hero.portrait, false]]),
+      ...HEROES.flatMap((hero) => [[hero.base, true], [hero.special, true], [hero.portrait, false], [hero.weaponPoses, true]]),
       ...ENEMY_FILES.map((file) => [file, false]),
       ...LEVELS.map((level) => [level.background, false]),
       [THROWER_SHEET, false],
@@ -1315,18 +1316,27 @@
     const alpha = player.invuln > 0 && player.hurtTimer <= 0 && Math.floor(player.invuln * 18) % 2 === 0 ? .42 : 1;
     const action = ['light', 'heavy', 'special', 'specialAlt'].includes(player.state);
     const progress = animationState === 'defeat' ? (player.defeatFrameProgress || 0) : action ? (player.actionTime / Math.max(.001, player.actionTotal)) * (frames.length - .001) : ['walk','run'].includes(animationState) ? player.gaitPhase * frames.length : player.anim;
+    const weaponSheet = player.weapon ? image(hero.weaponPoses) : null;
+    const weaponPoseSet = window.RoughWeaponFrames?.[hero.name.toLowerCase()];
+    const weaponAction = player.weapon && ['light','heavy'].includes(player.state);
+    const weaponReady = player.weapon && player.state === 'idle';
+    const actionProgress=player.actionTime/Math.max(.01,player.actionTotal);
+    const weaponPoseIndex=weaponAction?(actionProgress<.14?0:actionProgress<.28?1:actionProgress<.68?2:3):0;
+    const weaponPose = weaponAction || weaponReady ? weaponPoseSet?.frames?.[weaponPoseIndex] : null;
+    const spriteX = player.x - state.cameraX, baseline = player.y + 12 * 245 / 256, spriteHeight = 245;
     ctx.save();
     if (player.flashTimer > 0) { ctx.filter = 'brightness(3.6) saturate(0)'; ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 18; }
-    drawAnimatedSprite(sheet, frames, progress, player.x - state.cameraX, player.y + 12 * 245 / 256, 245, player.facing, alpha, !action && animationState !== 'defeat');
-    if (player.weapon && ['light', 'heavy'].includes(player.state)) {
-      const weaponImage = image(WEAPON_SHEET);
-      if (weaponImage) {
-        const swing = clamp(player.actionTime / Math.max(.01, player.actionTotal), 0, 1);
-        ctx.translate(player.x - state.cameraX + player.facing * 31, player.y - 105);
-        ctx.scale(player.facing, 1);
-        ctx.rotate(-.95 + swing * 1.8);
-        ctx.globalAlpha = alpha;
-        drawWeaponArt(player.weapon, weaponImage, -66, -18, 132, 44);
+    if (weaponPose && weaponSheet) drawSprite(weaponSheet,weaponPose,spriteX,baseline,spriteHeight,player.facing,alpha);
+    else drawAnimatedSprite(sheet,frames,progress,spriteX,baseline,spriteHeight,player.facing,alpha,!action&&animationState!=='defeat');
+    if (player.weapon && ['idle','walk','run','dodge','light','heavy'].includes(player.state)) {
+      const weaponImage=image(WEAPON_SHEET);
+      if(weaponImage){
+        const grip=weaponPose?.grip||{x:270,y:91};
+        const angle=weaponPose?.angle??-.86,scale=spriteHeight/192;
+        const gripX=spriteX+player.facing*(grip.x-240)*scale;
+        const gripY=baseline-spriteHeight+grip.y*scale;
+        ctx.translate(gripX,gripY);ctx.scale(player.facing,1);ctx.rotate(angle);ctx.globalAlpha=alpha;
+        drawWeaponArt(player.weapon,weaponImage,-player.weapon.artWidth*player.weapon.grip,-player.weapon.artHeight/2,player.weapon.artWidth,player.weapon.artHeight);
       }
     }
     ctx.restore();
@@ -1668,7 +1678,7 @@
       const cardTop = compact ? 220 : 215;
       drawPanel(x, cardTop, cardW, 306, selected ? hero.color : '#53536f', selected ? 'rgba(36,12,50,.95)' : 'rgba(12,10,28,.88)');
       if (selected) { ctx.strokeStyle = hero.color; ctx.lineWidth = 2; ctx.strokeRect(x - 4, cardTop - 6, cardW + 8, 318); }
-      const previewX = x + cardW / 2, previewHeight = compact ? 192 : 225;
+      const previewX = x + (compact ? cardW * .72 : cardW / 2), previewHeight = compact ? 178 : 225;
       if (selected) {
         const elapsed = Math.max(0, state.time - state.selectionAnimationStartedAt), celebrationDuration = .8, thumbsUpDuration = .55;
         if (elapsed < celebrationDuration) {
@@ -1681,7 +1691,7 @@
       } else drawSprite(image(hero.base), heroFrames.idle[0], previewX, 452, previewHeight, 1, 1);
       const face = image(hero.portrait);
       if (face) {
-        const portraitSize = compact ? 46 : 54, portraitX = x + cardW - portraitSize - 9, portraitY = cardTop + 9;
+        const portraitSize = compact ? 78 : 90, portraitX = x + 8, portraitY = cardTop + 19;
         ctx.save(); ctx.beginPath(); ctx.arc(portraitX + portraitSize / 2, portraitY + portraitSize / 2, portraitSize / 2, 0, Math.PI * 2); ctx.clip();
         ctx.drawImage(face, portraitX, portraitY, portraitSize, portraitSize); ctx.restore();
         ctx.strokeStyle = selected ? hero.color : 'rgba(255,255,255,.78)'; ctx.lineWidth = 2;
@@ -1863,7 +1873,7 @@
     const button = document.createElement('button');
     button.type = 'button'; button.dataset.hero = index;
     const picture = document.createElement('img');
-    picture.src = `${PATH}runtime/player_${hero.name.toLowerCase()}-portrait.png?v=20261130-thumb-celebration-faceup`; picture.alt = '';
+    picture.src = `${PATH}runtime/player_${hero.name.toLowerCase()}-portrait.png?v=20261130-gait-weapons-portraits`; picture.alt = '';
     const details = document.createElement('span');
     const name = document.createElement('strong'); name.textContent = hero.name;
     const role = document.createElement('span'); role.textContent = hero.role;

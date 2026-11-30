@@ -66,7 +66,7 @@ try {
         // Commit per-frame FX/fragment cleanup before copying this crop.
         ctx.putImageData(pixels,0,0);
         const feet=components.filter(part=>part.pixels===largest||(part.count>=8&&part.bottom>=baseline-14&&part.top<=baseline+2&&part.right>=bodyLeft-10&&part.left<=bodyRight+10&&part.left<=bodyRight&&part.right>=bodyLeft)).flatMap(part=>part.pixels.map(p=>[left+p%w,top+Math.floor(p/w)])).filter(p=>p[1]>=baseline-14&&p[1]<=baseline+2);
-        const anchor=index===22?(left+right)/2:(Math.min(...feet.map(p=>p[0]))+Math.max(...feet.map(p=>p[0])))/2;
+        const anchor=[12,13,14].includes(index)?(bodyLeft+bodyRight)/2:index===22?(left+right)/2:(Math.min(...feet.map(p=>p[0]))+Math.max(...feet.map(p=>p[0])))/2;
         const rx=(index%5)*640,ry=Math.floor(index/5)*256;
         out.save();out.beginPath();out.rect(rx,ry,640,256);out.clip();out.drawImage(c,left,top,w,h,rx+320+left-anchor,ry+244+top-baseline,w,h);out.restore();
         frames.push({index,name:(special?['special-ready','special-windup','special-release']:['idle0','idle1','punch0','punch1','punch2','punch3','ready0','kick0','ready1','kick1','kick2','kick3','walk0','walk1','walk2','run0','run1','jump','crouch','guard','hurt','launched','defeat','victory0','victory1'])[index],sheetSource:sourcePath,source:{x:left,y:top,w,h},anchorX:anchor,baseline,runtime:{x:rx*.75,y:ry*.75,w:480,h:192}});index++;
@@ -142,7 +142,9 @@ try {
           if(right<left||bottom<top)throw Error(`Could not measure gait pose for ${hero}/${pose.name}`);
           let footLeft=sw,footRight=-1;
           for(const part of footParts)for(const at of part.pixels){const x=at%sw,y=Math.floor(at/sw);if(y>=bottom-18){footLeft=Math.min(footLeft,x);footRight=Math.max(footRight,x);}}
-          const anchor=(footLeft+footRight)/2,cw=right-left+1,ch=bottom-top+1;
+          // Use the body center as a stable root across stride poses. Anchoring
+          // to whichever foot reaches the floor shifts the whole sprite side to side.
+          const anchor=(left+right)/2,cw=right-left+1,ch=bottom-top+1;
           const target=pose.targetIndex,rx=(target%5)*640,ry=Math.floor(target/5)*256,scale=Math.min(520/cw,210/ch),dw=cw*scale,dh=ch*scale;
           out.imageSmoothingEnabled=false;out.save();out.beginPath();out.rect(rx,ry,640,256);out.clip();
           out.drawImage(cell,left,top,cw,ch,rx+320+(left-anchor)*scale,ry+244-dh,dw,dh);out.restore();

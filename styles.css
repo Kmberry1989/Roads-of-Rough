@@ -216,17 +216,17 @@ body.portrait .touch-actions { gap: 6px; grid-template-columns: repeat(3, minmax
 body.portrait #touch-controls button { min-height: 44px; border-radius: 8px; font-size: 12px; padding-inline: 2px; }
 .portrait-ui button, #portrait-pause { border: 1px solid #62e8ff; color: var(--ink); background: #151027; border-radius: 7px; font-family: inherit; font-weight: 900; cursor: pointer; touch-action: manipulation; }
 .portrait-ui button:focus-visible, #portrait-pause:focus-visible { outline: 3px solid #ffd447; outline-offset: 2px; }
-body.portrait .portrait-select { display: flex; position: absolute; inset: 0; z-index: 5; flex-direction: column; justify-content: center; gap: 12px; padding: 16px; background: #090718; }
+body.portrait .portrait-select { display: flex; position: absolute; inset: 0; z-index: 5; flex-direction: column; justify-content: flex-start; gap: 8px; padding: 8px; overflow-y: auto; background: #090718; }
 .portrait-select h1 { margin: 0; color: #ff62dc; font-family: Impact, sans-serif; font-size: clamp(28px, 7vw, 42px); }
 .portrait-select p { margin: 0; font-size: 14px; line-height: 1.45; }
-#portrait-roster { display: grid; gap: 7px; }
-#portrait-roster button { display: flex; align-items: center; gap: 12px; text-align: left; min-height: 64px; padding: 3px 8px; border-color: #55516b; }
+#portrait-roster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+#portrait-roster button { display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; min-height: 122px; padding: 5px 4px; border-color: #55516b; }
 #portrait-roster button[aria-pressed="true"] { border: 2px solid #62e8ff; background: #221032; }
-#portrait-roster img { width: 56px; height: 56px; image-rendering: auto; object-fit: contain; }
-#portrait-roster button > span { display: grid; gap: 2px; }
-#portrait-roster strong { font-size: 16px; color: #fff; }
-#portrait-roster span span { font-size: 12px; color: #ffe45d; }
-#portrait-roster small { font-size: 11px; color: #cbc5dd; }
+#portrait-roster img { width: 72px; height: 72px; flex: 0 0 72px; image-rendering: auto; object-fit: contain; }
+#portrait-roster button > span { display: grid; justify-items: center; gap: 1px; width: 100%; }
+#portrait-roster strong { font-size: 14px; color: #fff; }
+#portrait-roster span span { font-size: 9px; color: #ffe45d; }
+#portrait-roster small { font-size: 8px; line-height: 1.1; color: #cbc5dd; }
 .portrait-select .portrait-hint { color: #bdb6d1; font-size: 12px; }
 body.portrait .portrait-overlay { display: flex; position: absolute; inset: 0; z-index: 3; align-items: center; justify-content: center; flex-direction: column; gap: 14px; padding: 24px; background: rgba(8,5,24,.94); border: 2px solid var(--overlay-accent); text-align: center; }
 .portrait-overlay h2 { margin: 0; font: 32px Impact, sans-serif; color: var(--overlay-accent); }
