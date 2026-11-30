@@ -24,7 +24,7 @@
     const m=measurement(a,f);
     return m?.sheetSource||(a.type==='hero'?heroManifest.heroes[a.id][state.clip==='special'?'specialSource':'source']:a.type==='thrower'?throwManifest.source:enemyManifest.enemies[a.id].source);
   }
-  async function loadPath(p){if(sheets.has(p))return;const img=new Image();img.src=`../${p}?v=20261130-seven-heroes-style-match`;try{await img.decode();}catch(error){throw Error(`Unable to decode sprite ${p}: ${error.message}`);}sheets.set(p,img);if(/^sprites\/baddy/.test(p)){const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const ctx=c.getContext('2d');ctx.drawImage(img,0,0);const pixels=ctx.getImageData(0,0,c.width,c.height);for(let i=0;i<pixels.data.length;i+=4)if(C.isPink(...pixels.data.slice(i,i+3)))pixels.data[i+3]=0;ctx.putImageData(pixels,0,0);sheets.set(p,c);sheets.set(`${p}:original`,img);}}
+  async function loadPath(p){if(sheets.has(p))return;const img=new Image();img.src=`../${p}?v=20261130-select-portraits-defeat-fix`;try{await img.decode();}catch(error){throw Error(`Unable to decode sprite ${p}: ${error.message}`);}sheets.set(p,img);if(/^sprites\/baddy/.test(p)){const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const ctx=c.getContext('2d');ctx.drawImage(img,0,0);const pixels=ctx.getImageData(0,0,c.width,c.height);for(let i=0;i<pixels.data.length;i+=4)if(C.isPink(...pixels.data.slice(i,i+3)))pixels.data[i+3]=0;ctx.putImageData(pixels,0,0);sheets.set(p,c);sheets.set(`${p}:original`,img);}}
   async function loadActorSources(a=actor()) {
     const manifest=a.type==='hero'?heroManifest.heroes[a.id]:a.type==='thrower'?throwManifest:enemyManifest.enemies[a.id];
     const entries=a.type==='hero'?[...manifest.frames,...manifest.specialFrames]:Object.values(manifest.frames);
@@ -54,7 +54,7 @@
   function stepFrame(direction){state.playing=false;state.frame=(state.frame+direction+frames().length)%frames().length;elapsed=0;render();save();}
   function update(ms){if(!state.playing)return;elapsed+=ms*state.speed;const interval=1000/(state.clip==='windup'?frames().length/.95:8);let changed=false;while(elapsed>=interval){elapsed-=interval;changed=true;if(state.frame<frames().length-1)state.frame++;else if(state.sequence){const names=Object.keys(clips());state.clip=names[(names.indexOf(state.clip)+1)%names.length];state.frame=0;$('clip').value=state.clip;void loadPath(path()).then(rebuild);}else if(state.loop)state.frame=0;else {state.playing=false;elapsed=0;break;}}if(changed){render();save();}}
   try {
-    [heroManifest,enemyManifest,throwManifest]=await Promise.all(['../sprites/runtime/hero-frames.json','../sprites/runtime/enemy-frames.json','../sprites/expansion/runtime/enemy-thrower-frames.json'].map(async url=>{const r=await fetch(`${url}?v=20261130-seven-heroes-style-match`,{cache:'no-store'});if(!r.ok)throw Error(`Missing manifest: ${url}`);return r.json();}));
+    [heroManifest,enemyManifest,throwManifest]=await Promise.all(['../sprites/runtime/hero-frames.json','../sprites/runtime/enemy-frames.json','../sprites/expansion/runtime/enemy-thrower-frames.json'].map(async url=>{const r=await fetch(`${url}?v=20261130-select-portraits-defeat-fix`,{cache:'no-store'});if(!r.ok)throw Error(`Missing manifest: ${url}`);return r.json();}));
     const paths=new Set(heroes.map(id=>`sprites/runtime/player_${id}.png`));
     await Promise.all([...paths].map(loadPath));
     // Reproduction URLs restore an exact paused frame; playback can be resumed explicitly.

@@ -241,18 +241,30 @@ try {
           Object.assign(targetFrame,{sheetSource:sourceFrame.sheetSource,source:sourceFrame.source,anchorX:sourceFrame.anchorX,baseline:sourceFrame.baseline,separatedEffects:true});
         }
       }
+      if(!special&&hero==='donald'){
+        const sourceFrame=frames.find(frame=>frame.index===42);
+        for(const targetIndex of [43,44]){
+          const sx=(42%5)*640,sy=Math.floor(42/5)*256,tx=(targetIndex%5)*640,ty=Math.floor(targetIndex/5)*256;
+          out.clearRect(tx,ty,640,256);out.drawImage(atlas,sx*.75,sy*.75,480,192,tx,ty,640,256);
+          Object.assign(frames.find(frame=>frame.index===targetIndex),sourceFrame,{index:targetIndex,name:`defeat${targetIndex-40}`,runtime:{x:tx*.75,y:ty*.75,w:480,h:192}});
+        }
+      }
       // Runtime art is centered with ample padding; keep neighbouring panel-edge pixels out of every crop.
       for(const frame of frames){const x=(frame.index%5)*640,y=Math.floor(frame.index/5)*256;out.clearRect(x,y,640,6);out.clearRect(x,y+250,640,6);out.clearRect(x,y,6,256);out.clearRect(x+634,y,6,256);}
-      const portrait=document.createElement('canvas');portrait.width=192;portrait.height=192;
-      const idleHead=frames.find(frame=>frame.index===25)?.runtime;
-      if(idleHead)portrait.getContext('2d').drawImage(atlas,idleHead.x+176,idleHead.y,128,128,0,0,192,192);
-      return {png:atlas.toDataURL().split(',')[1],portrait:portrait.toDataURL().split(',')[1],frames};
+      return {png:atlas.toDataURL().split(',')[1],frames};
   };
   for (const [hero, rows] of Object.entries(cuts)) {
     const result = await page.evaluate(pack,{hero,rows});
     const special = await page.evaluate(pack,{hero,rows:[],special:true});
+    const portrait=await page.evaluate(async hero=>{
+      const source=new Image();source.src=`output/imagegen/hero-portraits-front/${hero}.png`;await source.decode();
+      const size=512,scale=Math.min(size/source.naturalWidth,size/source.naturalHeight),width=source.naturalWidth*scale,height=source.naturalHeight*scale;
+      const canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;
+      canvas.getContext('2d').drawImage(source,(size-width)/2,(size-height)/2,width,height);
+      return canvas.toDataURL('image/png').split(',')[1];
+    },hero);
     await fs.writeFile(`sprites/runtime/player_${hero}.png`,Buffer.from(result.png,'base64'));
-    await fs.writeFile(`sprites/runtime/player_${hero}-portrait.png`,Buffer.from(result.portrait,'base64'));
+    await fs.writeFile(`sprites/runtime/player_${hero}-portrait.png`,Buffer.from(portrait,'base64'));
     await fs.writeFile(`sprites/runtime/player_${hero}-special.png`,Buffer.from(special.png,'base64'));
     manifest[hero]={source:`sprites/workbench/player_${hero}.png`,frames:result.frames,specialSource:special.frames[0].sheetSource,specialFrames:special.frames};
   }

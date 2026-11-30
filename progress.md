@@ -185,5 +185,6 @@ Original prompt: Code a 2D Beat-em-up side scroller with assumptions you can mak
 ## 2026-11-30 — Added signature alternate specials and face portraits
 
 - Added a second full-meter signature move for each of the seven heroes with distinct movement, range, damage, knockback, healing, and effect profiles. The original special remains available. Alternate specials use U/N, the dedicated touch button, or the LB+RB gamepad chord.
-- Added face closeups beside the desktop full-body previews, rebuilt all seven phone roster portraits from the matching character art, and show both special names on desktop and phone selection.
-- Browser verification is in progress.
+- Added individually illustrated, transparent, front-facing bust portraits for all seven heroes. Desktop selection displays each portrait beside its full-body card preview; the phone roster uses the same artwork and lists both specials.
+- The highlighted desktop preview plays its five-frame victory/cheer clip once and then loops its idle frames until another hero is highlighted. Defeat animations advance once and hold their final frame; Donald's last two frames are now face-up to match the other heroes.
+- Browser verification covered all seven alternate specials, Rochelle's heal, dash movement, portrait loading and phone selection at 390×844, the selection cheer-to-idle frame progression, and the held defeat pose. JavaScript syntax and `git diff --check` passed with no browser errors.

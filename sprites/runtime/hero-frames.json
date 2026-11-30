@@ -7861,12 +7861,12 @@
           "name": "defeat3",
           "sheetSource": "output/imagegen/hero-actions/player_donald-expanded-style.png",
           "source": {
-            "x": 636,
-            "y": 725,
-            "w": 174,
-            "h": 113
+            "x": 434,
+            "y": 704,
+            "w": 160,
+            "h": 134
           },
-          "anchorX": 723,
+          "anchorX": 514,
           "baseline": 837,
           "runtime": {
             "x": 1440,
@@ -7881,13 +7881,13 @@
           "name": "defeat4",
           "sheetSource": "output/imagegen/hero-actions/player_donald-expanded-style.png",
           "source": {
-            "x": 849,
-            "y": 758,
-            "w": 194,
-            "h": 81
+            "x": 434,
+            "y": 704,
+            "w": 160,
+            "h": 134
           },
-          "anchorX": 946,
-          "baseline": 838,
+          "anchorX": 514,
+          "baseline": 837,
           "runtime": {
             "x": 1920,
             "y": 1536,

@@ -258,6 +258,7 @@
   const state = {
     mode: 'loading',
     selectedHero: 0,
+    selectionAnimationStartedAt: 0,
     player: null,
     partner: null,
     enemies: [],
@@ -323,7 +324,7 @@
         resolve(surface);
       };
       image.onerror = () => { assets.failed += 1; resolve(null); };
-      image.src = PATH + (HEROES.some(hero => hero.base === name || hero.special === name || hero.portrait === name) ? 'runtime/' : '') + name + '?v=20261130-alt-specials-face-roster';
+      image.src = PATH + (HEROES.some(hero => hero.base === name || hero.special === name || hero.portrait === name) ? 'runtime/' : '') + name + '?v=20261130-select-portraits-defeat-fix';
     });
   }
 
@@ -340,6 +341,7 @@
     await Promise.all(names.map(async ([name, keyed]) => { assets.images[name] = await loadImage(name, keyed); }));
     assets.ready = true;
     state.mode = 'select';
+    state.selectionAnimationStartedAt = state.time;
     updateStatus('Character select. Choose a hero and press Enter or tap the screen.');
   }
 
@@ -670,7 +672,7 @@
     if (inputSuspended || document.hidden || isInteractiveTarget(document.activeElement)) return;
     if (state.mode === 'select') {
       if (selectMoved) {
-        state.selectedHero = (state.selectedHero + direction + HEROES.length) % HEROES.length;
+        highlightHero(state.selectedHero + direction);
         audio.play('select');
       }
       if (pressed(0, 2, 9)) beginFromInput();
@@ -856,6 +858,7 @@
     player.action = '';
     player.combo = 0; player.comboTimer = 0;
     player.state = player.health <= 0 ? 'defeat' : 'hurt';
+    if (player.state === 'defeat') player.defeatFrameProgress = 0;
     player.vx = source.x < player.x ? 180 : -180;
     state.shake = .16;
     addImpact(player.x, player.y - 100, amount >= 14 ? 'heavy' : 'light', '#ff4f58');
@@ -870,6 +873,7 @@
   function updatePlayer(dt, player = state.player, slot = 0) {
     if (!player) return;
     player.anim += dt * (player.state === 'idle' ? 2.8 : 6);
+    if (player.state === 'defeat') player.defeatFrameProgress = Math.min(heroFrames.defeat.length - 1, (player.defeatFrameProgress || 0) + dt * 6);
     player.invuln = Math.max(0, player.invuln - dt);
     player.hurtTimer = Math.max(0, player.hurtTimer - dt);
     player.flashTimer = Math.max(0, player.flashTimer - dt);
@@ -1310,10 +1314,10 @@
     if (player.state === 'special') { frames = specialFrames; sheet = image(hero.special); }
     const alpha = player.invuln > 0 && player.hurtTimer <= 0 && Math.floor(player.invuln * 18) % 2 === 0 ? .42 : 1;
     const action = ['light', 'heavy', 'special', 'specialAlt'].includes(player.state);
-    const progress = action ? (player.actionTime / Math.max(.001, player.actionTotal)) * (frames.length - .001) : ['walk','run'].includes(animationState) ? player.gaitPhase * frames.length : player.anim;
+    const progress = animationState === 'defeat' ? (player.defeatFrameProgress || 0) : action ? (player.actionTime / Math.max(.001, player.actionTotal)) * (frames.length - .001) : ['walk','run'].includes(animationState) ? player.gaitPhase * frames.length : player.anim;
     ctx.save();
     if (player.flashTimer > 0) { ctx.filter = 'brightness(3.6) saturate(0)'; ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 18; }
-    drawAnimatedSprite(sheet, frames, progress, player.x - state.cameraX, player.y + 12 * 245 / 256, 245, player.facing, alpha, !action);
+    drawAnimatedSprite(sheet, frames, progress, player.x - state.cameraX, player.y + 12 * 245 / 256, 245, player.facing, alpha, !action && animationState !== 'defeat');
     if (player.weapon && ['light', 'heavy'].includes(player.state)) {
       const weaponImage = image(WEAPON_SHEET);
       if (weaponImage) {
@@ -1643,6 +1647,13 @@
     return { cardW, gap, startX: (W - total) / 2, compact };
   }
 
+  function highlightHero(index) {
+    const next = (index + HEROES.length) % HEROES.length;
+    if (next === state.selectedHero) return;
+    state.selectedHero = next;
+    state.selectionAnimationStartedAt = state.time;
+  }
+
   function drawSelect() {
     drawBackground();
     ctx.fillStyle = 'rgba(8,4,24,.83)'; ctx.fillRect(0, 0, W, H);
@@ -1657,7 +1668,15 @@
       const cardTop = compact ? 220 : 215;
       drawPanel(x, cardTop, cardW, 306, selected ? hero.color : '#53536f', selected ? 'rgba(36,12,50,.95)' : 'rgba(12,10,28,.88)');
       if (selected) { ctx.strokeStyle = hero.color; ctx.lineWidth = 2; ctx.strokeRect(x - 4, cardTop - 6, cardW + 8, 318); }
-      drawSprite(image(hero.base), heroFrames.idle[0], x + cardW / 2, 452, compact ? 192 : 225, 1, 1);
+      const previewX = x + cardW / 2, previewHeight = compact ? 192 : 225;
+      if (selected) {
+        const elapsed = Math.max(0, state.time - state.selectionAnimationStartedAt), celebrationDuration = .8;
+        if (elapsed < celebrationDuration) {
+          drawAnimatedSprite(image(hero.base), heroFrames.victory, elapsed * heroFrames.victory.length / celebrationDuration, previewX, 452, previewHeight, 1, 1, false);
+        } else {
+          drawAnimatedSprite(image(hero.base), heroFrames.idle, (elapsed - celebrationDuration) * 2.8, previewX, 452, previewHeight, 1, 1, true);
+        }
+      } else drawSprite(image(hero.base), heroFrames.idle[0], previewX, 452, previewHeight, 1, 1);
       const face = image(hero.portrait);
       if (face) {
         const portraitSize = compact ? 46 : 54, portraitX = x + cardW - portraitSize - 9, portraitY = cardTop + 9;
@@ -1756,7 +1775,7 @@
       return;
     }
     if (state.mode === 'select' && (key === 'ArrowLeft' || key === 'a' || key === 'ArrowRight' || key === 'd')) {
-      state.selectedHero = (state.selectedHero + (key === 'ArrowLeft' || key === 'a' ? HEROES.length - 1 : 1)) % HEROES.length;
+      highlightHero(state.selectedHero + (key === 'ArrowLeft' || key === 'a' ? -1 : 1));
       audio.play('select'); return;
     }
     if (state.mode === 'select' && (key === 'Enter' || key === ' ')) { beginRun(); return; }
@@ -1817,7 +1836,7 @@
         const { cardW, gap, startX } = heroCardLayout();
         if (x >= startX && x <= startX + HEROES.length * cardW + (HEROES.length - 1) * gap && event.clientY - rect.top > rect.height * .28) {
           const index = clamp(Math.floor((x - startX) / (cardW + gap)), 0, HEROES.length - 1);
-          state.selectedHero = index; beginRun();
+          highlightHero(index); beginRun();
         }
       } else beginFromInput();
     }
@@ -1842,14 +1861,14 @@
     const button = document.createElement('button');
     button.type = 'button'; button.dataset.hero = index;
     const picture = document.createElement('img');
-    picture.src = `${PATH}runtime/player_${hero.name.toLowerCase()}-portrait.png?v=20261130-alt-specials-face-roster`; picture.alt = '';
+    picture.src = `${PATH}runtime/player_${hero.name.toLowerCase()}-portrait.png?v=20261130-select-portraits-defeat-fix`; picture.alt = '';
     const details = document.createElement('span');
     const name = document.createElement('strong'); name.textContent = hero.name;
     const role = document.createElement('span'); role.textContent = hero.role;
     const special = document.createElement('small'); special.textContent = hero.specialName;
     const altSpecial = document.createElement('small'); altSpecial.textContent = hero.altSpecial.name;
     details.append(name, role, special, altSpecial); button.append(picture, details);
-    button.addEventListener('click', () => { state.selectedHero = index; beginRun(); canvas.focus({ preventScroll: true }); });
+    button.addEventListener('click', () => { highlightHero(index); beginRun(); canvas.focus({ preventScroll: true }); });
     portraitRoster.append(button);
   });
   document.getElementById('portrait-pause').addEventListener('click', () => { setPaused(true); canvas.focus({ preventScroll: true }); });
@@ -1893,7 +1912,7 @@
       mode: state.mode,
       view: { portrait, width: W, height: H },
       selectedHero: HEROES[state.selectedHero]?.name || null,
-      player: player ? { x: Math.round(player.x), y: Math.round(player.y), health: Math.round(player.health), meter: Math.round(player.meter), state: player.state, gait: player.gait, gaitPhase: Number(player.gaitPhase.toFixed(3)), action: player.action || null, combo: player.combo, weapon: player.weapon ? { id: player.weapon.id, name: player.weapon.name, durability: player.weapon.durability } : null, dodgeCooldown: Number(player.dodgeCooldown.toFixed(2)) } : null,
+      player: player ? { x: Math.round(player.x), y: Math.round(player.y), health: Math.round(player.health), meter: Math.round(player.meter), state: player.state, defeatFrame: player.state === 'defeat' ? Math.floor(player.defeatFrameProgress || 0) : null, gait: player.gait, gaitPhase: Number(player.gaitPhase.toFixed(3)), action: player.action || null, combo: player.combo, weapon: player.weapon ? { id: player.weapon.id, name: player.weapon.name, durability: player.weapon.durability } : null, dodgeCooldown: Number(player.dodgeCooldown.toFixed(2)) } : null,
       partner: state.partner ? { hero: state.partner.hero?.name || HEROES[state.partner.heroIndex]?.name, x: Math.round(state.partner.x), y: Math.round(state.partner.y), health: Math.round(state.partner.health), meter: Math.round(state.partner.meter), state: state.partner.state, gait: state.partner.gait, gaitPhase: Number((state.partner.gaitPhase || 0).toFixed(3)), action: state.partner.action || null } : null,
       online: { role: online.role, connected: Boolean(online.connection?.open) },
       enemies: activeEnemies().map((enemy) => ({ id: enemy.id, x: Math.round(enemy.x), y: Math.round(enemy.y), health: Math.round(enemy.health), type: enemy.type, armored: enemy.type === 'tank', boss: enemy.boss, bossName: enemy.boss ? LEVELS[enemy.bossLevel].boss : null, state: enemy.state, tell: enemy.state === 'windup' ? { label: attackFor(enemy).label, target: enemy.target, remaining: Number(Math.max(0, attackFor(enemy).windup - enemy.actionTime).toFixed(2)) } : null })),
