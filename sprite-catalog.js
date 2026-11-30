@@ -7,7 +7,7 @@ window.RoughSprites = (() => {
     hurt: [33, 34, 35, 36, 37].map(throwerFrame), defeat: [38, 39, 40, 41, 42].map(throwerFrame),
     bottle: [43, 44, 45, 46, 47].map(throwerFrame),
   };
-  const heroFrame = (i) => ({ x: (i % 5) * 640, y: Math.floor(i / 5) * 256, w: 640, h: 256 });
+  const heroFrame = (i) => ({ x: (i % 5) * 480, y: Math.floor(i / 5) * 192, w: 480, h: 192 });
   const heroFrames = {
     idle: [25, 26, 27, 28, 29, 28, 27, 26].map(heroFrame),
     walk: [12, 52, 51, 13, 53, 50, 14, 54].map(heroFrame),

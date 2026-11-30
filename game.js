@@ -58,10 +58,12 @@
 
   const HEROES = [
     { name: 'KYLE', role: 'ALL-ROUNDER', specialName: 'SONIC BREAK', color: '#62e8ff', base: 'player_kyle.png', special: 'player_kyle-special.png', speed: 260, maxHealth: 100, meterStart: 35, damage: 1, dodge: 175 },
-    { name: 'ERIC', role: 'HEAVY HITTER', specialName: 'IRON RUSH', color: '#ffc857', base: 'player_eric.png', special: 'player_eric-special.png', speed: 220, maxHealth: 125, meterStart: 25, damage: 1.18, dodge: 145 },
+    { name: 'ERIC', role: 'CASH CRASHER', specialName: 'IRON RUSH', color: '#ffc857', base: 'player_eric.png', special: 'player_eric-special.png', speed: 220, maxHealth: 125, meterStart: 25, damage: 1.18, dodge: 145 },
     { name: 'KRISTEN', role: 'COMBO RUNNER', specialName: 'NEON STORM', color: '#ff7ccf', base: 'player_kristen.png', special: 'player_kristen-special.png', speed: 305, maxHealth: 85, meterStart: 45, damage: .92, dodge: 220 },
     { name: 'ROCHELLE', role: 'STREET GUARDIAN', specialName: 'GREEN LIGHT', color: '#9dff75', base: 'player_rochelle.png', special: 'player_rochelle-special.png', speed: 245, maxHealth: 110, meterStart: 30, damage: 1.06, dodge: 185 },
     { name: 'VICKIE', role: 'SPECIALIST', specialName: 'PURPLE HAZE', color: '#bf9aff', base: 'player_vickie.png', special: 'player_vickie-special.png', speed: 240, maxHealth: 95, meterStart: 60, damage: 1.02, dodge: 195 },
+    { name: 'DONALD', role: 'WORKING CLASS', specialName: 'OVERALL ASSAULT', color: '#9bc7df', base: 'player_donald.png', special: 'player_donald-special.png', speed: 225, maxHealth: 120, meterStart: 30, damage: 1.12, dodge: 150 },
+    { name: 'JONAH', role: 'HEAVY HITTER', specialName: 'HOODIE HURRICANE', color: '#61d99b', base: 'player_jonah.png', special: 'player_jonah-special.png', speed: 215, maxHealth: 130, meterStart: 25, damage: 1.2, dodge: 140 },
   ];
   const ENEMY_FILES = Array.from({ length: 10 }, (_, i) => `runtime/enemy_baddy${i + 1}.png`);
   const PATH = 'sprites/';
@@ -321,7 +323,7 @@
         resolve(surface);
       };
       image.onerror = () => { assets.failed += 1; resolve(null); };
-      image.src = PATH + (HEROES.some(hero => hero.base === name || hero.special === name) ? 'runtime/' : '') + name + '?v=20261130-hero-sprite-boundaries';
+      image.src = PATH + (HEROES.some(hero => hero.base === name || hero.special === name) ? 'runtime/' : '') + name + '?v=20261130-seven-heroes-style-match';
     });
   }
 
@@ -1569,6 +1571,14 @@
     ctx.restore();
   }
 
+  function heroCardLayout() {
+    const compact = HEROES.length > 5;
+    const cardW = compact ? 158 : 206;
+    const gap = compact ? 14 : 18;
+    const total = HEROES.length * cardW + (HEROES.length - 1) * gap;
+    return { cardW, gap, startX: (W - total) / 2, compact };
+  }
+
   function drawSelect() {
     drawBackground();
     ctx.fillStyle = 'rgba(8,4,24,.83)'; ctx.fillRect(0, 0, W, H);
@@ -1576,16 +1586,17 @@
     drawText('ROADS OF ROUGH', W / 2, 74, 54, '#ff62dc', 'center', '900 54px Impact');
     drawText('A CITY STREET BRAWL', W / 2, 116, 17, '#ffe45d', 'center');
     drawText('CHOOSE YOUR ROUGH ONE', W / 2, 168, 20, '#e9e6f8', 'center');
-    const cardW = 206; const startX = 110;
+    const { cardW, gap, startX, compact } = heroCardLayout();
     HEROES.forEach((hero, index) => {
-      const x = startX + index * 224;
+      const x = startX + index * (cardW + gap);
       const selected = index === state.selectedHero;
-      drawPanel(x, 215, cardW, 306, selected ? hero.color : '#53536f', selected ? 'rgba(36,12,50,.95)' : 'rgba(12,10,28,.88)');
-      if (selected) { ctx.strokeStyle = hero.color; ctx.lineWidth = 2; ctx.strokeRect(x - 6, 209, cardW + 12, 318); }
-      drawSprite(image(hero.base), heroFrames.idle[0], x + cardW / 2, 452, 225, 1, 1);
-      drawText(hero.name, x + cardW / 2, 465, 18, selected ? hero.color : '#f7edf9', 'center');
-      drawText(hero.role, x + cardW / 2, 486, 11, selected ? '#ffe45d' : '#aaa4c0', 'center');
-      drawText(hero.specialName, x + cardW / 2, 506, 10, selected ? '#f7edf9' : '#8d87a6', 'center');
+      const cardTop = compact ? 220 : 215;
+      drawPanel(x, cardTop, cardW, 306, selected ? hero.color : '#53536f', selected ? 'rgba(36,12,50,.95)' : 'rgba(12,10,28,.88)');
+      if (selected) { ctx.strokeStyle = hero.color; ctx.lineWidth = 2; ctx.strokeRect(x - 4, cardTop - 6, cardW + 8, 318); }
+      drawSprite(image(hero.base), heroFrames.idle[0], x + cardW / 2, 452, compact ? 192 : 225, 1, 1);
+      drawText(hero.name, x + cardW / 2, 465, compact ? 15 : 18, selected ? hero.color : '#f7edf9', 'center');
+      drawText(hero.role, x + cardW / 2, 486, compact ? 9 : 11, selected ? '#ffe45d' : '#aaa4c0', 'center');
+      drawText(hero.specialName, x + cardW / 2, 506, compact ? 8 : 10, selected ? '#f7edf9' : '#8d87a6', 'center');
     });
     drawText('CHOOSE YOUR ROUGH ONE', W / 2, 545, 14, '#a8a2bf', 'center');
     drawText('← → / A D TO CHOOSE    ENTER / SPACE TO START', W / 2, 594, 17, '#fff', 'center');
@@ -1728,8 +1739,9 @@
       if (state.mode === 'select') {
         const rect = canvas.getBoundingClientRect();
         const x = (event.clientX - rect.left) * W / rect.width;
-        if (x > 100 && x < 1230 && event.clientY - rect.top > rect.height * .28) {
-          const index = clamp(Math.floor((x - 110) / 224), 0, HEROES.length - 1);
+        const { cardW, gap, startX } = heroCardLayout();
+        if (x >= startX && x <= startX + HEROES.length * cardW + (HEROES.length - 1) * gap && event.clientY - rect.top > rect.height * .28) {
+          const index = clamp(Math.floor((x - startX) / (cardW + gap)), 0, HEROES.length - 1);
           state.selectedHero = index; beginRun();
         }
       } else beginFromInput();
@@ -1755,7 +1767,7 @@
     const button = document.createElement('button');
     button.type = 'button'; button.dataset.hero = index;
     const picture = document.createElement('img');
-    picture.src = `${PATH}runtime/player_${hero.name.toLowerCase()}-portrait.png?v=20261126-detailed-portraits`; picture.alt = '';
+    picture.src = `${PATH}runtime/player_${hero.name.toLowerCase()}-portrait.png?v=20261130-seven-heroes`; picture.alt = '';
     const details = document.createElement('span');
     const name = document.createElement('strong'); name.textContent = hero.name;
     const role = document.createElement('span'); role.textContent = hero.role;

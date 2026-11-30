@@ -7,6 +7,8 @@ const cuts = {
   kristen: [[18,244,[18,196,386,662,946,1222,1514]],[256,481,[18,242,507,757,1003,1266,1514]],[494,722,[18,201,375,546,778,979,1153,1340,1514]],[735,972,[18,261,547,853,1088,1350]]],
   rochelle: [[18,246,[20,208,394,675,952,1240,1512]],[262,484,[20,253,517,777,1013,1268,1512]],[502,722,[20,208,374,560,777,989,1165,1343,1512]],[739,973,[20,259,552,868,1065,1344]]],
   vickie: [[18,247,[20,216,398,678,953,1234,1514]],[262,491,[20,258,520,778,1013,1268,1514]],[507,732,[20,204,375,556,771,977,1150,1340,1514]],[747,975,[20,259,546,853,1077,1344]]],
+  donald: [[0,280,[0,307,614,922,1229,1536]],[280,560,[0,307,614,922,1229,1536]],[560,840,[0,307,614,922,1229,1536]],[840,1120,[0,307,614,922,1229,1536]],[1120,1400,[0,307,614,922,1229,1536]]],
+  jonah: [[0,280,[0,307,614,922,1229,1536]],[280,560,[0,307,614,922,1229,1536]],[560,840,[0,307,614,922,1229,1536]],[840,1120,[0,307,614,922,1229,1536]],[1120,1400,[0,307,614,922,1229,1536]]],
 };
 const browser = await chromium.launch({ headless:true });
 try {
@@ -14,7 +16,8 @@ try {
   await fs.mkdir('sprites/runtime', {recursive:true});
   const manifest = {};
   const pack = async ({hero,rows,special=false}) => {
-      const sourcePath=`sprites/workbench/player_${hero}${special ? "-special" : ""}.png`;
+      const hasSeparateSpecial=['kyle','eric','kristen','rochelle','vickie'].includes(hero);
+      const sourcePath=`sprites/workbench/player_${hero}${special&&hasSeparateSpecial ? "-special" : ""}.png`;
       const source = new Image();source.src=sourcePath;await source.decode();
       const c=document.createElement('canvas');c.width=source.width;c.height=source.height;
       const ctx=c.getContext('2d');ctx.drawImage(source,0,0);const pixels=ctx.getImageData(0,0,c.width,c.height),d=pixels.data;
@@ -30,7 +33,9 @@ try {
         }
       };
       ctx.putImageData(pixels,0,0);
-      const atlas=document.createElement('canvas');atlas.width=3200;atlas.height=special?512:3328;const out=atlas.getContext('2d');const frames=[];let index=0;
+      // A 3/4-scale sheet retains source detail at the game's rendered size
+      // while keeping the seven-character roster within browser texture memory.
+      const atlas=document.createElement('canvas');atlas.width=2400;atlas.height=special?384:2496;const out=atlas.getContext('2d');out.scale(.75,.75);const frames=[];let index=0;
       for(const [rowTop,bottom,xs] of (special?[]:rows)) for(let cell=0;cell<xs.length-1;cell++){
         const top=!special&&index===17?rowTop-16:rowTop;
         const left=xs[cell]+2,right=xs[cell+1]-2,w=right-left,h=bottom-top;
@@ -64,7 +69,30 @@ try {
         const anchor=index===22?(left+right)/2:(Math.min(...feet.map(p=>p[0]))+Math.max(...feet.map(p=>p[0])))/2;
         const rx=(index%5)*640,ry=Math.floor(index/5)*256;
         out.save();out.beginPath();out.rect(rx,ry,640,256);out.clip();out.drawImage(c,left,top,w,h,rx+320+left-anchor,ry+244+top-baseline,w,h);out.restore();
-        frames.push({index,name:(special?['special-ready','special-windup','special-release']:['idle0','idle1','punch0','punch1','punch2','punch3','ready0','kick0','ready1','kick1','kick2','kick3','walk0','walk1','walk2','run0','run1','jump','crouch','guard','hurt','launched','defeat','victory0','victory1'])[index],sheetSource:sourcePath,source:{x:left,y:top,w,h},anchorX:anchor,baseline,runtime:{x:rx,y:ry,w:640,h:256}});index++;
+        frames.push({index,name:(special?['special-ready','special-windup','special-release']:['idle0','idle1','punch0','punch1','punch2','punch3','ready0','kick0','ready1','kick1','kick2','kick3','walk0','walk1','walk2','run0','run1','jump','crouch','guard','hurt','launched','defeat','victory0','victory1'])[index],sheetSource:sourcePath,source:{x:left,y:top,w,h},anchorX:anchor,baseline,runtime:{x:rx*.75,y:ry*.75,w:480,h:192}});index++;
+      }
+      if(!special&&['kyle','eric','kristen','rochelle','vickie'].includes(hero)){
+        const kickPath=`output/imagegen/hero-actions/player_${hero}-kicks.png`,kicks=new Image();kicks.src=kickPath;await kicks.decode();
+        const targets=[6,7,9,10,11];
+        for(let pose=0;pose<5;pose++){
+          const sx=Math.round(pose*kicks.width/5),ex=Math.round((pose+1)*kicks.width/5),sw=ex-sx,sh=kicks.height,scratch=document.createElement('canvas');scratch.width=sw;scratch.height=sh;
+          const sctx=scratch.getContext('2d',{willReadFrequently:true});sctx.drawImage(kicks,sx,0,sw,sh,0,0,sw,sh);const img=sctx.getImageData(0,0,sw,sh),px=img.data;
+          for(let i=0;i<px.length;i+=4)if(px[i+3]<96)px[i+3]=0;
+          // Kyle's generator returned a checkerboard matte. Flood only neutral
+          // bright pixels connected to the cell boundary, preserving shoe whites.
+          if(hero==='kyle'){
+            const seen=new Uint8Array(sw*sh),queue=[];const background=(x,y)=>{const at=(y*sw+x)*4,r=px[at],g=px[at+1],b=px[at+2];return px[at+3]>=96&&Math.max(r,g,b)-Math.min(r,g,b)<10&&(r+g+b)/3>178;};
+            for(let x=0;x<sw;x++){if(background(x,0))queue.push(x);if(background(x,sh-1))queue.push((sh-1)*sw+x);}for(let y=0;y<sh;y++){if(background(0,y))queue.push(y*sw);if(background(sw-1,y))queue.push(y*sw+sw-1);}
+            for(let head=0;head<queue.length;head++){const at=queue[head];if(seen[at])continue;seen[at]=1;px[at*4+3]=0;const x=at%sw,y=Math.floor(at/sw);for(const [nx,ny]of[[x-1,y],[x+1,y],[x,y-1],[x,y+1]])if(nx>=0&&nx<sw&&ny>=0&&ny<sh&&!seen[ny*sw+nx]&&background(nx,ny))queue.push(ny*sw+nx);}
+          }
+          sctx.putImageData(img,0,0);const seen=new Uint8Array(sw*sh),parts=[];
+          for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){const start=y*sw+x;if(seen[start]||px[start*4+3]<32)continue;const stack=[start];seen[start]=1;let left=x,right=x,top=y,bottom=y;for(let head=0;head<stack.length;head++){const at=stack[head],cx=at%sw,cy=Math.floor(at/sw);left=Math.min(left,cx);right=Math.max(right,cx);top=Math.min(top,cy);bottom=Math.max(bottom,cy);for(let oy=-1;oy<=1;oy++)for(let ox=-1;ox<=1;ox++){if(!ox&&!oy)continue;const nx=cx+ox,ny=cy+oy;if(nx<0||nx>=sw||ny<0||ny>=sh)continue;const next=ny*sw+nx;if(!seen[next]&&px[next*4+3]>=32){seen[next]=1;stack.push(next);}}}parts.push({pixels:stack,count:stack.length,left,right,top,bottom});}
+          if(!parts.length)throw Error(`Empty generated kick pose for ${hero} #${pose}`);const body=parts.reduce((best,part)=>part.count>best.count?part:best,parts[0]);for(const part of parts)if(part!==body)for(const at of part.pixels)px[at*4+3]=0;
+          sctx.putImageData(img,0,0);const bw=body.right-body.left+1,bh=body.bottom-body.top+1,footY=Math.max(body.top,body.bottom-20);let footL=sw,footR=-1;
+          for(let y=footY;y<=body.bottom;y++)for(let x=body.left;x<=body.right;x++)if(px[(y*sw+x)*4+3]>=32){footL=Math.min(footL,x);footR=Math.max(footR,x);}const anchor=footR>=footL?(footL+footR)/2:(body.left+body.right)/2;
+          const target=targets[pose],rx=(target%5)*640,ry=Math.floor(target/5)*256,scale=Math.min(520/bw,220/bh),dw=bw*scale,dh=bh*scale;out.clearRect(rx,ry,640,256);out.imageSmoothingEnabled=false;out.save();out.beginPath();out.rect(rx,ry,640,256);out.clip();out.drawImage(scratch,body.left,body.top,bw,bh,rx+320-anchor*scale,ry+244-dh,dw,dh);out.restore();
+          const replacement={index:target,name:['kick0','kick1','kick2','kick3','kick4'][pose],sheetSource:kickPath,source:{x:sx+body.left,y:body.top,w:bw,h:bh},anchorX:sx+anchor,baseline:body.bottom,runtime:{x:rx*.75,y:ry*.75,w:480,h:192},separatedEffects:true};const old=frames.findIndex(frame=>frame.index===target);if(old>=0)frames[old]=replacement;else frames.push(replacement);
+        }
       }
       if(!special){
         const additionsPath=`sprites/workbench/player_${hero}-walk-additions.png`;
@@ -79,7 +107,7 @@ try {
           const cw=maxX-minX+1,ch=maxY-minY+1,crop=document.createElement('canvas');crop.width=cw;crop.height=ch;const cctx=crop.getContext('2d');cctx.drawImage(scratch,minX,minY,cw,ch,0,0,cw,ch);
           const targetIndex=50+pose,rx=(targetIndex%5)*640,ry=Math.floor(targetIndex/5)*256,scale=Math.min(360/cw,220/ch),dw=cw*scale,dh=ch*scale;
           out.imageSmoothingEnabled=false;out.save();out.beginPath();out.rect(rx,ry,640,256);out.clip();out.drawImage(crop,0,0,cw,ch,rx+(640-dw)/2,ry+244-dh,dw,dh);out.restore();
-          frames.push({index:targetIndex,name:`walk${pose+3}`,sheetSource:additionsPath,source:{x:sx+minX,y:minY,w:cw,h:ch},anchorX:cw/2,baseline:ch,runtime:{x:rx,y:ry,w:640,h:256}});
+          frames.push({index:targetIndex,name:`walk${pose+3}`,sheetSource:additionsPath,source:{x:sx+minX,y:minY,w:cw,h:ch},anchorX:cw/2,baseline:ch,runtime:{x:rx*.75,y:ry*.75,w:480,h:192}});
         }
         const gaitPath=`sprites/workbench/player_${hero}-gait-cycles.png`;
         const gait=new Image();gait.src=gaitPath;await gait.decode();
@@ -118,11 +146,12 @@ try {
           const target=pose.targetIndex,rx=(target%5)*640,ry=Math.floor(target/5)*256,scale=Math.min(520/cw,210/ch),dw=cw*scale,dh=ch*scale;
           out.imageSmoothingEnabled=false;out.save();out.beginPath();out.rect(rx,ry,640,256);out.clip();
           out.drawImage(cell,left,top,cw,ch,rx+320+(left-anchor)*scale,ry+244-dh,dw,dh);out.restore();
-          frames.push({index:target,name:pose.name,sheetSource:gaitPath,source:{x:sx+left,y:sy+top,w:cw,h:ch},anchorX:sx+anchor,baseline:sy+bottom,runtime:{x:rx,y:ry,w:640,h:256},gaitCell:pose.sourceIndex});
+          frames.push({index:target,name:pose.name,sheetSource:gaitPath,source:{x:sx+left,y:sy+top,w:cw,h:ch},anchorX:sx+anchor,baseline:sy+bottom,runtime:{x:rx*.75,y:ry*.75,w:480,h:192},gaitCell:pose.sourceIndex});
         }
       }
-      const expandedPath=`sprites/workbench/player_${hero}-expanded-poses-transparent.png`;
+      const expandedPath=`output/imagegen/hero-actions/player_${hero}-expanded-style.png`;
       const expanded=new Image();expanded.src=expandedPath;await expanded.decode();
+      const maskSource=new Image();maskSource.src=`sprites/workbench/player_${hero}-expanded-poses-transparent.png`;await maskSource.decode();
       const expandedRows=special?[5]:[0,1,2,3,4];
       for(const row of expandedRows)for(let col=0;col<5;col++){
         const sw=expanded.width/5,sh=expanded.height/6,sourceCol=special&&col===3?2:col,sx=sourceCol*sw,sy=row*sh;
@@ -136,6 +165,27 @@ try {
         const sctx=scratch.getContext('2d',{willReadFrequently:true});sctx.drawImage(expanded,left,top,cw,ch,0,0,cw,ch);
         const pixels=sctx.getImageData(0,0,cw,ch),px=pixels.data,seen=new Uint8Array(cw*ch),components=[];
         const core={left:sx-left,top:sy-top,right:sx-left+sw,bottom:sy-top+sh};
+        // The generated style sheets retain faint colored matte noise around
+        // silhouettes. Use the original pose alpha as a gently expanded matte
+        // so only the intended fighter can enter this cell's padded crop.
+        const matte=document.createElement('canvas');matte.width=cw;matte.height=ch;
+        const mctx=matte.getContext('2d',{willReadFrequently:true});mctx.drawImage(maskSource,left,top,cw,ch,0,0,cw,ch);
+        const mattePixels=mctx.getImageData(0,0,cw,ch),md=mattePixels.data;
+        for(let i=0;i<md.length;i+=4){const a=md[i+3]>=96?255:0;md[i]=md[i+1]=md[i+2]=255;md[i+3]=a;}
+        mctx.putImageData(mattePixels,0,0);
+        const expandedMatte=document.createElement('canvas');expandedMatte.width=cw;expandedMatte.height=ch;
+        const emctx=expandedMatte.getContext('2d');emctx.filter='blur(9px)';emctx.drawImage(matte,0,0);
+        const dilation=emctx.getImageData(0,0,cw,ch).data;
+        const originalMask=mctx.getImageData(0,0,cw,ch).data;
+        for(let i=0;i<px.length;i+=4){
+          if(px[i+3]<32)continue;
+          px[i+3]=Math.round(px[i+3]*dilation[i+3]/255);if(px[i+3]<32)continue;
+          const r=px[i],g=px[i+1],b=px[i+2],outside=originalMask[i+3]===0;
+          const redFringe=r>170&&g<105&&b<110;
+          const neonFringe=g>205&&r<120&&b>120;
+          if(redFringe||neonFringe)px[i+3]=0;
+        }
+        sctx.putImageData(pixels,0,0);
         for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){
           const start=y*cw+x;if(seen[start]||px[start*4+3]<32)continue;
           const stack=[start];seen[start]=1;let minX=x,maxX=x,minY=y,maxY=y,inside=0;
@@ -178,7 +228,7 @@ try {
         out.drawImage(scratch,body.left,body.top,bodyW,bodyH,rx+(640-dw)/2,ry+244-dh,dw,dh);out.restore();
         const names=special?['special0','special1','special2','special3','special4']:
           ['idle0','idle1','idle2','idle3','idle4','punch0','punch1','punch2','punch3','punch4','hurt0','hurt1','hurt2','hurt3','hurt4','defeat0','defeat1','defeat2','defeat3','defeat4','victory0','victory1','victory2','victory3','victory4'];
-        frames.push({index:targetIndex,name:special?names[col]:names[(row*5)+col],sheetSource:expandedPath,source:{x:left+body.left,y:top+body.top,w:bodyW,h:bodyH},anchorX:left+body.left+bodyW/2,baseline:top+body.bottom,runtime:{x:rx,y:ry,w:640,h:256},separatedEffects:true});
+        frames.push({index:targetIndex,name:special?names[col]:names[(row*5)+col],sheetSource:expandedPath,source:{x:left+body.left,y:top+body.top,w:bodyW,h:bodyH},anchorX:left+body.left+bodyW/2,baseline:top+body.bottom,runtime:{x:rx*.75,y:ry*.75,w:480,h:192},separatedEffects:true});
       }
       if(!special){
         // The legacy atlas has four duplicate punch poses with baked sparks.
@@ -186,16 +236,15 @@ try {
         // trails and hit flashes are already drawn on the separate FX layer.
         for(let pose=0;pose<4;pose++){
           const sourceIndex=30+pose,targetIndex=2+pose,sx=(sourceIndex%5)*640,sy=Math.floor(sourceIndex/5)*256,tx=(targetIndex%5)*640,ty=Math.floor(targetIndex/5)*256;
-          const snapshot=document.createElement('canvas');snapshot.width=640;snapshot.height=256;
-          snapshot.getContext('2d').drawImage(atlas,sx,sy,640,256,0,0,640,256);out.clearRect(tx,ty,640,256);out.drawImage(snapshot,tx,ty);
+          out.clearRect(tx,ty,640,256);out.drawImage(atlas,sx*.75,sy*.75,480,192,tx,ty,640,256);
           const sourceFrame=frames.find(frame=>frame.index===sourceIndex),targetFrame=frames.find(frame=>frame.index===targetIndex);
           Object.assign(targetFrame,{sheetSource:sourceFrame.sheetSource,source:sourceFrame.source,anchorX:sourceFrame.anchorX,baseline:sourceFrame.baseline,separatedEffects:true});
         }
       }
       // Runtime art is centered with ample padding; keep neighbouring panel-edge pixels out of every crop.
-      for(const frame of frames){const {x,y,w,h}=frame.runtime;out.clearRect(x,y,w,4);out.clearRect(x,y+h-4,w,4);out.clearRect(x,y,4,h);out.clearRect(x+w-4,y,4,h);}
+      for(const frame of frames){const x=(frame.index%5)*640,y=Math.floor(frame.index/5)*256;out.clearRect(x,y,640,6);out.clearRect(x,y+250,640,6);out.clearRect(x,y,6,256);out.clearRect(x+634,y,6,256);}
       const portrait=document.createElement('canvas');portrait.width=192;portrait.height=192;
-      portrait.getContext('2d').drawImage(atlas,192,0,256,256,0,0,192,192);
+      portrait.getContext('2d').drawImage(atlas,144,0,192,192,0,0,192,192);
       return {png:atlas.toDataURL().split(',')[1],portrait:portrait.toDataURL().split(',')[1],frames};
   };
   for (const [hero, rows] of Object.entries(cuts)) {
@@ -206,6 +255,6 @@ try {
     await fs.writeFile(`sprites/runtime/player_${hero}-special.png`,Buffer.from(special.png,'base64'));
     manifest[hero]={source:`sprites/workbench/player_${hero}.png`,frames:result.frames,specialSource:special.frames[0].sheetSource,specialFrames:special.frames};
   }
-  await fs.writeFile('sprites/runtime/hero-frames.json',JSON.stringify({cell:{w:640,h:256,anchorX:320,baseline:244},heroes:manifest},null,2)+'\n');
-  console.log('Built 63 base poses, including eight-pose walk and run clips, and eight special poses for each of five heroes.');
+  await fs.writeFile('sprites/runtime/hero-frames.json',JSON.stringify({cell:{w:480,h:192,anchorX:240,baseline:183},heroes:manifest},null,2)+'\n');
+  console.log('Built 63 base poses, including eight-pose walk and run clips, and five special poses for each of seven heroes.');
 }finally{await browser.close();}
