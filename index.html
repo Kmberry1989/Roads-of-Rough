@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080813" />
     <title>Roads of Rough</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20261130-main-menu" />
   </head>
   <body>
     <main class="game-shell" aria-label="Roads of Rough beat-em-up">
@@ -18,15 +18,39 @@
       </header>
       <div id="game-stage" class="game-stage">
       <canvas id="game" width="1280" height="720" tabindex="0" aria-label="Roads of Rough game canvas"></canvas>
+        <button id="selection-back" class="selection-back" type="button" hidden>← MAIN MENU</button>
         <section id="portrait-overlay" class="portrait-ui portrait-overlay" aria-live="polite" hidden>
           <h2 id="portrait-overlay-title"></h2><p id="portrait-overlay-copy"></p><strong id="portrait-overlay-score"></strong>
           <button id="portrait-resume" type="button">RESUME</button><button id="portrait-restart" type="button">RESTART</button>
         </section>
       </div>
-      <a id="animation-viewer-link" href="animation-viewer.html" hidden>SPRITE ANIMATION VIEWER ↗</a>
+      <section id="main-menu" class="main-menu" aria-label="Main menu">
+        <div class="menu-skyline menu-skyline-far" aria-hidden="true"></div>
+        <div class="menu-skyline menu-skyline-near" aria-hidden="true"></div>
+        <div class="menu-neon-sweep" aria-hidden="true"></div>
+        <div id="main-menu-home" class="main-menu-view">
+          <p class="menu-kicker">A NEON CITY BEAT ’EM UP</p>
+          <h1>ROADS <span>OF</span> ROUGH</h1>
+          <p class="menu-tagline">THE CITY DOESN’T PLAY FAIR.</p>
+          <nav class="main-menu-actions" aria-label="Main menu options">
+            <button id="menu-single-player" class="menu-action menu-action-primary" type="button"><strong>SINGLE PLAYER</strong><span>Take the streets solo</span></button>
+            <button id="menu-online-coop" class="menu-action menu-action-coop" type="button"><strong>ONLINE CO-OP</strong><span>Bring a partner</span></button>
+            <button id="menu-settings-open" class="menu-action menu-action-settings" type="button"><strong>SETTINGS</strong><span>Sound and volume</span></button>
+          </nav>
+        </div>
+        <section id="main-menu-settings" class="main-menu-view menu-settings" aria-label="Settings" hidden>
+          <p class="menu-kicker">TUNE YOUR NIGHT RUN</p>
+          <h2>SETTINGS</h2>
+          <label class="menu-volume" for="menu-volume">MASTER VOLUME <input id="menu-volume" type="range" min="0" max="1" step="0.01" value="0.32"></label>
+          <button id="menu-mute" class="menu-action" type="button" aria-pressed="false">🔊 SOUND ON</button>
+          <button id="menu-settings-back" class="menu-back" type="button">← BACK TO MENU</button>
+        </section>
+        <a id="animation-viewer-link" href="animation-viewer.html">SPRITE ANIMATION VIEWER <span>↗</span></a>
+      </section>
       <section id="online-lobby" aria-label="Online co-op">
         <button id="online-toggle" type="button" aria-expanded="false">ONLINE CO-OP</button>
         <div id="online-panel" hidden>
+          <strong class="online-panel-title">ONLINE CO-OP</strong>
           <label>YOUR FIGHTER <select id="online-hero"></select></label>
           <button id="online-host" type="button">HOST A ROOM</button>
           <label>ROOM CODE <input id="online-room" autocomplete="off" spellcheck="false" placeholder="Paste your friend's code" /></label>
@@ -36,12 +60,14 @@
           <p id="online-status" role="status" aria-live="polite">Play together from two devices. Use keyboard or a PS4 controller.</p>
           <small id="gamepad-status">Controller not detected</small>
           <small class="gamepad-map">PS4: Cross / Square hit · Circle / Triangle kick · L1 or R1 special · L1 + R1 alternate special · L2 / R2 dodge · Options pause</small>
+          <button id="online-back" class="online-back" type="button">BACK TO MENU</button>
         </div>
       </section>
       <section id="portrait-select" class="portrait-ui portrait-select" hidden>
-        <h1>ROADS OF ROUGH</h1><p>Choose your fighter · tap to start</p>
+        <h1>CHOOSE YOUR FIGHTER</h1>
+        <button id="portrait-select-back" type="button">← MAIN MENU</button>
         <div id="portrait-roster"></div>
-        <p class="portrait-hint">Move between lanes to avoid bottles.<br>HIT and KICK build your special meter. Tap glowing weapons to equip them.</p>
+        <p class="portrait-hint">HIT and KICK build your special meter.<br>Tap glowing weapons to equip them.</p>
       </section>
       <div id="touch-controls" aria-label="Touch controls" hidden>
         <div class="touch-dpad">
@@ -71,6 +97,6 @@
     <script src="sprite-catalog.js?v=20261130-run-cycle-alignment"></script>
     <script src="sprites/runtime/hero-weapon-frames.js?v=20261130-gait-weapons-portraits"></script>
     <script src="vendor/peerjs-1.5.5.min.js"></script>
-    <script src="game.js?v=20261130-run-cycle-alignment"></script>
+    <script src="game.js?v=20261130-main-menu"></script>
   </body>
 </html>

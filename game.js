@@ -18,6 +18,13 @@
   const portraitHud = document.getElementById('portrait-hud');
   const portraitSelect = document.getElementById('portrait-select');
   const portraitOverlay = document.getElementById('portrait-overlay');
+  const mainMenu = document.getElementById('main-menu');
+  const mainMenuHome = document.getElementById('main-menu-home');
+  const mainMenuSettings = document.getElementById('main-menu-settings');
+  const menuVolume = document.getElementById('menu-volume');
+  const menuMute = document.getElementById('menu-mute');
+  const selectionBack = document.getElementById('selection-back');
+  let mainMenuPage = 'home';
   const animationViewerLink = document.getElementById('animation-viewer-link');
   const onlineToggle = document.getElementById('online-toggle');
   const onlinePanel = document.getElementById('online-panel');
@@ -141,6 +148,11 @@
       audioControls.classList.toggle('is-expanded', this.expanded);
       audioControls.classList.toggle('is-unavailable', !this.supported);
       audioSupport.textContent = this.supported ? (this.muted ? 'OFF' : 'READY') : 'NO AUDIO';
+      menuMute.textContent = this.muted ? '🔇 SOUND OFF' : '🔊 SOUND ON';
+      menuMute.setAttribute('aria-pressed', String(this.muted));
+      menuMute.disabled = !this.supported;
+      menuVolume.value = String(this.volume);
+      menuVolume.disabled = !this.supported;
     },
 
     collapse() {
@@ -257,7 +269,7 @@
   };
 
   const state = {
-    mode: 'loading',
+    mode: 'menu',
     selectedHero: 0,
     selectionAnimationStartedAt: 0,
     player: null,
@@ -341,9 +353,8 @@
     ];
     await Promise.all(names.map(async ([name, keyed]) => { assets.images[name] = await loadImage(name, keyed); }));
     assets.ready = true;
-    state.mode = 'select';
-    state.selectionAnimationStartedAt = state.time;
-    updateStatus('Character select. Choose a hero and press Enter or tap the screen.');
+    state.mode = 'menu';
+    updateStatus('Main menu. Choose single player, online co-op, or settings.');
   }
 
   function image(name) { return assets.images[name]; }
@@ -537,6 +548,7 @@
   function beginRun() {
     if (online.role === 'guest') return;
     clearInput();
+    document.body.classList.remove('online-menu-open');
     state.mode = 'play';
     state.player = createPlayer();
     state.partner = online.role === 'host' ? createPlayer(online.partnerHero, 1) : null;
@@ -1276,10 +1288,12 @@
   onlineToggle.addEventListener('click', () => {
     onlinePanel.hidden = !onlinePanel.hidden;
     onlineToggle.setAttribute('aria-expanded', String(!onlinePanel.hidden));
+    document.body.classList.toggle('online-menu-open', state.mode === 'menu' && !onlinePanel.hidden);
   });
   document.getElementById('online-host').addEventListener('click', () => {
     resetOnline();
     const peer = makePeer(); if (!peer) return;
+    state.selectedHero = Number(onlineHero.value) || 0;
     online.role = 'host';
     setOnlineStatus('Creating a room… keep this page open.');
     peer.on('open', id => {
@@ -1668,6 +1682,31 @@
     state.selectionAnimationStartedAt = state.time;
   }
 
+  function enterCharacterSelect() {
+    if (online.role) resetOnline();
+    onlinePanel.hidden = true;
+    onlineToggle.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('online-menu-open');
+    mainMenuPage = 'home';
+    state.player = null;
+    state.mode = 'select';
+    state.selectionAnimationStartedAt = state.time;
+    updateStatus('Character select. Choose a hero to start.');
+    syncPortraitUi();
+  }
+
+  function returnToMainMenu() {
+    if (online.role) resetOnline();
+    onlinePanel.hidden = true;
+    onlineToggle.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('online-menu-open');
+    mainMenuPage = 'home';
+    state.mode = 'menu';
+    state.player = null;
+    updateStatus('Main menu. Choose single player, online co-op, or settings.');
+    syncPortraitUi();
+  }
+
   function drawSelect() {
     drawBackground();
     ctx.fillStyle = 'rgba(8,4,24,.83)'; ctx.fillRect(0, 0, W, H);
@@ -1703,8 +1742,6 @@
       }
       drawText(hero.name, x + cardW / 2, 465, compact ? 15 : 18, selected ? hero.color : '#f7edf9', 'center');
       drawText(hero.role, x + cardW / 2, 486, compact ? 9 : 11, selected ? '#ffe45d' : '#aaa4c0', 'center');
-      drawText(hero.specialName, x + cardW / 2, 506, compact ? 8 : 10, selected ? '#f7edf9' : '#8d87a6', 'center');
-      drawText(hero.altSpecial.name, x + cardW / 2, 519, compact ? 7 : 8, selected ? hero.altSpecial.color : '#b9a9cf', 'center');
     });
     drawText('CHOOSE YOUR ROUGH ONE', W / 2, 545, 14, '#a8a2bf', 'center');
     drawText('← → / A D TO CHOOSE    ENTER / SPACE TO START', W / 2, 594, 17, '#fff', 'center');
@@ -1722,14 +1759,15 @@
   }
 
   function render() {
-    animationViewerLink.hidden = state.mode !== 'select';
+    syncMainMenuUi();
     syncPortraitUi();
     ctx.save();
     if (state.shake > 0) ctx.translate((Math.random() - .5) * 12 * state.shake / .2, (Math.random() - .5) * 8 * state.shake / .2);
     if (!assets.ready) {
       ctx.fillStyle = '#09091b'; ctx.fillRect(0, 0, W, H);
       drawText('LOADING THE STREET…', W / 2, H / 2, 26, '#ff65d8', 'center');
-    } else if (state.mode === 'select') { if (portrait) drawBackground(); else drawSelect(); }
+    } else if (state.mode === 'menu') drawBackground();
+    else if (state.mode === 'select') { if (portrait) drawBackground(); else drawSelect(); }
     else if (state.mode === 'play' || state.mode === 'paused') {
       drawStage();
       if (state.mode === 'paused' && !portrait) drawOverlay('PAUSED', 'The street waits.', '#62e8ff');
@@ -1784,6 +1822,9 @@
     if (event.repeat && ['f', 'r', 'p', 'Enter', ' '].includes(key)) return;
     if (key === 'f') { toggleFullscreen(); return; }
     if (key === 'Escape' && document.fullscreenElement) { document.exitFullscreen(); return; }
+    if (key === 'Escape' && document.body.classList.contains('online-menu-open')) { returnToMainMenu(); return; }
+    if (key === 'Escape' && state.mode === 'select') { returnToMainMenu(); return; }
+    if (key === 'Escape' && state.mode === 'menu' && mainMenuPage === 'settings') { mainMenuPage = 'home'; syncMainMenuUi(); return; }
     if (key === 'r') { restartFromInput(); return; }
     if (key === 'p' && (state.mode === 'play' || state.mode === 'paused')) {
       if (online.role === 'guest') online.connection?.send({ type: 'pause' });
@@ -1881,12 +1922,21 @@
     const details = document.createElement('span');
     const name = document.createElement('strong'); name.textContent = hero.name;
     const role = document.createElement('span'); role.textContent = hero.role;
-    const special = document.createElement('small'); special.textContent = hero.specialName;
-    const altSpecial = document.createElement('small'); altSpecial.textContent = hero.altSpecial.name;
-    details.append(name, role, special, altSpecial); button.append(picture, details);
+    details.append(name, role); button.append(picture, details);
     button.addEventListener('click', () => { highlightHero(index); beginRun(); canvas.focus({ preventScroll: true }); });
     portraitRoster.append(button);
   });
+  document.getElementById('menu-single-player').addEventListener('click', enterCharacterSelect);
+  document.getElementById('menu-online-coop').addEventListener('click', () => {
+    onlinePanel.hidden = false;
+    onlineToggle.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('online-menu-open');
+  });
+  document.getElementById('menu-settings-open').addEventListener('click', () => { mainMenuPage = 'settings'; syncMainMenuUi(); menuVolume.focus(); });
+  document.getElementById('menu-settings-back').addEventListener('click', () => { mainMenuPage = 'home'; syncMainMenuUi(); });
+  selectionBack.addEventListener('click', returnToMainMenu);
+  document.getElementById('portrait-select-back').addEventListener('click', returnToMainMenu);
+  document.getElementById('online-back').addEventListener('click', returnToMainMenu);
   document.getElementById('portrait-pause').addEventListener('click', () => { setPaused(true); canvas.focus({ preventScroll: true }); });
   document.getElementById('portrait-resume').addEventListener('click', () => { setPaused(false); canvas.focus({ preventScroll: true }); });
   document.getElementById('portrait-restart').addEventListener('click', () => { beginRun(); canvas.focus({ preventScroll: true }); });
@@ -1895,6 +1945,7 @@
   });
 
   function syncPortraitUi() {
+    syncMainMenuUi();
     const player = state.player;
     const dead = player && player.health <= 0;
     portraitSelect.hidden = !portrait || state.mode !== 'select';
@@ -1919,6 +1970,17 @@
     setText('portrait-overlay-copy', paused ? 'Tap RESUME or the street to continue.' : dead ? 'Choose RESTART for another run.' : `${LEVELS.length} districts. ${LEVELS.length} bosses. The streets are yours.`);
     setText('portrait-overlay-score', `SCORE ${String(state.score).padStart(6, '0')}`);
     portraitOverlay.style.setProperty('--overlay-accent', paused ? '#62e8ff' : dead ? '#ff727a' : '#ffd447');
+  }
+
+  function syncMainMenuUi() {
+    const active = state.mode === 'menu';
+    document.body.classList.toggle('main-menu-active', active);
+    mainMenu.hidden = !active;
+    mainMenuHome.hidden = !active || mainMenuPage !== 'home';
+    mainMenuSettings.hidden = !active || mainMenuPage !== 'settings';
+    animationViewerLink.hidden = !active;
+    selectionBack.hidden = state.mode !== 'select' || portrait;
+    if (!active) document.body.classList.remove('online-menu-open');
   }
 
   function renderGameToText() {
@@ -1977,6 +2039,18 @@
     if (audio.expanded) audio.collapse(); else audio.expand();
   });
   audioVolume.addEventListener('input', (event) => {
+    audio.volume = clamp(Number(event.target.value), 0, 1);
+    if (audio.master) audio.master.gain.setTargetAtTime(audio.volume, audio.context.currentTime, 0.015);
+    audio.save();
+    audio.syncUi();
+  });
+  menuMute.addEventListener('click', () => {
+    audio.muted = !audio.muted;
+    if (!audio.muted) audio.ensureContext();
+    audio.save();
+    audio.syncUi();
+  });
+  menuVolume.addEventListener('input', (event) => {
     audio.volume = clamp(Number(event.target.value), 0, 1);
     if (audio.master) audio.master.gain.setTargetAtTime(audio.volume, audio.context.currentTime, 0.015);
     audio.save();
