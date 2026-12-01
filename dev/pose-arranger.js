@@ -33,7 +33,7 @@
   async function loadSheet(id) {
     const path = `../sprites/runtime/player_${id}.png`;
     if (sheets.has(id)) return sheets.get(id);
-    const img = new Image(); img.src = `${path}?v=20261130-gait-weapons-portraits`;
+    const img = new Image(); img.src = `${path}?v=20261201-identical-run-poses`;
     try { await img.decode(); } catch (error) { throw new Error(`Could not load ${id}'s run sheet: ${error.message}`); }
     sheets.set(id, img); return img;
   }

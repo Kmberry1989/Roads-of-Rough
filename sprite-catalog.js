@@ -19,7 +19,7 @@ window.RoughSprites = (() => {
   // Align each full run cycle to Kyle's pose order. The phase offsets were
   // chosen by comparing lower-body silhouettes across all eight poses; rotating
   // each list preserves the original within-cycle order.
-  const runCycleOffsets = { kyle: 0, eric: 0, kristen: 1, rochelle: 0, vickie: 2, donald: 0, jonah: 0 };
+  const runCycleOffsets = { kyle: 0, eric: 0, kristen: 0, rochelle: 0, vickie: 0, donald: 0, jonah: 0 };
   const heroRunFrames = Object.fromEntries(Object.entries(runCycleOffsets).map(([id, offset]) => [
     id, [...heroFrames.run.slice(offset), ...heroFrames.run.slice(0, offset)],
   ]));

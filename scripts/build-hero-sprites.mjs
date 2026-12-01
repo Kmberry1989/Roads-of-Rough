@@ -15,7 +15,7 @@ try {
   const page = await browser.newPage(); await page.goto(process.env.GAME_URL || 'http://127.0.0.1:4173');
   await fs.mkdir('sprites/runtime', {recursive:true});
   const manifest = {};
-  const pack = async ({hero,rows,special=false}) => {
+  const pack = async ({hero,rows,special=false,runPoseSource=null}) => {
       const hasSeparateSpecial=['kyle','eric','kristen','rochelle','vickie'].includes(hero);
       const sourcePath=`sprites/workbench/player_${hero}${special&&hasSeparateSpecial ? "-special" : ""}.png`;
       const source = new Image();source.src=sourcePath;await source.decode();
@@ -111,14 +111,17 @@ try {
         }
         const gaitPath=`sprites/workbench/player_${hero}-gait-cycles.png`;
         const gait=new Image();gait.src=gaitPath;await gait.decode();
-        const gaitCells=[...['walk5','walk6','walk7'].map((name,i)=>({name,sourceIndex:[0,3,6][i],targetIndex:52+i})),...Array.from({length:8},(_,i)=>({name:`run${i}`,sourceIndex:8+i,targetIndex:55+i}))];
+        const runSheet=runPoseSource?new Image():gait;
+        if(runPoseSource){runSheet.src=runPoseSource;await runSheet.decode();}
+        const gaitCells=[...['walk5','walk6','walk7'].map((name,i)=>({name,sourceIndex:[0,3,6][i],targetIndex:52+i})),...Array.from({length:8},(_,i)=>({name:`run${i}`,sourceIndex:runPoseSource?i:8+i,targetIndex:55+i,run:true}))];
         for(const pose of gaitCells){
-          const sx=Math.round((pose.sourceIndex%4)*gait.width/4),sy=Math.round(Math.floor(pose.sourceIndex/4)*gait.height/4);
-          const ex=Math.round(((pose.sourceIndex%4)+1)*gait.width/4),ey=Math.round((Math.floor(pose.sourceIndex/4)+1)*gait.height/4);
+          const source=pose.run?runSheet:gait,sourcePath=pose.run&&runPoseSource?runPoseSource:gaitPath;
+          const sx=Math.round((pose.sourceIndex%4)*source.width/4),sy=Math.round(Math.floor(pose.sourceIndex/4)*source.height/(pose.run&&runPoseSource?2:4));
+          const ex=Math.round(((pose.sourceIndex%4)+1)*source.width/4),ey=Math.round((Math.floor(pose.sourceIndex/4)+1)*source.height/(pose.run&&runPoseSource?2:4));
           const sw=ex-sx,sh=ey-sy,cell=document.createElement('canvas');cell.width=sw;cell.height=sh;
-          const cctx=cell.getContext('2d',{willReadFrequently:true});cctx.drawImage(gait,sx,sy,sw,sh,0,0,sw,sh);
+          const cctx=cell.getContext('2d',{willReadFrequently:true});cctx.drawImage(source,sx,sy,sw,sh,0,0,sw,sh);
           const pixels=cctx.getImageData(0,0,sw,sh),px=pixels.data;
-          for(let p=0;p<px.length;p+=4)if(isPink(px[p],px[p+1],px[p+2])||px[p+3]<96)px[p+3]=0;
+          for(let p=0;p<px.length;p+=4)if((!(pose.run&&runPoseSource)&&isPink(px[p],px[p+1],px[p+2]))||px[p+3]<96)px[p+3]=0;
           cctx.putImageData(pixels,0,0);
           const seen=new Uint8Array(sw*sh),components=[];
           for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){
@@ -148,7 +151,7 @@ try {
           const target=pose.targetIndex,rx=(target%5)*640,ry=Math.floor(target/5)*256,scale=Math.min(520/cw,210/ch),dw=cw*scale,dh=ch*scale;
           out.imageSmoothingEnabled=false;out.save();out.beginPath();out.rect(rx,ry,640,256);out.clip();
           out.drawImage(cell,left,top,cw,ch,rx+320+(left-anchor)*scale,ry+244-dh,dw,dh);out.restore();
-          frames.push({index:target,name:pose.name,sheetSource:gaitPath,source:{x:sx+left,y:sy+top,w:cw,h:ch},anchorX:sx+anchor,baseline:sy+bottom,runtime:{x:rx*.75,y:ry*.75,w:480,h:192},gaitCell:pose.sourceIndex});
+          frames.push({index:target,name:pose.name,sheetSource:sourcePath,source:{x:sx+left,y:sy+top,w:cw,h:ch},anchorX:sx+anchor,baseline:sy+bottom,runtime:{x:rx*.75,y:ry*.75,w:480,h:192},gaitCell:pose.sourceIndex});
         }
       }
       const expandedPath=`output/imagegen/hero-actions/player_${hero}-expanded-style.png`;
@@ -268,7 +271,8 @@ try {
       return {png:atlas.toDataURL().split(',')[1],frames};
   };
   for (const [hero, rows] of Object.entries(cuts)) {
-    const result = await page.evaluate(pack,{hero,rows});
+    const runPoseSource=hero==='kyle'?null:`output/imagegen/generated-run-poses/player_${hero}-same-as-kyle.png`;
+    const result = await page.evaluate(pack,{hero,rows,runPoseSource});
     const special = await page.evaluate(pack,{hero,rows:[],special:true});
     const portrait=await page.evaluate(async hero=>{
       const source=new Image();source.src=`output/imagegen/hero-portraits-front/${hero}.png`;await source.decode();

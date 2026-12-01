@@ -337,7 +337,7 @@
         resolve(surface);
       };
       image.onerror = () => { assets.failed += 1; resolve(null); };
-      image.src = PATH + (HEROES.some(hero => hero.base === name || hero.special === name || hero.portrait === name || hero.weaponPoses === name) ? 'runtime/' : '') + name + '?v=20261130-gait-weapons-portraits';
+      image.src = PATH + (HEROES.some(hero => hero.base === name || hero.special === name || hero.portrait === name || hero.weaponPoses === name) ? 'runtime/' : '') + name + '?v=20261201-identical-run-poses';
     });
   }
 
@@ -1918,7 +1918,7 @@
     const button = document.createElement('button');
     button.type = 'button'; button.dataset.hero = index;
     const picture = document.createElement('img');
-    picture.src = `${PATH}runtime/player_${hero.name.toLowerCase()}-portrait.png?v=20261130-gait-weapons-portraits`; picture.alt = '';
+    picture.src = `${PATH}runtime/player_${hero.name.toLowerCase()}-portrait.png?v=20261201-identical-run-poses`; picture.alt = '';
     const details = document.createElement('span');
     const name = document.createElement('strong'); name.textContent = hero.name;
     const role = document.createElement('span'); role.textContent = hero.role;

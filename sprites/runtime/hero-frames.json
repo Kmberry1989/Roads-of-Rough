@@ -1963,162 +1963,162 @@
         {
           "index": 55,
           "name": "run0",
-          "sheetSource": "sprites/workbench/player_eric-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_eric-same-as-kyle.png",
           "source": {
-            "x": 97,
-            "y": 653,
-            "w": 139,
-            "h": 254
+            "x": 138,
+            "y": 20,
+            "w": 173,
+            "h": 402
           },
-          "anchorX": 166,
-          "baseline": 906,
+          "anchorX": 224,
+          "baseline": 421,
           "runtime": {
             "x": 0,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 8
+          "gaitCell": 0
         },
         {
           "index": 56,
           "name": "run1",
-          "sheetSource": "sprites/workbench/player_eric-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_eric-same-as-kyle.png",
           "source": {
-            "x": 397,
-            "y": 653,
-            "w": 153,
-            "h": 254
+            "x": 575,
+            "y": 20,
+            "w": 178,
+            "h": 402
           },
-          "anchorX": 473,
-          "baseline": 906,
+          "anchorX": 663.5,
+          "baseline": 421,
           "runtime": {
             "x": 480,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 9
+          "gaitCell": 1
         },
         {
           "index": 57,
           "name": "run2",
-          "sheetSource": "sprites/workbench/player_eric-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_eric-same-as-kyle.png",
           "source": {
-            "x": 696,
-            "y": 652,
-            "w": 179,
-            "h": 244
+            "x": 1010,
+            "y": 20,
+            "w": 182,
+            "h": 403
           },
-          "anchorX": 785,
-          "baseline": 895,
+          "anchorX": 1100.5,
+          "baseline": 422,
           "runtime": {
             "x": 960,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 10
+          "gaitCell": 2
         },
         {
           "index": 58,
           "name": "run3",
-          "sheetSource": "sprites/workbench/player_eric-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_eric-same-as-kyle.png",
           "source": {
-            "x": 1014,
-            "y": 653,
-            "w": 171,
-            "h": 254
+            "x": 1452,
+            "y": 21,
+            "w": 201,
+            "h": 399
           },
-          "anchorX": 1099,
-          "baseline": 906,
+          "anchorX": 1552,
+          "baseline": 419,
           "runtime": {
             "x": 1440,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 11
+          "gaitCell": 3
         },
         {
           "index": 59,
           "name": "run4",
-          "sheetSource": "sprites/workbench/player_eric-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_eric-same-as-kyle.png",
           "source": {
-            "x": 97,
-            "y": 966,
-            "w": 139,
-            "h": 259
+            "x": 87,
+            "y": 466,
+            "w": 216,
+            "h": 401
           },
-          "anchorX": 166,
-          "baseline": 1224,
+          "anchorX": 194.5,
+          "baseline": 866,
           "runtime": {
             "x": 1920,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 12
+          "gaitCell": 4
         },
         {
           "index": 60,
           "name": "run5",
-          "sheetSource": "sprites/workbench/player_eric-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_eric-same-as-kyle.png",
           "source": {
-            "x": 411,
-            "y": 966,
-            "w": 139,
-            "h": 257
+            "x": 548,
+            "y": 466,
+            "w": 200,
+            "h": 399
           },
-          "anchorX": 480,
-          "baseline": 1222,
+          "anchorX": 647.5,
+          "baseline": 864,
           "runtime": {
             "x": 0,
             "y": 2304,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 13
+          "gaitCell": 5
         },
         {
           "index": 61,
           "name": "run6",
-          "sheetSource": "sprites/workbench/player_eric-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_eric-same-as-kyle.png",
           "source": {
-            "x": 712,
-            "y": 966,
-            "w": 161,
-            "h": 254
+            "x": 943,
+            "y": 466,
+            "w": 266,
+            "h": 381
           },
-          "anchorX": 792,
-          "baseline": 1219,
+          "anchorX": 1075.5,
+          "baseline": 846,
           "runtime": {
             "x": 480,
             "y": 2304,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 14
+          "gaitCell": 6
         },
         {
           "index": 62,
           "name": "run7",
-          "sheetSource": "sprites/workbench/player_eric-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_eric-same-as-kyle.png",
           "source": {
-            "x": 1046,
-            "y": 966,
-            "w": 137,
-            "h": 260
+            "x": 1365,
+            "y": 466,
+            "w": 328,
+            "h": 395
           },
-          "anchorX": 1114,
-          "baseline": 1225,
+          "anchorX": 1528.5,
+          "baseline": 860,
           "runtime": {
             "x": 960,
             "y": 2304,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 15
+          "gaitCell": 7
         },
         {
           "index": 25,
@@ -3332,162 +3332,162 @@
         {
           "index": 55,
           "name": "run0",
-          "sheetSource": "sprites/workbench/player_kristen-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_kristen-same-as-kyle.png",
           "source": {
-            "x": 54,
-            "y": 639,
-            "w": 193,
-            "h": 274
+            "x": 145,
+            "y": 17,
+            "w": 172,
+            "h": 411
           },
-          "anchorX": 150,
-          "baseline": 912,
+          "anchorX": 230.5,
+          "baseline": 427,
           "runtime": {
             "x": 0,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 8
+          "gaitCell": 0
         },
         {
           "index": 56,
           "name": "run1",
-          "sheetSource": "sprites/workbench/player_kristen-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_kristen-same-as-kyle.png",
           "source": {
-            "x": 408,
-            "y": 639,
-            "w": 146,
-            "h": 275
+            "x": 580,
+            "y": 17,
+            "w": 181,
+            "h": 411
           },
-          "anchorX": 480.5,
-          "baseline": 913,
+          "anchorX": 670,
+          "baseline": 427,
           "runtime": {
             "x": 480,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 9
+          "gaitCell": 1
         },
         {
           "index": 57,
           "name": "run2",
-          "sheetSource": "sprites/workbench/player_kristen-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_kristen-same-as-kyle.png",
           "source": {
-            "x": 710,
-            "y": 639,
-            "w": 163,
-            "h": 267
+            "x": 1021,
+            "y": 17,
+            "w": 183,
+            "h": 407
           },
-          "anchorX": 791,
-          "baseline": 905,
+          "anchorX": 1112,
+          "baseline": 423,
           "runtime": {
             "x": 960,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 10
+          "gaitCell": 2
         },
         {
           "index": 58,
           "name": "run3",
-          "sheetSource": "sprites/workbench/player_kristen-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_kristen-same-as-kyle.png",
           "source": {
-            "x": 986,
-            "y": 639,
-            "w": 227,
-            "h": 264
+            "x": 1447,
+            "y": 17,
+            "w": 201,
+            "h": 411
           },
-          "anchorX": 1099,
-          "baseline": 902,
+          "anchorX": 1547,
+          "baseline": 427,
           "runtime": {
             "x": 1440,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 11
+          "gaitCell": 3
         },
         {
           "index": 59,
           "name": "run4",
-          "sheetSource": "sprites/workbench/player_kristen-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_kristen-same-as-kyle.png",
           "source": {
-            "x": 60,
-            "y": 952,
-            "w": 184,
-            "h": 276
+            "x": 82,
+            "y": 461,
+            "w": 242,
+            "h": 401
           },
-          "anchorX": 151.5,
-          "baseline": 1227,
+          "anchorX": 202.5,
+          "baseline": 861,
           "runtime": {
             "x": 1920,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 12
+          "gaitCell": 4
         },
         {
           "index": 60,
           "name": "run5",
-          "sheetSource": "sprites/workbench/player_kristen-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_kristen-same-as-kyle.png",
           "source": {
-            "x": 404,
-            "y": 952,
-            "w": 148,
-            "h": 277
+            "x": 541,
+            "y": 461,
+            "w": 226,
+            "h": 402
           },
-          "anchorX": 477.5,
-          "baseline": 1228,
+          "anchorX": 653.5,
+          "baseline": 862,
           "runtime": {
             "x": 0,
             "y": 2304,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 13
+          "gaitCell": 5
         },
         {
           "index": 61,
           "name": "run6",
-          "sheetSource": "sprites/workbench/player_kristen-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_kristen-same-as-kyle.png",
           "source": {
-            "x": 716,
-            "y": 952,
-            "w": 152,
-            "h": 277
+            "x": 974,
+            "y": 461,
+            "w": 236,
+            "h": 383
           },
-          "anchorX": 791.5,
-          "baseline": 1228,
+          "anchorX": 1091.5,
+          "baseline": 843,
           "runtime": {
             "x": 480,
             "y": 2304,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 14
+          "gaitCell": 6
         },
         {
           "index": 62,
           "name": "run7",
-          "sheetSource": "sprites/workbench/player_kristen-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_kristen-same-as-kyle.png",
           "source": {
-            "x": 1025,
-            "y": 952,
-            "w": 159,
-            "h": 280
+            "x": 1362,
+            "y": 461,
+            "w": 340,
+            "h": 403
           },
-          "anchorX": 1104,
-          "baseline": 1231,
+          "anchorX": 1531.5,
+          "baseline": 863,
           "runtime": {
             "x": 960,
             "y": 2304,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 15
+          "gaitCell": 7
         },
         {
           "index": 25,
@@ -4701,162 +4701,162 @@
         {
           "index": 55,
           "name": "run0",
-          "sheetSource": "sprites/workbench/player_rochelle-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_rochelle-same-as-kyle.png",
           "source": {
-            "x": 102,
-            "y": 643,
-            "w": 137,
-            "h": 270
+            "x": 123,
+            "y": 19,
+            "w": 190,
+            "h": 402
           },
-          "anchorX": 170,
-          "baseline": 912,
+          "anchorX": 217.5,
+          "baseline": 420,
           "runtime": {
             "x": 0,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 8
+          "gaitCell": 0
         },
         {
           "index": 56,
           "name": "run1",
-          "sheetSource": "sprites/workbench/player_rochelle-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_rochelle-same-as-kyle.png",
           "source": {
-            "x": 388,
-            "y": 645,
-            "w": 167,
-            "h": 262
+            "x": 569,
+            "y": 19,
+            "w": 187,
+            "h": 401
           },
-          "anchorX": 471,
-          "baseline": 906,
+          "anchorX": 662,
+          "baseline": 419,
           "runtime": {
             "x": 480,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 9
+          "gaitCell": 1
         },
         {
           "index": 57,
           "name": "run2",
-          "sheetSource": "sprites/workbench/player_rochelle-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_rochelle-same-as-kyle.png",
           "source": {
-            "x": 695,
-            "y": 643,
-            "w": 181,
-            "h": 256
+            "x": 1013,
+            "y": 20,
+            "w": 187,
+            "h": 398
           },
-          "anchorX": 785,
-          "baseline": 898,
+          "anchorX": 1106,
+          "baseline": 417,
           "runtime": {
             "x": 960,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 10
+          "gaitCell": 2
         },
         {
           "index": 58,
           "name": "run3",
-          "sheetSource": "sprites/workbench/player_rochelle-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_rochelle-same-as-kyle.png",
           "source": {
-            "x": 1008,
-            "y": 643,
-            "w": 191,
-            "h": 267
+            "x": 1444,
+            "y": 21,
+            "w": 222,
+            "h": 398
           },
-          "anchorX": 1103,
-          "baseline": 909,
+          "anchorX": 1554.5,
+          "baseline": 418,
           "runtime": {
             "x": 1440,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 11
+          "gaitCell": 3
         },
         {
           "index": 59,
           "name": "run4",
-          "sheetSource": "sprites/workbench/player_rochelle-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_rochelle-same-as-kyle.png",
           "source": {
-            "x": 80,
-            "y": 956,
-            "w": 165,
-            "h": 272
+            "x": 78,
+            "y": 468,
+            "w": 239,
+            "h": 392
           },
-          "anchorX": 162,
-          "baseline": 1227,
+          "anchorX": 197,
+          "baseline": 859,
           "runtime": {
             "x": 1920,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 12
+          "gaitCell": 4
         },
         {
           "index": 60,
           "name": "run5",
-          "sheetSource": "sprites/workbench/player_rochelle-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_rochelle-same-as-kyle.png",
           "source": {
-            "x": 410,
-            "y": 957,
-            "w": 151,
-            "h": 268
+            "x": 539,
+            "y": 468,
+            "w": 222,
+            "h": 393
           },
-          "anchorX": 485,
-          "baseline": 1224,
+          "anchorX": 649.5,
+          "baseline": 860,
           "runtime": {
             "x": 0,
             "y": 2304,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 13
+          "gaitCell": 5
         },
         {
           "index": 61,
           "name": "run6",
-          "sheetSource": "sprites/workbench/player_rochelle-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_rochelle-same-as-kyle.png",
           "source": {
-            "x": 712,
-            "y": 957,
-            "w": 163,
-            "h": 268
+            "x": 961,
+            "y": 469,
+            "w": 247,
+            "h": 369
           },
-          "anchorX": 793,
-          "baseline": 1224,
+          "anchorX": 1084,
+          "baseline": 837,
           "runtime": {
             "x": 480,
             "y": 2304,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 14
+          "gaitCell": 6
         },
         {
           "index": 62,
           "name": "run7",
-          "sheetSource": "sprites/workbench/player_rochelle-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_rochelle-same-as-kyle.png",
           "source": {
-            "x": 1036,
-            "y": 957,
-            "w": 155,
-            "h": 270
+            "x": 1360,
+            "y": 470,
+            "w": 352,
+            "h": 391
           },
-          "anchorX": 1113,
-          "baseline": 1226,
+          "anchorX": 1535.5,
+          "baseline": 860,
           "runtime": {
             "x": 960,
             "y": 2304,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 15
+          "gaitCell": 7
         },
         {
           "index": 25,
@@ -6070,162 +6070,162 @@
         {
           "index": 55,
           "name": "run0",
-          "sheetSource": "sprites/workbench/player_vickie-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_vickie-same-as-kyle.png",
           "source": {
-            "x": 71,
-            "y": 642,
-            "w": 167,
-            "h": 265
+            "x": 141,
+            "y": 14,
+            "w": 165,
+            "h": 410
           },
-          "anchorX": 154,
-          "baseline": 906,
+          "anchorX": 223,
+          "baseline": 423,
           "runtime": {
             "x": 0,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 8
+          "gaitCell": 0
         },
         {
           "index": 56,
           "name": "run1",
-          "sheetSource": "sprites/workbench/player_vickie-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_vickie-same-as-kyle.png",
           "source": {
-            "x": 419,
-            "y": 643,
-            "w": 130,
-            "h": 264
+            "x": 575,
+            "y": 14,
+            "w": 173,
+            "h": 411
           },
-          "anchorX": 483.5,
-          "baseline": 906,
+          "anchorX": 661,
+          "baseline": 424,
           "runtime": {
             "x": 480,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 9
+          "gaitCell": 1
         },
         {
           "index": 57,
           "name": "run2",
-          "sheetSource": "sprites/workbench/player_vickie-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_vickie-same-as-kyle.png",
           "source": {
-            "x": 719,
-            "y": 644,
-            "w": 149,
-            "h": 254
+            "x": 1018,
+            "y": 14,
+            "w": 176,
+            "h": 410
           },
-          "anchorX": 793,
-          "baseline": 897,
+          "anchorX": 1105.5,
+          "baseline": 423,
           "runtime": {
             "x": 960,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 10
+          "gaitCell": 2
         },
         {
           "index": 58,
           "name": "run3",
-          "sheetSource": "sprites/workbench/player_vickie-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_vickie-same-as-kyle.png",
           "source": {
-            "x": 1016,
-            "y": 641,
-            "w": 178,
-            "h": 266
+            "x": 1446,
+            "y": 14,
+            "w": 200,
+            "h": 409
           },
-          "anchorX": 1104.5,
-          "baseline": 906,
+          "anchorX": 1545.5,
+          "baseline": 422,
           "runtime": {
             "x": 1440,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 11
+          "gaitCell": 3
         },
         {
           "index": 59,
           "name": "run4",
-          "sheetSource": "sprites/workbench/player_vickie-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_vickie-same-as-kyle.png",
           "source": {
-            "x": 88,
-            "y": 955,
-            "w": 150,
-            "h": 261
+            "x": 96,
+            "y": 459,
+            "w": 208,
+            "h": 406
           },
-          "anchorX": 162.5,
-          "baseline": 1215,
+          "anchorX": 199.5,
+          "baseline": 864,
           "runtime": {
             "x": 1920,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 12
+          "gaitCell": 4
         },
         {
           "index": 60,
           "name": "run5",
-          "sheetSource": "sprites/workbench/player_vickie-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_vickie-same-as-kyle.png",
           "source": {
-            "x": 415,
-            "y": 958,
-            "w": 137,
-            "h": 264
+            "x": 544,
+            "y": 459,
+            "w": 203,
+            "h": 410
           },
-          "anchorX": 483,
-          "baseline": 1221,
+          "anchorX": 645,
+          "baseline": 868,
           "runtime": {
             "x": 0,
             "y": 2304,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 13
+          "gaitCell": 5
         },
         {
           "index": 61,
           "name": "run6",
-          "sheetSource": "sprites/workbench/player_vickie-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_vickie-same-as-kyle.png",
           "source": {
-            "x": 712,
-            "y": 956,
-            "w": 154,
-            "h": 263
+            "x": 947,
+            "y": 459,
+            "w": 250,
+            "h": 394
           },
-          "anchorX": 788.5,
-          "baseline": 1218,
+          "anchorX": 1071.5,
+          "baseline": 852,
           "runtime": {
             "x": 480,
             "y": 2304,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 14
+          "gaitCell": 6
         },
         {
           "index": 62,
           "name": "run7",
-          "sheetSource": "sprites/workbench/player_vickie-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_vickie-same-as-kyle.png",
           "source": {
-            "x": 1024,
-            "y": 957,
-            "w": 159,
-            "h": 264
+            "x": 1376,
+            "y": 460,
+            "w": 320,
+            "h": 402
           },
-          "anchorX": 1103,
-          "baseline": 1220,
+          "anchorX": 1535.5,
+          "baseline": 861,
           "runtime": {
             "x": 960,
             "y": 2304,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 15
+          "gaitCell": 7
         },
         {
           "index": 25,
@@ -7434,162 +7434,162 @@
         {
           "index": 55,
           "name": "run0",
-          "sheetSource": "sprites/workbench/player_donald-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_donald-same-as-kyle.png",
           "source": {
-            "x": 63,
-            "y": 645,
-            "w": 186,
-            "h": 264
+            "x": 137,
+            "y": 16,
+            "w": 184,
+            "h": 407
           },
-          "anchorX": 155.5,
-          "baseline": 908,
+          "anchorX": 228.5,
+          "baseline": 422,
           "runtime": {
             "x": 0,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 8
+          "gaitCell": 0
         },
         {
           "index": 56,
           "name": "run1",
-          "sheetSource": "sprites/workbench/player_donald-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_donald-same-as-kyle.png",
           "source": {
-            "x": 391,
-            "y": 646,
-            "w": 172,
-            "h": 265
+            "x": 562,
+            "y": 17,
+            "w": 201,
+            "h": 406
           },
-          "anchorX": 476.5,
-          "baseline": 910,
+          "anchorX": 662,
+          "baseline": 422,
           "runtime": {
             "x": 480,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 9
+          "gaitCell": 1
         },
         {
           "index": 57,
           "name": "run2",
-          "sheetSource": "sprites/workbench/player_donald-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_donald-same-as-kyle.png",
           "source": {
-            "x": 703,
-            "y": 645,
-            "w": 179,
-            "h": 249
+            "x": 996,
+            "y": 18,
+            "w": 211,
+            "h": 404
           },
-          "anchorX": 792,
-          "baseline": 893,
+          "anchorX": 1101,
+          "baseline": 421,
           "runtime": {
             "x": 960,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 10
+          "gaitCell": 2
         },
         {
           "index": 58,
           "name": "run3",
-          "sheetSource": "sprites/workbench/player_donald-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_donald-same-as-kyle.png",
           "source": {
-            "x": 996,
-            "y": 646,
-            "w": 214,
-            "h": 267
+            "x": 1442,
+            "y": 19,
+            "w": 213,
+            "h": 405
           },
-          "anchorX": 1102.5,
-          "baseline": 912,
+          "anchorX": 1548,
+          "baseline": 423,
           "runtime": {
             "x": 1440,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 11
+          "gaitCell": 3
         },
         {
           "index": 59,
           "name": "run4",
-          "sheetSource": "sprites/workbench/player_donald-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_donald-same-as-kyle.png",
           "source": {
-            "x": 77,
-            "y": 955,
-            "w": 169,
-            "h": 272
+            "x": 65,
+            "y": 462,
+            "w": 258,
+            "h": 394
           },
-          "anchorX": 161,
-          "baseline": 1226,
+          "anchorX": 193.5,
+          "baseline": 855,
           "runtime": {
             "x": 1920,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 12
+          "gaitCell": 4
         },
         {
           "index": 60,
           "name": "run5",
-          "sheetSource": "sprites/workbench/player_donald-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_donald-same-as-kyle.png",
           "source": {
-            "x": 385,
-            "y": 955,
-            "w": 177,
-            "h": 269
+            "x": 523,
+            "y": 463,
+            "w": 241,
+            "h": 395
           },
-          "anchorX": 473,
-          "baseline": 1223,
+          "anchorX": 643,
+          "baseline": 857,
           "runtime": {
             "x": 0,
             "y": 2304,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 13
+          "gaitCell": 5
         },
         {
           "index": 61,
           "name": "run6",
-          "sheetSource": "sprites/workbench/player_donald-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_donald-same-as-kyle.png",
           "source": {
-            "x": 678,
-            "y": 955,
-            "w": 201,
-            "h": 265
+            "x": 944,
+            "y": 462,
+            "w": 270,
+            "h": 382
           },
-          "anchorX": 778,
-          "baseline": 1219,
+          "anchorX": 1078.5,
+          "baseline": 843,
           "runtime": {
             "x": 480,
             "y": 2304,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 14
+          "gaitCell": 6
         },
         {
           "index": 62,
           "name": "run7",
-          "sheetSource": "sprites/workbench/player_donald-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_donald-same-as-kyle.png",
           "source": {
-            "x": 1033,
-            "y": 955,
-            "w": 162,
-            "h": 273
+            "x": 1355,
+            "y": 462,
+            "w": 355,
+            "h": 395
           },
-          "anchorX": 1113.5,
-          "baseline": 1227,
+          "anchorX": 1532,
+          "baseline": 856,
           "runtime": {
             "x": 960,
             "y": 2304,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 15
+          "gaitCell": 7
         },
         {
           "index": 25,
@@ -8798,162 +8798,162 @@
         {
           "index": 55,
           "name": "run0",
-          "sheetSource": "sprites/workbench/player_jonah-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_jonah-same-as-kyle.png",
           "source": {
-            "x": 56,
-            "y": 640,
-            "w": 198,
-            "h": 267
+            "x": 123,
+            "y": 21,
+            "w": 200,
+            "h": 402
           },
-          "anchorX": 154.5,
-          "baseline": 906,
+          "anchorX": 222.5,
+          "baseline": 422,
           "runtime": {
             "x": 0,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 8
+          "gaitCell": 0
         },
         {
           "index": 56,
           "name": "run1",
-          "sheetSource": "sprites/workbench/player_jonah-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_jonah-same-as-kyle.png",
           "source": {
-            "x": 387,
-            "y": 641,
-            "w": 176,
-            "h": 271
+            "x": 562,
+            "y": 21,
+            "w": 206,
+            "h": 403
           },
-          "anchorX": 474.5,
-          "baseline": 911,
+          "anchorX": 664.5,
+          "baseline": 423,
           "runtime": {
             "x": 480,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 9
+          "gaitCell": 1
         },
         {
           "index": 57,
           "name": "run2",
-          "sheetSource": "sprites/workbench/player_jonah-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_jonah-same-as-kyle.png",
           "source": {
-            "x": 694,
-            "y": 642,
-            "w": 194,
-            "h": 252
+            "x": 1000,
+            "y": 21,
+            "w": 216,
+            "h": 400
           },
-          "anchorX": 790.5,
-          "baseline": 893,
+          "anchorX": 1107.5,
+          "baseline": 420,
           "runtime": {
             "x": 960,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 10
+          "gaitCell": 2
         },
         {
           "index": 58,
           "name": "run3",
-          "sheetSource": "sprites/workbench/player_jonah-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_jonah-same-as-kyle.png",
           "source": {
-            "x": 996,
-            "y": 643,
+            "x": 1437,
+            "y": 21,
             "w": 219,
-            "h": 266
+            "h": 403
           },
-          "anchorX": 1105,
-          "baseline": 908,
+          "anchorX": 1546,
+          "baseline": 423,
           "runtime": {
             "x": 1440,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 11
+          "gaitCell": 3
         },
         {
           "index": 59,
           "name": "run4",
-          "sheetSource": "sprites/workbench/player_jonah-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_jonah-same-as-kyle.png",
           "source": {
-            "x": 68,
-            "y": 954,
-            "w": 180,
-            "h": 271
+            "x": 87,
+            "y": 466,
+            "w": 241,
+            "h": 397
           },
-          "anchorX": 157.5,
-          "baseline": 1224,
+          "anchorX": 207,
+          "baseline": 862,
           "runtime": {
             "x": 1920,
             "y": 2112,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 12
+          "gaitCell": 4
         },
         {
           "index": 60,
           "name": "run5",
-          "sheetSource": "sprites/workbench/player_jonah-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_jonah-same-as-kyle.png",
           "source": {
-            "x": 366,
-            "y": 954,
-            "w": 198,
-            "h": 271
+            "x": 543,
+            "y": 466,
+            "w": 221,
+            "h": 402
           },
-          "anchorX": 464.5,
-          "baseline": 1224,
+          "anchorX": 653,
+          "baseline": 867,
           "runtime": {
             "x": 0,
             "y": 2304,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 13
+          "gaitCell": 5
         },
         {
           "index": 61,
           "name": "run6",
-          "sheetSource": "sprites/workbench/player_jonah-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_jonah-same-as-kyle.png",
           "source": {
-            "x": 672,
-            "y": 954,
-            "w": 207,
-            "h": 268
+            "x": 961,
+            "y": 466,
+            "w": 266,
+            "h": 388
           },
-          "anchorX": 775,
-          "baseline": 1221,
+          "anchorX": 1093.5,
+          "baseline": 853,
           "runtime": {
             "x": 480,
             "y": 2304,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 14
+          "gaitCell": 6
         },
         {
           "index": 62,
           "name": "run7",
-          "sheetSource": "sprites/workbench/player_jonah-gait-cycles.png",
+          "sheetSource": "output/imagegen/generated-run-poses/player_jonah-same-as-kyle.png",
           "source": {
-            "x": 1024,
-            "y": 956,
-            "w": 175,
-            "h": 270
+            "x": 1378,
+            "y": 466,
+            "w": 328,
+            "h": 404
           },
-          "anchorX": 1111,
-          "baseline": 1225,
+          "anchorX": 1541.5,
+          "baseline": 869,
           "runtime": {
             "x": 960,
             "y": 2304,
             "w": 480,
             "h": 192
           },
-          "gaitCell": 15
+          "gaitCell": 7
         },
         {
           "index": 25,
