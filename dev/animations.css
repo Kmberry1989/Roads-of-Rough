@@ -4,3 +4,4 @@
 .frame-details summary{cursor:pointer;font-size:14px;font-weight:700}
 .frame-details summary:focus-visible{outline:3px solid #ffd779;outline-offset:3px}
 .frame-details pre{margin:8px 0 0}
+.header-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:16px}
