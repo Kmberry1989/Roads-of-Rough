@@ -16,11 +16,12 @@ window.RoughSprites = (() => {
     hurt: [35, 36, 37, 38, 39].map(heroFrame), defeat: [40, 41, 42, 43, 44].map(heroFrame),
     victory: [45, 46, 47, 48, 49].map(heroFrame), thumbsUp: [63].map(heroFrame),
   };
-  // Start each hero's otherwise unchanged run cycle on the pose whose legs
-  // most closely match Kyle's frame 1. Rotating the order preserves continuity.
-  const runStartFrames = { kyle: 0, eric: 2, kristen: 1, rochelle: 1, vickie: 2, donald: 0, jonah: 0 };
-  const heroRunFrames = Object.fromEntries(Object.entries(runStartFrames).map(([id, start]) => [
-    id, [...heroFrames.run.slice(start), ...heroFrames.run.slice(0, start)],
+  // Align each full run cycle to Kyle's pose order. The phase offsets were
+  // chosen by comparing lower-body silhouettes across all eight poses; rotating
+  // each list preserves the original within-cycle order.
+  const runCycleOffsets = { kyle: 0, eric: 0, kristen: 1, rochelle: 0, vickie: 2, donald: 0, jonah: 0 };
+  const heroRunFrames = Object.fromEntries(Object.entries(runCycleOffsets).map(([id, offset]) => [
+    id, [...heroFrames.run.slice(offset), ...heroFrames.run.slice(0, offset)],
   ]));
   const specialFrames = [3, 4, 5, 6, 7].map(heroFrame);
   // Enemy poses share fixed 640×320 runtime cells. The atlas builder packs
