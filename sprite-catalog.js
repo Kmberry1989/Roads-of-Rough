@@ -16,6 +16,12 @@ window.RoughSprites = (() => {
     hurt: [35, 36, 37, 38, 39].map(heroFrame), defeat: [40, 41, 42, 43, 44].map(heroFrame),
     victory: [45, 46, 47, 48, 49].map(heroFrame), thumbsUp: [63].map(heroFrame),
   };
+  // Start each hero's otherwise unchanged run cycle on the pose whose legs
+  // most closely match Kyle's frame 1. Rotating the order preserves continuity.
+  const runStartFrames = { kyle: 0, eric: 2, kristen: 1, rochelle: 1, vickie: 2, donald: 0, jonah: 0 };
+  const heroRunFrames = Object.fromEntries(Object.entries(runStartFrames).map(([id, start]) => [
+    id, [...heroFrames.run.slice(start), ...heroFrames.run.slice(0, start)],
+  ]));
   const specialFrames = [3, 4, 5, 6, 7].map(heroFrame);
   // Enemy poses share fixed 640×320 runtime cells. The atlas builder packs
   // measured source panels around a common floor anchor so action frames do
@@ -43,5 +49,5 @@ window.RoughSprites = (() => {
   }
 
   function isPink(r,g,b) { return r>70 && b>45 && r>g*1.45 && b>g*1.18 && Math.abs(r-b)<175; }
-  return {heroFrame, heroFrames, specialFrames, enemyFrame, enemyFrames, throwerFrame, throwerFrames, drawSprite, isPink};
+  return {heroFrame, heroFrames, heroRunFrames, specialFrames, enemyFrame, enemyFrames, throwerFrame, throwerFrames, drawSprite, isPink};
 })();

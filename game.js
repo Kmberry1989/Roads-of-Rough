@@ -1314,6 +1314,7 @@
     const hero = player.hero || HEROES[player.heroIndex ?? state.selectedHero];
     const animationState = player.state === 'specialAlt' ? hero.altSpecial.animation : player.state === 'light' ? 'punch' : player.state === 'heavy' ? 'kick' : player.state === 'dodge' ? 'run' : player.state;
     let frames = heroFrames[animationState] || heroFrames.idle;
+    if (animationState === 'run') frames = window.RoughSprites.heroRunFrames?.[hero.name.toLowerCase()] || frames;
     let sheet = image(hero.base);
     if (player.state === 'special') { frames = specialFrames; sheet = image(hero.special); }
     const alpha = player.invuln > 0 && player.hurtTimer <= 0 && Math.floor(player.invuln * 18) % 2 === 0 ? .42 : 1;

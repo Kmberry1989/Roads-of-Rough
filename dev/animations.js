@@ -8,7 +8,7 @@
   const sheets=new Map();let heroManifest,enemyManifest,throwManifest,elapsed=0,deterministic=false;
   function actor(){return actors.find(a=>a.id===state.actor);}
   function clips(a=actor()) {
-    if(a.type==='hero')return {...C.heroFrames,weapon:window.RoughWeaponFrames[a.id].frames.map(({x,y,w,h})=>({x,y,w,h})),special:C.specialFrames,'pose: ready': [C.heroFrame(8)],'pose: jump':[C.heroFrame(17)],'pose: crouch':[C.heroFrame(18)],'pose: guard':[C.heroFrame(19)]};
+    if(a.type==='hero')return {...C.heroFrames,run:C.heroRunFrames[a.id],weapon:window.RoughWeaponFrames[a.id].frames.map(({x,y,w,h})=>({x,y,w,h})),special:C.specialFrames,'pose: ready': [C.heroFrame(8)],'pose: jump':[C.heroFrame(17)],'pose: crouch':[C.heroFrame(18)],'pose: guard':[C.heroFrame(19)]};
     if(a.type==='enemy')return C.enemyFrames;
     return {...C.throwerFrames,...Object.fromEntries(Object.entries(throwManifest.frames).filter(([,m])=>![...Object.values(C.throwerFrames)].flat().some(f=>f.x===m.runtime.x&&f.y===m.runtime.y)).map(([name,m])=>[`pose: ${name}`,[m.runtime]]))};
   }
