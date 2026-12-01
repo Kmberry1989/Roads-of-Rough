@@ -905,8 +905,9 @@
       player.dodgeTime -= dt;
       player.x = clamp(player.x + player.dodgeVx * dt, 45, WORLD_WIDTH - 90);
       player.dodgeVx *= .88;
+      if (player.gait !== 'run') player.gaitPhase = 0;
+      else player.gaitPhase = (player.gaitPhase + dt * 1.8) % 1;
       player.gait = 'run';
-      player.gaitPhase = (player.gaitPhase + dt * 1.8) % 1;
       player.state = 'dodge';
       if (player.dodgeTime <= 0) { player.state = 'idle'; player.gait = 'idle'; player.dodgeVx = 0; }
       return;
@@ -914,8 +915,10 @@
     const axis = inputAxis(slot);
     if (!player.action) {
       const movementMagnitude = Math.hypot(axis.x, axis.y);
-      player.gait = movementMagnitude >= .8 ? 'run' : movementMagnitude > .08 ? 'walk' : 'idle';
-      if (player.gait !== 'idle') player.gaitPhase = (player.gaitPhase + dt * movementMagnitude * 1.5) % 1;
+      const nextGait = movementMagnitude >= .8 ? 'run' : movementMagnitude > .08 ? 'walk' : 'idle';
+      if (nextGait === 'run' && player.gait !== 'run') player.gaitPhase = 0;
+      else if (nextGait !== 'idle') player.gaitPhase = (player.gaitPhase + dt * movementMagnitude * 1.5) % 1;
+      player.gait = nextGait;
       player.vx = axis.x * player.speed;
       player.vy = axis.y * player.speed * .78;
       if (Math.abs(axis.x) > .1) player.facing = axis.x > 0 ? 1 : -1;
